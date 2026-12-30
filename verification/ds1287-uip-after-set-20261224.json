@@ -1,0 +1,67 @@
+{
+  "schema": "palimbit-additive-maintenance-v1",
+  "date": "2026-12-24",
+  "baseline_revision": "8c10f28",
+  "applies_after": "verification/fdc-seek-delay-20261224.json",
+  "summary": "palim_ds1287 and palim_ds1287_compact: clearing SET less than 244 us before an update raises UIP in the same write. Before, UIP stayed 0 and the update came sooner than the 244 us the data sheet promises. Ports and parameters are unchanged.",
+  "tracking": "palimPCPeripherals-dev issue #105",
+  "sources": {
+    "Maxim DS12887 data sheet, p.11": "UIP 0: the update transfer does not occur for at least 244 us."
+  },
+  "changes": {
+    "component.json": {
+      "before_sha256": "c1438374ff5d1d7ba00f8cb0e72e6c1daa244d2de444ab3735610b37963958b4",
+      "after_sha256": "e8764afb093b834ad444e551ef37fe7c9617534b0f612a51d0e95d147a97b62e",
+      "reason": "Negative control ds1287-uip-after-set."
+    },
+    "docs/ds1287.md": {
+      "before_sha256": "9f29a116023d83ff2fef9b2f6b0afe8a343454cb0d9e5e531737fbdf78ca8a77",
+      "after_sha256": "4178c1ab588bc2f5ed6a2feb56dda43163697afdf345854c3e287297395a2aff",
+      "reason": "The rule and its page."
+    },
+    "rtl/chips/palim_ds1287.sv": {
+      "before_sha256": "731b5e4b671a3b566c037ec2ab0030139ed8ec73b855a10ddfe5d4ac063c6b99",
+      "after_sha256": "c16fdd623e6449da4575747d7985fae11d44cf4f1928be572541860e15fbb719",
+      "reason": "UIP follows the window when SET is cleared inside it."
+    },
+    "rtl/chips/palim_ds1287_compact.sv": {
+      "before_sha256": "bcc3c78f24099f1ae1e080ecc7b73d33fbe5c6c0b0249c07bcbeffb6ecda4de5",
+      "after_sha256": "d65508a37e868f686cbc7416a533c690a74753b37aa1087990b4300aa44faf67",
+      "reason": "The same rule."
+    },
+    "sim/ds1287_compact_tb.sv": {
+      "before_sha256": "8b5df3ad09de5bf9df84c897bc090364e62553ded4dd7d2e9a5bb13388e2e4f1",
+      "after_sha256": "d3fb2455dc7614e28e7e7206aea9d812b14449e2fd17a2eb1fae39847872ad2b",
+      "reason": "Directed section: SET cleared inside the window."
+    },
+    "sim/ds1287_test.cpp": {
+      "before_sha256": "2957579318791a43895f861dc0c66cbd4e35ae39f71463ff4df625aaa8bcc742",
+      "after_sha256": "5bf94b7c5d06b3d98a3b19dc916d317906c3b66e0e887f7574eca23217f7a79e",
+      "reason": "Case: SET cleared at each distance from the update."
+    },
+    "tools/rename_record.py": {
+      "before_sha256": "2b94af17a853c7185f1c6b026a99d4764c5b0ae2de6a1e78af7a22bbafcc6f4e",
+      "after_sha256": "3811589aae426e7383f03d8814481a264bed3006c5cf9bf46a9f6841bd3a7d01",
+      "reason": "Follows this manifest."
+    }
+  },
+  "added": {},
+  "tests": {
+    "suites_passed": [
+      "ds1287"
+    ],
+    "negative_controls_rejected": [
+      "every ds1287 control, ds1287-uip-after-set among them"
+    ],
+    "lint": "tools/check_lint.py passed",
+    "verilator_version": "Verilator 5.050 2026-07-01 rev vUNKNOWN-built20260702",
+    "benches_passed": [
+      "sim/ds1287_compact_tb.sv (Icarus Verilog 13.0)"
+    ]
+  },
+  "not_run": [
+    "any FPGA fit or timing analysis",
+    "comparison with physical hardware"
+  ],
+  "physical_hardware_validated": false
+}

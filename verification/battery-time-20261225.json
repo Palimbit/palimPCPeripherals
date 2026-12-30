@@ -1,0 +1,83 @@
+{
+  "schema": "palimbit-additive-maintenance-v1",
+  "date": "2026-12-25",
+  "baseline_revision": "a872620",
+  "applies_after": "verification/battery-file-20261225.json",
+  "summary": "palim_battery_rtc takes the time of the board once: the first whole packet after power on sets the clock, the later ones are ignored, and from then on a file does not set the date or the time. palim_time_packet turns the single packet of a MiSTer into bytes. Without the parameter, or without packets, the module works as before.",
+  "tracking": "palimPC1512-dev, palimPC1640-dev and palimPC2086-dev: the clock starts at the saved time and not at the real one",
+  "sources": {
+    "MiST firmware, user_io.c (public)": "UIO_SET_RTC, command 22h: seconds, minutes, hours, day, month, year, day of the week from 0 for Sunday, 40h; BCD, each second, only with a clock.",
+    "MiSTer hps_io.sv (sys, public)": "RTC[64:0]: the same eight bytes, bit 64 changes with each packet."
+  },
+  "changes": {
+    "README.md": {
+      "before_sha256": "6a0501acf2c510c3fb24ed7479dc139539513ad0e5b68c055a4ad1de639638f9",
+      "after_sha256": "e00b70a9b4982cf7517046afaefe6b7aa80006c40af787646fbbcb3fe9b1273c",
+      "reason": "Row of the new module."
+    },
+    "component.json": {
+      "before_sha256": "2c4db8a1e101428b3be9ebadf47c1f35be4d4903a3381b5b27e4c9525f9ed439",
+      "after_sha256": "625a2898273716c7e0d742d9e3cfd53337ee3300ff5fc309b50d220d64056858",
+      "reason": "Two suites, eleven negative controls, the shared header of the benches and the new module."
+    },
+    "docs/battery_file.md": {
+      "before_sha256": "f6c18127cff9de1a120ccf10619628643c90197c38c9943059a94c4cac31f286",
+      "after_sha256": "a0592bb7ab3ae18221ad0e5015defa9ef81cfc380ffde3739fa911430219bd2f",
+      "reason": "The time of the board: rules, ports, sources and tests."
+    },
+    "rtl/all.f": {
+      "before_sha256": "abf902494906e25f66f2cceb2d8dd5c7c51919b8b2fe7c6b1fcdf2849dfbe171",
+      "after_sha256": "5cfa02231d5ef5be483417f66a0c6c5a60bf35534572bf3c7c0eed4249122c85",
+      "reason": "The new module."
+    },
+    "rtl/storage/palim_battery_rtc.sv": {
+      "before_sha256": "fa09988655d2e42e35d57b92adaa11a0b061ee78e3c215a1046c0abc16c02438",
+      "after_sha256": "12c11a01d2d0e3aac7af2c82206587bf578d1b8d97972beb11c0920ebd2a2bc1",
+      "reason": "Optional time of the board (BOARD_TIME) and century of the PC2086 (CENTURY), both 0 by default."
+    },
+    "sim/battery_file_lab.sv": {
+      "before_sha256": "f836a7d4d98538770da5bfdf9966fc17c820dc1d4544fc061313fd57c281763a",
+      "after_sha256": "6252de7fb69fb686f2d14aea1528372302bde50124524af9fcdef0554daaebb0",
+      "reason": "Time ports and the packet module of the MiSTer."
+    },
+    "sim/battery_file_test.cpp": {
+      "before_sha256": "87e83ca1a43bf3ae2c6ab9650ef4e30dacb0df1a2b6298f5c8ab0636c40a1292",
+      "after_sha256": "3bbf67eb611943f0514a0685d0685298f9723324b091132a7044adde7524a211",
+      "reason": "The model of the board moved to battery_file_board.hpp; the cases do not change."
+    },
+    "tools/rename_record.py": {
+      "before_sha256": "94ae8b3625705252d2a2d0f8854d41b0ea8b97bd2dea55e761512f54983b90bc",
+      "after_sha256": "185de5ae93f4188d6e3916afbda9c0f1196fbcbf97edbdcfed483e1d23c9644b",
+      "reason": "Follows this manifest."
+    },
+    "tools/run_tests.py": {
+      "before_sha256": "ba77daf22a763e3c3ab8e6f5fd6204712375f02e4cdc24808768830433ccff37",
+      "after_sha256": "c5a6aef1cae53ab804d0d7624b4a69667e0bb462818e51b5acdee382e50e3e41",
+      "reason": "A suite can list the headers of its bench."
+    }
+  },
+  "added": {
+    "rtl/storage/palim_time_packet.sv": "f81b3037ebd419dcc928ee97b097085a9ec29535458863044414f400f3369b10",
+    "sim/battery_file_board.hpp": "8e39f5ff8df6b8c265b4fd338aed5fbacfd4707f211b98316cad0b3d5531e8f9",
+    "sim/battery_time_test.cpp": "ad933cfd67e9da4ee5cefd22e5e17db9907e40b4575e71c69488a724ed7dc2d1"
+  },
+  "tests": {
+    "suites_passed": [
+      "battery-file",
+      "battery-time",
+      "battery-time-century"
+    ],
+    "negative_controls_rejected": [
+      "the 18 controls battery-* of the file",
+      "the 11 controls battery-time-* and battery-century-*"
+    ],
+    "lint": "tools/check_lint.py passed",
+    "icarus": "tools/check_icarus.py passed",
+    "verilator_version": "Verilator 5.050 2026-07-01 rev vUNKNOWN-built20260702"
+  },
+  "not_run": [
+    "any FPGA fit or timing analysis",
+    "comparison with physical hardware"
+  ],
+  "physical_hardware_validated": false
+}

@@ -1,0 +1,70 @@
+{
+ "schema": "palimbit-additive-maintenance-v1",
+ "date": "2026-12-15",
+ "baseline_revision": "1b457d9",
+ "applies_after": "verification/fdc-no-drive-20261215.json",
+ "tracking": "Palimbit/palimPCPeripherals-dev#89 (scope addition: the second drive of the PC1512 and PC1640 could be fitted as 360K or 720K)",
+ "summary": "palim_fdc765 gets an input b_40_cylinders: 0 (also unconnected) keeps drive B at 80x2x9; 1 makes it 40x2x9 (360 KiB, a 368,640-byte image) without enabling the rest of the extended geometry. Only the last cylinder of B changes. With it at 0 nothing changes, as the equivalence suites show. Simulation only.",
+ "changes": {
+  "rtl/chips/palim_fdc765.sv": {
+   "before_sha256": "20bfbd45f3d2469d25e71910a2985d9f0769f1ed111fd5c5c7d82ecb39a0bc69",
+   "after_sha256": "d77f920069b95d54051e0ef735b1d5e7bb07947945b33f17a27293ec87c032c2",
+   "reason": "palim_fdc765: input b_40_cylinders passed to the core. palim_fdc765_core: input b_40_cylinders; without ext_geometry the last cylinder of drive B is 39 instead of 79. The LBA arithmetic for B is unchanged ((C*2+H)*9+R-1), so a 40-cylinder image is the first 720 sectors of the 80-cylinder layout."
+  },
+  "sim/fdc_lab.sv": {
+   "before_sha256": "a8c09495e19325abd8598cf70df3ed4cd0cbe15e1bd4689f28b1c27630c1625a",
+   "after_sha256": "b608dc966aa6ec14555504122292ff88b83233df57e6a34f83806d3a5e98a953",
+   "reason": "Port b_40_cylinders for the .* connection; the existing tests leave it at 0."
+  },
+  "sim/fdc_equivalence_lab.sv": {
+   "before_sha256": "72905ca598a59ff02f9a31e142aee607ee2ebb908bd58b5ad519e640f62fd73b",
+   "after_sha256": "916b36e13f1376c174f627cd7bff7283b1cc578b218b4c80d1e47bee6acedc16",
+   "reason": "b_40_cylinders tied to 0 inside the lab, so the equivalence suites prove that 0 is the previous module."
+  },
+  "component.json": {
+   "before_sha256": "478c8a378d2107a417be75bb027733a0cafaeecbc6cd86b26bd37d099a26fc1a",
+   "after_sha256": "7730336e03c0c8037bce8acca7d6a21e4093bbd4e4f41a52cb2084dbb84b4f1e",
+   "reason": "Suite fdc-b-40-cylinders; negative control fdc-b-40-cylinders-limit."
+  },
+  "docs/fdc.md": {
+   "before_sha256": "9978cec00466de400a7d17c76c92bc211cbfa2c04c035d0dfce92bf35d62d643",
+   "after_sha256": "80cff80246ab545b16dfcaf9c8451ebdc9731a4407faeb74d339d197195c9603",
+   "reason": "The b_40_cylinders port, the core note and the fdc-b-40-cylinders suite."
+  },
+  "tools/rename_record.py": {
+   "before_sha256": "57a82bab1145587816dab5a85935fb987a4d1a2711d0dbd34d9a20aca519b017",
+   "after_sha256": "134e10f1577e5dbcf2891ba9343e52986a8260cdce55a04ba35b700bfbb12a56",
+   "reason": "The hash chain also follows this record."
+  },
+  "sim/fdc_b40_test.cpp": {
+   "before_sha256": null,
+   "after_sha256": "0df726af4d0f30f8882c2ec30d63ad5e30add110981238a7527715b4cbaca20f",
+   "reason": "New (ENABLE_B=1, fast=1): b_40_cylinders=1: SEEK B 39 ends 21h PCN 39; READ C39 H1 R9 is backend LBA 719 with the expected data, C39 H0 R1 LBA 702, C20 H1 R5 LBA 373; SEEK B 40 ends 69h with PCN 39; READ C40 ends 41h/04h/10h without a backend request; RECALIBRATE normal. b_40_cylinders=0: SEEK 40 and 79 normal, READ C79 H1 R9 LBA 1439, SEEK 80 69h. Every backend request must stay inside the drive's image (720 or 1440 sectors)."
+  }
+ },
+ "tests": {
+  "suites_passed": [
+   "fdc-b-40-cylinders",
+   "fdc-no-drive",
+   "fdc",
+   "fdc-ten-sectors",
+   "fdc-80-cylinders",
+   "fdc-fast",
+   "fdc-ready",
+   "fdc-equivalence-b",
+   "fdc-equivalence-split-b80"
+  ],
+  "negative_controls_rejected": [
+   "fdc-b-40-cylinders-limit"
+  ],
+  "lint": "tools/check_lint.py passed",
+  "verilator_version": "Verilator 5.050 2026-07-01 rev vUNKNOWN-built20260702",
+  "release_check": "tools/check_release.py passed",
+  "note": "The other six equivalence configurations, fdc-args and fdc-seek-delay were not rerun for this step."
+ },
+ "not_run": [
+  "a component-level Quartus fit",
+  "comparison with a physical uPD765A or a real 360K drive B"
+ ],
+ "physical_hardware_validated": false
+}

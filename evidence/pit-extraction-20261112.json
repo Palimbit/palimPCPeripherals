@@ -1,0 +1,116 @@
+{
+  "schema": "palimbit-PIT-extraction-validation-v1",
+  "date": "2026-11-12",
+  "runtime_logic_changed": false,
+  "native_seven_RTL_changed": false,
+  "tests": [
+    {
+      "run": "shared-all-pit-20261112",
+      "summary_sha256": "eacd0e53d1bfde1f4cffde1d8c7994e5679a988f3fd9695b167697c01f941920",
+      "tests": [
+        {
+          "suite": "pic",
+          "negative": null,
+          "passed": true,
+          "observation": {
+            "passed": true,
+            "cases": 67576,
+            "property_checks": 2818211,
+            "mask_irq_combinations": 65536,
+            "rotated_combinations": 2040
+          }
+        },
+        {
+          "suite": "dma",
+          "negative": null,
+          "passed": true,
+          "observation": {
+            "passed": true,
+            "cases": 122,
+            "service_cycles": 3162113,
+            "property_checks": 3162113,
+            "full_count_bytes": 65536
+          }
+        },
+        {
+          "suite": "uart",
+          "negative": null,
+          "passed": true,
+          "observation": {
+            "passed": true,
+            "cases": 145,
+            "property_checks": 198432,
+            "formats": 40,
+            "loopback_characters": 10240
+          }
+        },
+        {
+          "suite": "keyboard",
+          "negative": null,
+          "passed": true,
+          "observation": {
+            "passed": true,
+            "cases": 504,
+            "property_checks": 23103,
+            "raw_values": 256,
+            "host_make_break": 232,
+            "pad_make_break": 16,
+            "service_cycles": 61124216
+          }
+        },
+        {
+          "suite": "mouse",
+          "negative": null,
+          "passed": true,
+          "observation": {
+            "passed": true,
+            "cases": 2304,
+            "property_checks": 33880,
+            "direction_wrap_cases": 2048,
+            "clear_states": 256
+          }
+        },
+        {
+          "suite": "pit",
+          "negative": null,
+          "passed": true,
+          "observation": {
+            "passed": true,
+            "cases": 120,
+            "property_checks": 164677,
+            "maximum_binary_clocks": 65536,
+            "maximum_BCD_clocks": 10000
+          }
+        }
+      ]
+    },
+    {
+      "run": "shared-pit-latch-20261112",
+      "summary_sha256": "481d9594f2f3c2b7b90bee3ad6796f57d90660a80d778b701f79c07621ec2425",
+      "tests": [
+        {
+          "suite": "pit",
+          "negative": "pit-latch",
+          "passed": true,
+          "observation": null
+        }
+      ]
+    },
+    {
+      "run": "shared-pit-gate-20261112-r2",
+      "summary_sha256": "fe6c68c3c0ab19f24794b98aa03f119e1e3b482d846ca93432dd402c4afcbbd0",
+      "tests": [
+        {
+          "suite": "pit",
+          "negative": "pit-gate",
+          "passed": true,
+          "observation": null
+        }
+      ]
+    }
+  ],
+  "consumer_full_fit": "Recorded separately in PC1512 after adoption",
+  "physical_tested": false,
+  "firmware_included": false,
+  "initial_harness_mismatch": "First gate negative failed summary matching because it reported gate stops count, not loading; the fault was detected correctly. Matcher corrected to that existing independent expectation; fresh run passes."
+}

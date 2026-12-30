@@ -1,0 +1,258 @@
+{
+  "schema": "palimbit-additive-maintenance-v1",
+  "date": "2026-11-23",
+  "baseline_revision": "6165e20",
+  "applies_after": "verification/dma8237-at-20261123.json",
+  "summary": "palim_pit8254, the Intel 8254 programmable interval timer, and its counter palim_pit8254_counter are added as a new component for AT-class cores. They share no logic with palim_pit8253 or palim_pit_channel, which are unchanged, so every existing consumer is bit-identical. Every existing suite gives the same observation as the previous record. The 8254 is tested against the mode figures and rules of its data sheet and with the IBM PC AT BIOS programming. Simulation only.",
+  "tracking": "8254 PIT",
+  "sources": {
+    "Intel 8254 data sheet, 231164-005, September 1993": {
+      "url": "https://www.cs.cmu.edu/~410/doc/8254.pdf",
+      "sha256": "e5397a387d24fff21c8b531a320251f89b103274bbce0c057a654873e494d726"
+    },
+    "IBM 5170 Technical Reference, 6280070, September 1985": {
+      "url": "https://www.minuszerodegrees.net/manuals/IBM_5170_Technical_Reference_6280070_SEP85.pdf",
+      "sha256": "04e83b4df038ddc9d2c45f7465ff19c1ed5628ae9826d0e3066aadd2c0740276"
+    },
+    "used": "8254 (printed pages): features and clock rates (p.1); pin functions (p.2); counters, CR, CE, OL, CRM/CRL cleared by programming (p.3-5); control word format, Figure 7, write rules (p.6); Figure 8, counter latch command, Figure 9 (p.7); latch rules, interleaved reads and writes, read-back command, Figures 10 and 11 (p.8); null count, Figure 12, status before count, Figures 13 and 14 (p.9); mode definitions 0-2 (p.10); Figure 15 (p.11); Figure 16, mode 3 (p.12); Figure 17, mode 3 even and odd counts (p.13); Figure 18 (p.14); mode 4, Figure 19 (p.15); mode 5, Figure 20 (p.16); Figure 21, programming, GATE, counter loading and wrap, Figure 22 (p.17); clock and gate timing notes (p.19). IBM 5170: refresh every 15 us (p.1-7); system timers, channel use and GATE wiring (p.1-22); system-timer block diagram, PCLK divided by two, refresh flip-flop, speaker AND (p.1-23); channel 1 rate generation 15 us (p.1-24); OSC 14.31818 MHz (p.1-36); I/O map 040h-05Fh (p.1-37); port 61h EQUs GATE2, SPK2, REFRESH_BIT, OUT2 (p.5-32); POST timer 1 test, control word 54h, latch 40h (p.5-39); refresh start MOV AL,18 OUT 41h (p.5-40); refresh rate check on port 61h bit 4 (p.5-46); timer 0 test, mode 0 (p.5-59); timer 0 mode 3, 36h, 00h, 00h (p.5-60); BEEP (1193180/frequency, B6h) and WAITF (15.085731 us) (p.5-83); bell divisor 1331 (p.5-157).",
+    "note": "The documents are not included in the repository. No emulator or other core was consulted for behaviour."
+  },
+  "added": {
+    "rtl/chips/palim_pit8254_counter.sv": "98e976a103d797dcad45ca23f26bf28b065ea27c3ac069fdacf22c130d3b1898",
+    "rtl/chips/palim_pit8254.sv": "e87469bac7088a581c420b4552d7292d94e2c32f50baaaa0f4ab224007fe540b",
+    "sim/pit8254_test.cpp": "00277350f853db2649b49d77c66a8617acea59150bda75a9689def41e60fb0d1",
+    "sim/pit8254_at_test.cpp": "8aa221d74f7d2f45449cca9f14b1e2683f0ae133fe09c33412449fe8823a795d",
+    "docs/pit8254.md": "36710eca37b8e214dbc05aa9264e930bceccaa104a5be1743dca5505cb4f007a"
+  },
+  "changes": {
+    "README.md": {
+      "before_sha256": "196b45a47d2f87bbe419fa23502bdbe40e5a0299b5bfb429e36d06043429b540",
+      "after_sha256": "def86200522c6766ffcb02f424a2e31f3de6622c53b6d4a2aeb727b26ecad43a",
+      "reason": "palim_pit8254 row, link to docs/pit8254.md, seventy-five negative controls."
+    },
+    "NOTICE.md": {
+      "before_sha256": "3f4e273dab0cc835a2870ccee77a45273b2fb5f88f6ced765b3901476b56b17d",
+      "after_sha256": "9ed669a119cd1997424c6efac2c0c077811a6449df332f17f77354901eb96eef",
+      "reason": "Sources of palim_pit8254; points to this record."
+    },
+    "component.json": {
+      "before_sha256": "6d4140d98ee95bcfba39939be861c53165a8b925a4f647613c7576e31c25d2cd",
+      "after_sha256": "df9e1c730657eb95b73ef273514b6eed764d7bfa4e56fa4cdb2fc29de1d282cf",
+      "reason": "palim_pit8254_counter and palim_pit8254 in rtl.all, new group optional_pit8254; suites pit8254 and pit8254-at; eighteen new negative controls."
+    },
+    "docs/interface.md": {
+      "before_sha256": "bb9bedeeb2e73638b6cc9067090c0ef92b7215157557e4e84afe25a67f17101b",
+      "after_sha256": "23557808d177b5edb0d8931ece7503e0e38236744e7d013cf28c843f60407fa0",
+      "reason": "palim_pit8254 entry."
+    },
+    "rtl/all.f": {
+      "before_sha256": "b4b2dda06b3f0f1dac890687198d7591b423dcbcff2aa9959b961d682c52f370",
+      "after_sha256": "60a1575f9bb009f3b18bfcde1a8d0df50c06636bf87aa1f1e0a5542b514eb75d",
+      "reason": "palim_pit8254_counter and palim_pit8254 added."
+    },
+    "tools/rename_record.py": {
+      "before_sha256": "36f34ac66323d717f19571786188b3d43820eacd51b114d0039913b700dda3e9",
+      "after_sha256": "c815eaf08f10c7d9e5b7c59c9883c4c7d640c165f585b4f74718ad1619e86d9f",
+      "reason": "This record added to the list of later records."
+    }
+  },
+  "other_changes": {
+    ".gitattributes": {
+      "before_sha256": "71abe42ef9d6e8b81eae539856e1c6037525f2b010948d335515ffc40340803b",
+      "after_sha256": "8002c76659c0a2b66edc09bdb19790d95bd6e31cfc3cddf831147fcc53917ab8",
+      "reason": "-text for the files hashed here."
+    }
+  },
+  "pit8254": {
+    "modules": {
+      "palim_pit8254_counter": "one 8254 counter: CR, CE, output latch, status latch, null count, modes 0-5, binary and BCD",
+      "palim_pit8254": "three palim_pit8254_counter, control word register with counter latch and read-back commands, byte bus of palim_pit8253"
+    },
+    "clock": "clk_tick[n] is one service clock per CLK pulse. AT: 1.19318 MHz (14.31818 MHz / 12, an inference from p.1-22, p.1-23, p.1-36 and the BIOS constants of p.5-83); with 48 MHz a phase accumulator adding 715909 modulo 28800000.",
+    "readings": {
+      "reset": "Power-up state undefined (p.5); reset gives control bits 110000, OUT low, null count set, no count (status 70h).",
+      "no_count_before_load": "The CE holds until the first load after a control word.",
+      "periodic_load_gate_low": "Modes 2 and 3 load the first count on the next pulse whatever GATE is.",
+      "trigger_gate_low": "In modes 2 and 3 a trigger reloads even if GATE has gone low again before the pulse.",
+      "mode4_strobe_gate_low": "The strobe ends after one pulse even with GATE low.",
+      "single_strobe": "Modes 4 and 5 strobe once per load.",
+      "read_pointer": "One read byte pointer for latched and unlatched reads; a latch does not reset it.",
+      "status_latch_reprogramming": "A control word clears a pending status latch as well as a pending count latch.",
+      "reload_between_bytes": "A periodic reload between the two bytes of a new count takes CR as it stands.",
+      "illegal_counts": "Count 1 in modes 2 and 3 and BCD digits above 9 are used and flagged with error; read-back with D0=1 is carried out and flagged.",
+      "coincidence": "A tick and a CPU access in the same service clock: the tick first."
+    },
+    "datasheet_inconsistency": "Figure 13 (p.9), last row: 11100010 is labelled Counter 1 but D1 selects counter 0 (Figure 10)."
+  },
+  "tests": {
+    "all_suites_passed": true,
+    "suites": 44,
+    "verilator_version": "Verilator 5.050 2026-07-01 rev vUNKNOWN-built20260702",
+    "lint_clean": true,
+    "lint_note": "tools/check_lint.py with palim_pit8254_counter and palim_pit8254 in rtl/all.f: no warning.",
+    "negative_controls_detected": [
+      "pic-EOI",
+      "dma-count",
+      "uart-overrun",
+      "keyboard-order",
+      "mouse-clear",
+      "pit-latch",
+      "pit-gate",
+      "uart-clock-ratio",
+      "rtc-C-clear",
+      "rtc-NVR-address",
+      "rtc-seed-policy",
+      "fdc-seek-factor",
+      "rtc-bcd-raw",
+      "rtc-calendar-alias",
+      "uart-parity-prefix",
+      "fdc-ten-sectors",
+      "fdc-ready-attention",
+      "fdc-80-cylinders",
+      "fdc-equivalence-tie-off",
+      "wd37c65-recalibrate-steps",
+      "wd37c65-disk-change-polarity",
+      "wd37c65-rate",
+      "wd37c65-dmaen",
+      "fdc-equivalence-timer-tick",
+      "wd37c65-equivalence-timebase",
+      "wd37c65-equivalence-missing-default",
+      "wd37c65-clock-ignored",
+      "wd37c65-clock-300",
+      "wd37c65-clock-byte-slot",
+      "wd37c65-clock-missing",
+      "wd37c65-clock-media-timeout",
+      "pic-cascade-cas-compare",
+      "pic-cascade-cas-value",
+      "pic-cascade-master-silent",
+      "pic-cascade-icw3-step",
+      "pic-cascade-slave-isr",
+      "pic-cascade-sfnm",
+      "pic-equivalence-sngl",
+      "pic-equivalence-sngl-error",
+      "pic-equivalence-drive-phase",
+      "pic-equivalence-sp-strap",
+      "pic-cascade-slave-rotate",
+      "dma-equivalence-page-bits",
+      "dma-equivalence-page-decode",
+      "dma-equivalence-withdraw",
+      "dma-equivalence-cascade-type",
+      "dma-equivalence-plain-page-bits",
+      "dma-plain-withdraw",
+      "dma-plain-rotate",
+      "dma-plain-cascade-type",
+      "dma-plain-page-decode",
+      "at-dma-word-address",
+      "at-dma-page-map",
+      "at-dma-cascade-hlda",
+      "at-dma-controller2-a1",
+      "at-dma-ls612-index",
+      "at-dma-terminal-count",
+      "pit8254-mode3-odd",
+      "pit8254-null-count",
+      "pit8254-status-first",
+      "pit8254-latch-once",
+      "pit8254-mode2-reload",
+      "pit8254-trigger-flip-flop",
+      "pit8254-mode4-one-strobe",
+      "pit8254-bcd-borrow",
+      "pit8254-mode0-first-byte",
+      "pit8254-control-out",
+      "pit8254-readback-select",
+      "pit8254-unlatch",
+      "pit8254-gate-out-high",
+      "pit8254-at-gate",
+      "pit8254-mode-alias",
+      "pit8254-load-no-decrement",
+      "pit8254-periodic-reload",
+      "pit8254-mode0-gate"
+    ],
+    "new_suites": {
+      "pit8254": {
+        "passed": true,
+        "cases": 160,
+        "clk_pulses": 3175368,
+        "cycles": 3177563,
+        "checks": 2476977
+      },
+      "pit8254-at": {
+        "passed": true,
+        "cases": 7,
+        "cycles": 19596788,
+        "clk_ticks": 487136,
+        "irq0_edges": 8,
+        "refresh_edges": 23424,
+        "checks": 826
+      }
+    },
+    "new_mutations_caught": {
+      "pit8254-mode3-odd": "pit8254",
+      "pit8254-null-count": "pit8254",
+      "pit8254-status-first": "pit8254",
+      "pit8254-latch-once": "pit8254",
+      "pit8254-mode2-reload": "pit8254",
+      "pit8254-trigger-flip-flop": "pit8254",
+      "pit8254-mode4-one-strobe": "pit8254",
+      "pit8254-bcd-borrow": "pit8254",
+      "pit8254-mode0-first-byte": "pit8254",
+      "pit8254-control-out": "pit8254",
+      "pit8254-readback-select": "pit8254-at",
+      "pit8254-unlatch": "pit8254",
+      "pit8254-gate-out-high": "pit8254-at",
+      "pit8254-at-gate": "pit8254-at",
+      "pit8254-mode-alias": "pit8254",
+      "pit8254-load-no-decrement": "pit8254-at",
+      "pit8254-periodic-reload": "pit8254",
+      "pit8254-mode0-gate": "pit8254"
+    },
+    "existing_observations_identical_to_baseline": {
+      "dma": "e47873c83b561393",
+      "fdc": "68d10920de8bbe0e",
+      "fdc-80-cylinders": "68323ab5ae8752a1",
+      "fdc-args": "c4bd55745c2494f1",
+      "fdc-equivalence": "4c33b01081f55ec9",
+      "fdc-equivalence-80": "accf2ff5f4a4945e",
+      "fdc-equivalence-b": "ae734916a7ed6e56",
+      "fdc-equivalence-b80": "bb49057bea2b1c34",
+      "fdc-equivalence-split": "4c33b01081f55ec9",
+      "fdc-equivalence-split-80": "accf2ff5f4a4945e",
+      "fdc-equivalence-split-b": "ae734916a7ed6e56",
+      "fdc-equivalence-split-b80": "bb49057bea2b1c34",
+      "fdc-ready": "c042412c0c13d5c3",
+      "fdc-seek-delay": "ab9eec6e498c9a96",
+      "fdc-ten-sectors": "aafce64e20ccf217",
+      "keyboard": "78d9e2b1bc0c1ce1",
+      "mouse": "7fe187950c9dd17c",
+      "pic": "71ff4fce0db169a5",
+      "pic-at-pair": "f4ce1323b5be5926",
+      "pic-equivalence": "a7a923d0a3cb5fa4",
+      "pic-equivalence-cascade-single": "f4c7e4cf3e5ef52a",
+      "pit": "141ad52f9fe52b71",
+      "rtc": "9d53c022afc83e63",
+      "rtc-1512-profile": "a305070ac08d2a9a",
+      "rtc-1640-profile": "a305070ac08d2a9a",
+      "rtc-bcd-raw": "9c9b2136f0e1c0b7",
+      "rtc-calendar-cones": "c71c9997380f34b3",
+      "rtc-raw-0": "7db52e6c81be82a4",
+      "rtc-raw-1": "7db52e6c81be82a4",
+      "uart": "6f19e12ab51b77a1",
+      "uart-clock": "3bdf64f57da903a4",
+      "uart-equivalence": "9e2d527f10701005",
+      "wd37c65": "198639927eef4e21",
+      "wd37c65-equivalence": "82f0cbee75efbf78",
+      "wd37c65-equivalence-short": "1f6ce4ebbabee647"
+    },
+    "observation_hash_note": "First 16 hex digits of the sha256 of observation.json, equal to the hashes in verification/dma8237-at-20261123.json; dma-equivalence, dma-equivalence-plain, dma-plain and dma-at-pair give the JSON that record holds. Not compared (no earlier hash), run and passed: wd37c65-clock-28, wd37c65-clock-48, wd37c65-clock-50."
+  },
+  "not_modelled": [
+    "pin timing: GATE, CLK and WR setup and hold, the notes of Figures 17 and 18, the CLK set-up for latching",
+    "the undefined power-up state and the 3-state bus",
+    "the AT board logic: port 61h, refresh flip-flop, speaker filter, IRQ wiring"
+  ],
+  "not_run": [
+    "Quartus synthesis or fit",
+    "any core using palim_pit8254",
+    "comparison with a physical 8254"
+  ],
+  "physical_hardware_validated": false
+}

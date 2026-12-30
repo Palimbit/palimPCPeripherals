@@ -1,0 +1,224 @@
+{
+  "schema": "palimbit-additive-maintenance-v1",
+  "date": "2026-11-24",
+  "baseline_revision": "f978973",
+  "applies_after": "verification/game-adapter-20261124.json",
+  "summary": "palim_ns16450, the National Semiconductor NS16450 / INS8250A UART of ISA multi-I/O cards, and palim_ns16450_xin, its 1.8432 MHz XIN enable from any service clock, are added as a new component, first for the M396F 386SX board (COM1/COM2). They share no logic with palim_uart8250, palim_uart_clock48 or any other module, which are unchanged, so every existing consumer is bit-identical. Every existing suite gives the same observation as the baseline run. The UART is tested against the registers, timing figures and rules of its data sheet. Simulation, plus a component-level fit.",
+  "tracking": "NS16450 UART",
+  "sources": {
+    "National Semiconductor Data Communications / Local Area Networks / UARTs Handbook, 1990: NS16450, INS8250A, NS16C450, INS82C50A Universal Asynchronous Receiver/Transmitter (printed pages 4-19 to 4-35); NS16550A (printed pages 4-36 to 4-56), context only": {
+      "url": "https://www.bitsavers.org/components/national/_dataBooks/1990_National_Data_Communications_LAN_UARTs_Handbook.pdf",
+      "sha256": "f7d4b6be99e95bd5c379e2c0b3ef444fb31aea576854aae11cc74308fa5614bf"
+    },
+    "used": "NS16450 (printed pages): general description, features, false start bit detection, divisors 1 to 2^16-1, 1/1.5/2 stop bits, diagnostic capabilities (p.4-19); AC characteristics: baud divisor range, tSCD, tSINT, tRINT (p.4-22); tHR, tIR, tIRS 24-40, tSI 16-24, tSTI 8, tMDO, tRIM, tSIM (p.4-23); Receiver Timing (8 CLKS to the sample, sample clock per bit, interrupt at the stop sample), Transmitter Timing, MODEM Controls Timing (p.4-25); Register Addresses table, A0-A2, BAUDOUT (p.4-26); CS, CTS, DCD, DSR, DTR, INTR, MR, OUT 1, OUT 2, RCLK, RI, RTS, SIN, SOUT pins (p.4-27); Table I reset functions (p.4-28); 8.1 LCR word length and stop bits, Table II summary of registers and note 1 (p.4-29); LCR parity, stick parity, break and its note, DLAB, Table III 1.8432 MHz divisors (p.4-30); 8.3 baud generator, immediate counter load, divisor 0, 56k note; 8.4 LSR DR, OE, PE, FE with resynchronization, BI with the half-bit restart, THRE, TEMT, bit 7, LSR write note; Table V interrupt control functions (p.4-31); 8.5 IIR freeze and bits, 8.6 IER, 8.7 MCR and loop mode (p.4-32); 8.8 MSR, 8.9 SCR (p.4-33). NS16550A, only for the list of differences: general description (p.4-36), RXRDY/TXRDY (p.4-47), baud generator 2 to 2^16-1 (p.4-51), 8.5 FIFO Control Register (p.4-52), IIR FIFO and timeout bits (p.4-53).",
+    "note": "The handbook is not included in the repository; it is kept local-only in the library intake folder (manufacturer data sheet, redistribution not established). No emulator or other core was consulted for behaviour, and palim_uart8250 was neither instantiated nor used as a source."
+  },
+  "added": {
+    "rtl/chips/palim_ns16450_xin.sv": "7ffa722f4898cfc236974d9c85d7a72d6e3235c3f119773c327d4aa02b5e0812",
+    "rtl/chips/palim_ns16450.sv": "9d3804cd78668e7dc5336abbf07f68ba877dfe56369d8c6f84bf5181ceafa9d3",
+    "sim/ns16450_lab.sv": "5a7949e29b1fe0cad256c924a8e785a02e5728cd437aabb284a79fb68b65ba75",
+    "sim/ns16450_test.cpp": "bd447c834de60d1c383c8fdf347727138c00ea7786972476941089f20bb8fcf9",
+    "docs/ns16450.md": "9e341f1592a1eb83c90e12e2ee7763c99c0d1efbc6689e9f79182c52ff112482"
+  },
+  "changes": {
+    "README.md": {
+      "before_sha256": "ceb557fae99bcaf31b1f2da0067732e11d056044d23726ac2fa717a7942aaf32",
+      "after_sha256": "7b00baf0c96e497bbfba031caa3e85c25885a57004fa523d7500de76f9890ec6",
+      "reason": "palim_ns16450 row, link to docs/ns16450.md, one hundred and forty-nine negative controls."
+    },
+    "NOTICE.md": {
+      "before_sha256": "e5b30db6ac5a21101063112f9e72630fbdf70437513a8e0b6733e7c3d96182bc",
+      "after_sha256": "ddd4b23abd475ecc666e4871ae710ef920b4a5907f410dcbfa1b6ec1a14290c1",
+      "reason": "Sources of palim_ns16450; points to this record."
+    },
+    "component.json": {
+      "before_sha256": "975c5173d6f1b0e0e35ab0c0270ed0986685d2b3945d3c0d3f3a71a6bdae51c6",
+      "after_sha256": "fc009529c4e70eb8aaeb6d8ab19ddb84ede0882a70de10fb0128497d58fef859",
+      "reason": "palim_ns16450_xin and palim_ns16450 in rtl.all, new group optional_ns16450; sim/ns16450_lab.sv in test_support_rtl; suites ns16450 and ns16450-48; twenty-three new negative controls."
+    },
+    "docs/interface.md": {
+      "before_sha256": "15d3c64e6b48a3cbdf68fc0ea850ce385c6e174b3d98a4b31a7a685943f1cc7d",
+      "after_sha256": "bc3a41e003f2cb37596fe7750e19d790755819dec9cedbc110c2a3fa523ae986",
+      "reason": "palim_ns16450 entry."
+    },
+    "rtl/all.f": {
+      "before_sha256": "d315b17c66db7aae91031e343e75a31de95ff54c29c699a15b324fe7a59f5453",
+      "after_sha256": "67681dd681b5547afb4c440cd29abc769bf73e93d1abdb5027b6926bf6c30d3e",
+      "reason": "palim_ns16450_xin and palim_ns16450 added."
+    },
+    "tools/rename_record.py": {
+      "before_sha256": "d0570cdc4a8481935a7f2ec715d8429188ff8e9618ef588e5be212cc2be05bd1",
+      "after_sha256": "22c62a1e30026b81e9ef93b1519e8a17b46a26d05bae68897bb5b7841d4957bb",
+      "reason": "This record added to the list of later records."
+    }
+  },
+  "other_changes": {
+    ".gitattributes": {
+      "before_sha256": "a4f625636d31aec7888e8f565f539a23ba5dbfdd6e36238a28ccf6ff19b339f1",
+      "after_sha256": "d0605a4af78cc2034c9e136b6d2ffe210b863bcf647505b75c8f718777cc2a92",
+      "reason": "-text for the files hashed here."
+    }
+  },
+  "ns16450": {
+    "modules": {
+      "palim_ns16450": "NS16450 / INS8250A: RBR/THR, IER, IIR, LCR, MCR, LSR, MSR, SCR, DLL/DLM; baud generator; transmitter and receiver with 5-8 bits, odd/even/mark/space parity, 1/1.5/2 stop bits, break; prioritized interrupts; MODEM lines and loop mode; byte bus with one accepted request and a held response.",
+      "palim_ns16450_xin": "XIN enable: phase accumulator adding 1843200/g modulo CLOCK_HZ/g, exact average, periods floor or ceiling of CLOCK_HZ/1843200."
+    },
+    "clock": "xin_tick is one service clock per XIN cycle (1.8432 MHz, Table III p.4-30); BAUDOUT = XIN / divisor; a PC card ties RCLK to BAUDOUT. At 80 MHz palim_ns16450_xin adds 72 modulo 3125 (periods of 43 or 44 clocks); at 48 MHz 24 modulo 625.",
+    "readings": {
+      "transmitter_start": "tSI 16-24 and tIRS 24-40 (p.4-23) are ranges; the module takes 16 and 24 BAUDOUT cycles. tSTI is 8: with THR full at the end of the stop bits the next start bit follows at once and THRE returns 8 cycles into it.",
+      "thre_interrupt_on_enable": "Setting IER bit 1 with THR empty raises the THRE interrupt (LSR bit 5 text, p.4-31).",
+      "break_in_loop": "Break acts only on SOUT (p.4-30) and the loop takes the shift register output (p.4-32): break does not reach the looped data. The feature list (p.4-19) names break simulation without saying how.",
+      "register_writes": "Writes to LSR (factory test only, p.4-31), IIR and MSR are ignored.",
+      "scratch_reset": "MR clears SCR: the MR pin text clears all registers but RBR, THR and the divisor latches (p.4-27); Table I does not list SCR.",
+      "framing_resync": "After FE the stop sample counts as the start sample of the next character; data bits follow 16 RCLKs apart (p.4-31).",
+      "break_detection": "BI is detected at the stop sample of an all-zero character; one 0 character with FE and BI is loaded, then 8 RCLKs of marking are needed to restart (p.4-31).",
+      "rbr_upper_bits": "RBR bits above the word length read 0.",
+      "divisor_zero": "Divisor 0 (not recommended, p.4-31) divides by 65536.",
+      "baud_limits": "The 3.1 MHz XIN and 56k bit/s limits (p.4-31) are not enforced; divisor 1 at 1.8432 MHz gives 115200 bit/s.",
+      "same_clock_events": "An event in the same clock as the LSR, RBR or MSR read that clears it is kept."
+    }
+  },
+  "tests": {
+    "all_suites_passed": true,
+    "suites": 53,
+    "verilator_version": "Verilator 5.050 2026-07-01 rev vUNKNOWN-built20260702",
+    "run": "build ns16450-20261124-all3: tools/run_tests.py --all on this change",
+    "existing_suites_same_observation_as": "build gameport-20261124-all1 (51 suites, recorded in verification/game-adapter-20261124.json; main at f978973)",
+    "existing_observations_identical_to_baseline": {
+      "pic": "71ff4fce0db169a5",
+      "dma": "e47873c83b561393",
+      "uart": "6f19e12ab51b77a1",
+      "keyboard": "78d9e2b1bc0c1ce1",
+      "mouse": "7fe187950c9dd17c",
+      "pit": "141ad52f9fe52b71",
+      "uart-clock": "3bdf64f57da903a4",
+      "rtc": "9d53c022afc83e63",
+      "rtc-1512-profile": "a305070ac08d2a9a",
+      "rtc-1640-profile": "a305070ac08d2a9a",
+      "fdc-seek-delay": "ab9eec6e498c9a96",
+      "rtc-bcd-raw": "9c9b2136f0e1c0b7",
+      "rtc-raw-0": "7db52e6c81be82a4",
+      "rtc-raw-1": "7db52e6c81be82a4",
+      "rtc-calendar-cones": "c71c9997380f34b3",
+      "uart-equivalence": "9e2d527f10701005",
+      "fdc": "68d10920de8bbe0e",
+      "fdc-args": "c4bd55745c2494f1",
+      "fdc-ready": "c042412c0c13d5c3",
+      "fdc-ten-sectors": "aafce64e20ccf217",
+      "fdc-80-cylinders": "68323ab5ae8752a1",
+      "fdc-equivalence": "4c33b01081f55ec9",
+      "fdc-equivalence-b": "ae734916a7ed6e56",
+      "fdc-equivalence-80": "accf2ff5f4a4945e",
+      "fdc-equivalence-b80": "bb49057bea2b1c34",
+      "wd37c65": "ef0aa14001097411",
+      "wd37c65-datasheet": "ca198ff893d2f7b2",
+      "fdc-equivalence-split": "4c33b01081f55ec9",
+      "fdc-equivalence-split-b": "ae734916a7ed6e56",
+      "fdc-equivalence-split-80": "accf2ff5f4a4945e",
+      "fdc-equivalence-split-b80": "bb49057bea2b1c34",
+      "wd37c65-equivalence": "82f0cbee75efbf78",
+      "wd37c65-equivalence-short": "1f6ce4ebbabee647",
+      "wd37c65-clock-48": "d384821212ce4260",
+      "wd37c65-clock-28": "dc16bc7774fdd150",
+      "wd37c65-clock-50": "aa963f2abb3ab211",
+      "wd37c65-clock-80": "7c911da8030c088c",
+      "wd37c65-differential": "3854d812394c0da1",
+      "pic-at-pair": "f4ce1323b5be5926",
+      "pic-equivalence": "a7a923d0a3cb5fa4",
+      "pic-equivalence-cascade-single": "f4c7e4cf3e5ef52a",
+      "dma-equivalence": "39f751ef8314cfd7",
+      "dma-equivalence-plain": "090229fff7a84e73",
+      "dma-at-pair": "e7610d9daa42a44f",
+      "dma-plain": "455e8022a8c6a16a",
+      "pit8254": "913552c06f3961c9",
+      "pit8254-at": "6798cef1addfd326",
+      "ata-disk": "5a40ae1c78d4de7d",
+      "ata-disk-timing": "2300c878ebe6db03",
+      "ne558": "88354bb9d3eb598f",
+      "game-adapter": "48fe02364f3a0859"
+    },
+    "lint_clean": true,
+    "lint_note": "tools/check_lint.py with palim_ns16450_xin and palim_ns16450 in rtl/all.f: no warning.",
+    "new_suites": {
+      "ns16450": {
+        "passed": true,
+        "clock_hz": 80000000,
+        "cases": 15,
+        "cycles": 25662345,
+        "ticks": 110311,
+        "characters_sent": 323,
+        "characters_received": 379,
+        "checks": 25650653
+      },
+      "ns16450-48": {
+        "passed": true,
+        "clock_hz": 48000000,
+        "cases": 15,
+        "cycles": 15647467,
+        "ticks": 110311,
+        "characters_sent": 323,
+        "characters_received": 379,
+        "checks": 15679196
+      }
+    },
+    "new_mutations_caught": {
+      "ns16450-iir-priority": "ns16450",
+      "ns16450-thre-iir-clear": "ns16450",
+      "ns16450-thre-enable": "ns16450",
+      "ns16450-lsr-dr": "ns16450",
+      "ns16450-overrun": "ns16450",
+      "ns16450-stick-parity": "ns16450",
+      "ns16450-rx-parity": "ns16450",
+      "ns16450-stop-1.5": "ns16450",
+      "ns16450-sample-point": "ns16450",
+      "ns16450-false-start": "ns16450",
+      "ns16450-break-mark": "ns16450",
+      "ns16450-break-detect": "ns16450",
+      "ns16450-fe-resync": "ns16450",
+      "ns16450-loop-msr": "ns16450",
+      "ns16450-teri-edge": "ns16450",
+      "ns16450-msr-read": "ns16450",
+      "ns16450-divisor-load": "ns16450",
+      "ns16450-mr-divisor": "ns16450",
+      "ns16450-out2-loop": "ns16450",
+      "ns16450-tsi": "ns16450",
+      "ns16450-tsti": "ns16450",
+      "ns16450-break-sout": "ns16450",
+      "ns16450-xin-ratio": "ns16450"
+    },
+    "negative_note": "Each ns16450- control was run with tools/run_tests.py --negative and failed with its expected message. The other controls target files this change does not touch."
+  },
+  "fit": {
+    "tool": "Quartus Prime Lite 21.1.0 Build 842",
+    "device": "5CSEBA6U23I7 (Cyclone V)",
+    "top": "palim_ns16450 with palim_ns16450_xin (CLOCK_HZ 80000000), RCLK tied to BAUDOUT, in a fit-only wrapper",
+    "clock_mhz": 80,
+    "ports": "all virtual except clk",
+    "seed": 1,
+    "setup_slack_ns_slow_100c": 6.935,
+    "hold_slack_ns_slow_100c": 0.426,
+    "fmax_mhz_slow_100c": 179.69,
+    "alms": 215,
+    "registers": 174,
+    "block_memory_bits": 0,
+    "dsp_blocks": 0,
+    "rtl_sha256": {
+      "rtl/chips/palim_ns16450.sv": "9d3804cd78668e7dc5336abbf07f68ba877dfe56369d8c6f84bf5181ceafa9d3",
+      "rtl/chips/palim_ns16450_xin.sv": "7ffa722f4898cfc236974d9c85d7a72d6e3235c3f119773c327d4aa02b5e0812"
+    },
+    "note": "Component-level timing/fit only; not a board fit and not hardware qualification."
+  },
+  "not_modelled": [
+    "the bus pins and their nanosecond timing: CS0-CS2, ADS, CSOUT, DDIS, RD/WR polarity (p.4-22, p.4-23, p.4-26)",
+    "the crystal oscillator and XOUT; XIN is an enable",
+    "the undefined power-up state of RBR, THR, DLL and DLM",
+    "the NS16550A FIFOs, FCR and DMA pins (a separate part)",
+    "the PC card board logic: port decode, OUT 2 gating of INTR, RS-232 drivers"
+  ],
+  "not_run": [
+    "any core using palim_ns16450",
+    "comparison with a physical NS16450 or INS8250A"
+  ],
+  "physical_hardware_validated": false
+}

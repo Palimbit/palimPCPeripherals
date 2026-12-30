@@ -1,0 +1,261 @@
+{
+  "schema": "palimbit-additive-maintenance-v1",
+  "date": "2026-11-23",
+  "baseline_revision": "8152bfa",
+  "applies_after": "verification/wd37c65-clock-hz-20261122.json",
+  "summary": "palim_pic8259_core gets an optional cascade mode (parameter CASCADE, default 0) after the Intel 8259A data sheet: ICW3, master and slave roles (SP strap or buffered-mode M/S), CAS0-2 as explicit ports, vectors from the master or the addressed slave at the second INTA, special fully nested mode in a master. palim_pic8259 keeps its ports and is the same logic with CASCADE=0; it is proven cycle-equivalent to its file at 8152bfa, and every existing suite gives a byte-identical observation. An IBM AT master/slave pair is tested with the AT BIOS initialisation. Simulation only.",
+  "issue": "Palimbit/palimPCPeripherals-dev#12",
+  "sources": {
+    "Intel 8259A data sheet, 231468-003, December 1988": {
+      "url": "https://www.cs.cmu.edu/~410/doc/8259A.pdf",
+      "sha256": "c15120c15ca70152d6432b8b0adaedc184973cc970129a6f499e4953f5594674"
+    },
+    "IBM 5170 Technical Reference, 6280070, September 1985": {
+      "url": "https://www.minuszerodegrees.net/manuals/IBM_5170_Technical_Reference_6280070_SEP85.pdf",
+      "sha256": "04e83b4df038ddc9d2c45f7465ff19c1ed5628ae9826d0e3066aadd2c0740276"
+    },
+    "used": "8259A (printed pages): pin functions of CAS0-2, SP/EN and INT (p.2, Table 1); cascade buffer/comparator, 8086 INTA sequence and default level 7 with CAS (p.7); freeze at the first INTA, master CAS at the end of the first pulse, vector from master or slave at the second (p.9); ICW1 actions, SNGL, ICW3 master and slave forms (p.10); ICW4 SFNM, BUF, M/S, AEOI, uPM (p.11); slave ID equals the master input (p.12, note); EOI twice in cascade, AEOI in master and slave on 1985 and later parts (p.15); poll (p.16); special fully nested mode, default IR7, buffered mode (p.18); cascade mode, CAS valid from the first to the last INTA trailing edge, cascade lines inactive for inputs without a slave (p.19); TCVIAL cascade setup to the second INTA, slave only (p.21). IBM 5170: hardware interrupt listing and priority (p.1-12), POST initialisation master 11h 08h 04h 01h and slave 11h 70h 02h 01h (p.5-36), EOI to the slave then the master (p.5-86).",
+    "note": "The documents are not included in the repository. No emulator or other core was consulted for behaviour."
+  },
+  "reference_copy": {
+    "sim/reference/palim_pic8259_previous.sv": {
+      "from": "rtl/chips/palim_pic8259.sv at the baseline revision",
+      "from_sha256": "8ac7b6e0e11b596acfdb4bf4e9c4dd9d09f46496df1e55e32ba58a5ca697facf",
+      "change": "module renamed to palim_pic8259_previous and a two-line comment added after the license line; undoing both gives the baseline bytes (checked when this record was written)"
+    }
+  },
+  "added": {
+    "sim/reference/palim_pic8259_previous.sv": "7148e186494151ed464d781a267d2e2313f8a44ebe14cedae2ab970cb3f2d07f",
+    "sim/pic_equivalence_lab.sv": "47f516f44b2fd930cdee48d848b7c7b6fdbf16ceeccda20c1eb9e1f3a5e9d653",
+    "sim/pic_equivalence_test.cpp": "4237c7ef230d01ab74ff1129263e24ab3d2d9ef399a033c48cf9750ce529b7ab",
+    "sim/pic_pair_lab.sv": "52fa69ac72ca4199caba955a666add762e142119fff2a4f68ca0d5112ca85e67",
+    "sim/pic_pair_test.cpp": "063f9ff63c67a7664fc94bc6f9da2244ecf03d2dfc81bf73d22b914878bc1a38",
+    "docs/pic8259.md": "50371c47b771cadb8fdcad45f40ca9e125ef4326715a544c6ef66ef6375ae278"
+  },
+  "changes": {
+    "rtl/chips/palim_pic8259.sv": {
+      "before_sha256": "8ac7b6e0e11b596acfdb4bf4e9c4dd9d09f46496df1e55e32ba58a5ca697facf",
+      "after_sha256": "5f617bca5ddcb814fe2a79df1599d2e14ee0f02b92c50d66a6ad27cace98b0b8",
+      "reason": "palim_pic8259 keeps its ports and becomes palim_pic8259_core with CASCADE=0. palim_pic8259_core adds CASCADE (default 0) and the ports sp, cas_in, cas_out, cas_drive, rsp_drive: ICW1 SNGL=0 and ICW3, master CAS drive on cascaded inputs, slave CAS compare and vector at the second INTA, buffered-mode M/S, SFNM in a master. Cycle equivalence with the file at 8152bfa is tested."
+    },
+    "README.md": {
+      "before_sha256": "3c6aec381f78c9db74639013015e6ba4649b53ce456d3695edf2c398cfd3bd15",
+      "after_sha256": "71667d1e512ae873ebf15b44981c233bd18e0bb873f1b72fdb49456151ab98d7",
+      "reason": "palim_pic8259 row, link to docs/pic8259.md, forty-two negative controls."
+    },
+    "NOTICE.md": {
+      "before_sha256": "04a6fc53dd34ec201f276f84c98df979fa7c85f11a8348b74e0f4c2f03d3cc95",
+      "after_sha256": "653c46ff31f8e36ec35c1486fff104c494024591626e6243a4525f2f332bf428",
+      "reason": "Source of the cascade mode; points to this record."
+    },
+    "component.json": {
+      "before_sha256": "49b0cd10b07487a317e382f632af968d498a1c7097b3d0d19b4b3e36794f638c",
+      "after_sha256": "d0d5c5563ac6d2fcf62ee51f1502d031e46c684024873acdf9add616e3083697",
+      "reason": "Test support files (frozen copy, equivalence lab, AT pair lab); suites pic-at-pair, pic-equivalence, pic-equivalence-cascade-single; eleven new negative controls."
+    },
+    "docs/interface.md": {
+      "before_sha256": "1102291292cc92ed875f6c50dad8c86f92514b56465c4fc216c3e4359bb28def",
+      "after_sha256": "bee6f4664912e91c94d21dac054c150864efb05e307f39a36e17a5df8732cd76",
+      "reason": "palim_pic8259 entry: MCS-80 still unsupported; palim_pic8259_core with CASCADE=1 and its ports."
+    },
+    "tools/rename_record.py": {
+      "before_sha256": "91f3e78c345e6a3b49a92d2af2a58f4b9abf6d0bf098e3e968d99b4f23e0f7f9",
+      "after_sha256": "02edf2cb3ceca46459a2d62b55072654a3b26154fdd889d42d39d67ddde64692",
+      "reason": "This record added to the list of later records."
+    }
+  },
+  "other_changes": {
+    ".gitattributes": {
+      "before_sha256": "45f0851d1c103a54176beb8179094212e542fe6562ad8fe51e75d1aee4b8049f",
+      "after_sha256": "782090ea77bc4079a3972f50645e14eca7865668c54821e28a7a428d5d044e21",
+      "reason": "-text for the files hashed here."
+    }
+  },
+  "cascade": {
+    "parameter": "palim_pic8259_core CASCADE: 0 (default) is palim_pic8259, ICW1 SNGL=0 rejected with error; 1 accepts SNGL=0 and the ICW3 step.",
+    "ports": {
+      "sp": "in, SP/EN as a static strap when ICW4 BUF=0: 1 master, 0 slave",
+      "cas_in[2:0]": "in, CAS0-2 seen by a slave",
+      "cas_out[2:0]": "out, CAS0-2 driven by a master, 0 when idle",
+      "cas_drive": "out, master drives CAS: first INTA of a cascaded input until inta_end after the second",
+      "rsp_drive": "out, with each response: the INTA response puts rdata on the data bus"
+    },
+    "readings": {
+      "slave_isr": "The data sheet does not say when a slave sets its ISR bit; the model sets it at the second INTA when cas_in equals its ID (CAS must be valid then, p.21 TCVIAL). An unaddressed slave changes nothing at that pulse.",
+      "sfnm": "Applied only to master inputs marked in ICW3; the data sheet describes the exception only for slaves (p.18). Rejected in a slave or a single chip.",
+      "aeoi": "Accepted in master and slave (1985 and later parts, p.15).",
+      "int_during_inta": "Every chip holds INT low from its first INTA to inta_end after the second, as the single chip did; an unaddressed slave too.",
+      "slave_id_0": "CAS is 0 when idle, so a slave with ID 0 is addressed whenever the master serves its own input; two chips drive. Shown by the AT pair test."
+    }
+  },
+  "tests": {
+    "all_suites_passed": true,
+    "suites": 38,
+    "verilator_version": "Verilator 5.050 2026-07-01 rev vUNKNOWN-built20260702",
+    "lint_clean": true,
+    "lint_note": "tools/check_lint.py (palim_pic8259 elaborates palim_pic8259_core with CASCADE=0), and palim_pic8259_core linted with -Wall at CASCADE 0 and 1: no warning.",
+    "negative_controls_detected": [
+      "pic-EOI",
+      "dma-count",
+      "uart-overrun",
+      "keyboard-order",
+      "mouse-clear",
+      "pit-latch",
+      "pit-gate",
+      "uart-clock-ratio",
+      "rtc-C-clear",
+      "rtc-NVR-address",
+      "rtc-seed-policy",
+      "fdc-seek-factor",
+      "rtc-bcd-raw",
+      "rtc-calendar-alias",
+      "uart-parity-prefix",
+      "fdc-ten-sectors",
+      "fdc-ready-attention",
+      "fdc-80-cylinders",
+      "fdc-equivalence-tie-off",
+      "wd37c65-recalibrate-steps",
+      "wd37c65-disk-change-polarity",
+      "wd37c65-rate",
+      "wd37c65-dmaen",
+      "fdc-equivalence-timer-tick",
+      "wd37c65-equivalence-timebase",
+      "wd37c65-equivalence-missing-default",
+      "wd37c65-clock-ignored",
+      "wd37c65-clock-300",
+      "wd37c65-clock-byte-slot",
+      "wd37c65-clock-missing",
+      "wd37c65-clock-media-timeout",
+      "pic-cascade-cas-compare",
+      "pic-cascade-cas-value",
+      "pic-cascade-master-silent",
+      "pic-cascade-icw3-step",
+      "pic-cascade-slave-isr",
+      "pic-cascade-sfnm",
+      "pic-equivalence-sngl",
+      "pic-equivalence-sngl-error",
+      "pic-equivalence-drive-phase",
+      "pic-equivalence-sp-strap",
+      "pic-cascade-slave-rotate"
+    ],
+    "cycle_equivalence": {
+      "pic-equivalence": "palim_pic8259 against the file at 8152bfa, 8 seeds x 2500000 cycles, every output compared before and after each clock edge; traffic includes ICW1 with SNGL=0 and ICW3 bytes",
+      "pic-equivalence-cascade-single": "palim_pic8259_core with CASCADE=1, sp and cas_in random, against the same file, 8 seeds x 2500000 cycles, ICW1 always SNGL=1; cas_drive must stay 0",
+      "mutations_caught": {
+        "pic-equivalence-sngl": "pic-equivalence",
+        "pic-equivalence-sngl-error": "pic-equivalence",
+        "pic-equivalence-drive-phase": "pic-equivalence",
+        "pic-equivalence-sp-strap": "pic-equivalence-cascade-single"
+      },
+      "observations": {
+        "pic-equivalence": {
+          "passed": true,
+          "mode": 0,
+          "seeds": 8,
+          "cycles": 20000000,
+          "compares": 40000000,
+          "accepted": 6646807,
+          "writes": 3873027,
+          "icw1": 666363,
+          "initializations": 131503,
+          "initialized_cycles": 4351584,
+          "vectors": 197245,
+          "spurious_ir7_vectors": 68500,
+          "error_responses": 4819233,
+          "nonspecific_or_specific_eoi": 321557,
+          "status_or_poll_reads": 333618,
+          "resets": 1350,
+          "inta_end_cycles": 4000584,
+          "stalled_cycles": 4999334,
+          "rsp_drive_checks": 0
+        },
+        "pic-equivalence-cascade-single": {
+          "passed": true,
+          "mode": 1,
+          "seeds": 8,
+          "cycles": 20000000,
+          "compares": 40000000,
+          "accepted": 6606461,
+          "writes": 3763644,
+          "icw1": 684589,
+          "initializations": 187475,
+          "initialized_cycles": 6214711,
+          "vectors": 282137,
+          "spurious_ir7_vectors": 92644,
+          "error_responses": 3991645,
+          "nonspecific_or_specific_eoi": 330782,
+          "status_or_poll_reads": 341028,
+          "resets": 1348,
+          "inta_end_cycles": 3996706,
+          "stalled_cycles": 4997789,
+          "rsp_drive_checks": 2330734
+        }
+      }
+    },
+    "at_pair": {
+      "suite": "pic-at-pair",
+      "observation": {
+        "passed": true,
+        "cases": 32795,
+        "property_checks": 6310063,
+        "irq_combinations": 32767,
+        "cycles": 2884774
+      },
+      "mutations_caught": {
+        "pic-cascade-cas-compare": "pic-at-pair",
+        "pic-cascade-cas-value": "pic-at-pair",
+        "pic-cascade-master-silent": "pic-at-pair",
+        "pic-cascade-icw3-step": "pic-at-pair",
+        "pic-cascade-slave-isr": "pic-at-pair",
+        "pic-cascade-sfnm": "pic-at-pair",
+        "pic-cascade-slave-rotate": "pic-at-pair"
+      }
+    },
+    "existing_observations_identical_to_baseline": {
+      "dma": "e47873c83b561393",
+      "fdc": "68d10920de8bbe0e",
+      "fdc-80-cylinders": "68323ab5ae8752a1",
+      "fdc-args": "c4bd55745c2494f1",
+      "fdc-equivalence": "4c33b01081f55ec9",
+      "fdc-equivalence-80": "accf2ff5f4a4945e",
+      "fdc-equivalence-b": "ae734916a7ed6e56",
+      "fdc-equivalence-b80": "bb49057bea2b1c34",
+      "fdc-equivalence-split": "4c33b01081f55ec9",
+      "fdc-equivalence-split-80": "accf2ff5f4a4945e",
+      "fdc-equivalence-split-b": "ae734916a7ed6e56",
+      "fdc-equivalence-split-b80": "bb49057bea2b1c34",
+      "fdc-ready": "c042412c0c13d5c3",
+      "fdc-seek-delay": "ab9eec6e498c9a96",
+      "fdc-ten-sectors": "aafce64e20ccf217",
+      "keyboard": "78d9e2b1bc0c1ce1",
+      "mouse": "7fe187950c9dd17c",
+      "pic": "71ff4fce0db169a5",
+      "pit": "141ad52f9fe52b71",
+      "rtc": "9d53c022afc83e63",
+      "rtc-1512-profile": "a305070ac08d2a9a",
+      "rtc-1640-profile": "a305070ac08d2a9a",
+      "rtc-bcd-raw": "9c9b2136f0e1c0b7",
+      "rtc-calendar-cones": "c71c9997380f34b3",
+      "rtc-raw-0": "7db52e6c81be82a4",
+      "rtc-raw-1": "7db52e6c81be82a4",
+      "uart": "6f19e12ab51b77a1",
+      "uart-clock": "3bdf64f57da903a4",
+      "uart-equivalence": "9e2d527f10701005",
+      "wd37c65": "198639927eef4e21",
+      "wd37c65-equivalence": "82f0cbee75efbf78",
+      "wd37c65-equivalence-short": "1f6ce4ebbabee647"
+    },
+    "observation_hash_note": "First 16 hex digits of the sha256 of observation.json. The 26 suites listed with a hash in the previous record give the same hash; the 6 equivalence suites whose observation JSON it holds give the same JSON. Not compared with the previous record (it keeps measured timing for them, not observations), run and passed: wd37c65-clock-28, wd37c65-clock-48, wd37c65-clock-50."
+  },
+  "not_modelled": [
+    "MCS-80/85 three-byte vectoring",
+    "the EN output of buffered mode",
+    "electrical CAS and INTA timing; a board must present cas_in to the slave before its second INTA"
+  ],
+  "not_run": [
+    "Quartus synthesis or fit",
+    "any core using palim_pic8259_core with CASCADE=1",
+    "comparison with a real 8259A pair"
+  ],
+  "physical_hardware_validated": false
+}

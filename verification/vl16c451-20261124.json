@@ -1,0 +1,195 @@
+{
+  "schema": "palimbit-additive-maintenance-v1",
+  "date": "2026-11-24",
+  "baseline_revision": "5825d55",
+  "applies_after": "verification/printer-adapter-20261124.json",
+  "summary": "palim_vl16c451, the VL16C451 (one 16C450-class UART and a bidirectional Centronics printer port in one package), is added as a new component with the chip's own bus pins. It instantiates no other module and no existing module is changed, so every existing consumer is bit-identical. Simulation only: no synthesis, fit or timing run was made and no chip was measured.",
+  "tracking": "VL16C451 UART and printer port",
+  "sources": {
+    "Silicon Logic LD1107/16C451, Universal asynchronous receiver and transmitter with parallel printer port (printed pages 2-3 to 2-20)": {
+      "sha256": "09bbc2a74983d49c2b1c0f0f04ae594fc56a897018c6ebd5c00ddfd0d02c1e46"
+    },
+    "Texas Instruments TL16C451, TL16C452 Asynchronous communications elements, SLLS053C, May 1989, revised August 1999": {
+      "sha256": "eda06a4fa8e91a5cf24a8392f3408e8d3912cfcd1e889e506fb4c39ee9818930"
+    },
+    "used": "LD1107: description and pinout (p.2-3), block diagram (p.2-4), symbol description (p.2-5 to p.2-7), programming table and register descriptions (p.2-8 to p.2-10), printer port registers (p.2-11, p.2-12), baud table, I/O select text and reset tables (p.2-12), printer programming and direction tables (p.2-13), register figures (p.2-14, p.2-15), AC characteristics (p.2-16, p.2-17), timing figures (p.2-19, p.2-20). TL16C451: pinout and terminal functions (p.2, p.5, p.6), switching characteristics (p.8, p.9), timing figures (p.10 to p.12), Tables 1 to 4 (p.14 to p.17), LCR, LSR, MCR, MSR (p.18 to p.20), parallel port registers (p.21), baud generator, RBR, THR (p.22).",
+    "note": "Neither document is included in the repository; both are kept local-only in the library record of a machine that uses the part (manufacturer data sheets, redistribution not established). The main source is the data sheet of a second-source part that declares itself pin and function compatible with the VL16C451; no data sheet printed by VLSI Technology was available. No emulator or other core was consulted for behaviour and no other module of this repository is instantiated."
+  },
+  "added": {
+    "rtl/chips/palim_vl16c451.sv": "96d950420006f92da2abd53f4c29296da9ef820115257f9d4fe74762c84787e8",
+    "sim/vl16c451_test.cpp": "e3fe182eb2082d52f159b0f85048085f05e34a7bf34dbc7263125287268f99c4",
+    "docs/vl16c451.md": "407f5892218aba2c328037208dd579f07a36ace9e137df695d60cbfc1f71ae4c"
+  },
+  "changes": {
+    "README.md": {
+      "before_sha256": "fb11404ff6b1131de07e43367fd08d307580c016e9fc59b693a96a87ec753d59",
+      "after_sha256": "7725dd62f46aa4d075d33ab5766e3893415b27f41dbb398dbe4edbd7aa09e9bd",
+      "reason": "palim_vl16c451 row, link to docs/vl16c451.md, two hundred and six negative controls."
+    },
+    "NOTICE.md": {
+      "before_sha256": "ee8c7905fc1b2f7d8eb99dc6f28134f05c6a1c7319d30aba4c7e9ab8a6ed79bc",
+      "after_sha256": "3c20092a1fe9ebe56826f1238c3ca2b8a438221184c694db5c8764e0fc64774c",
+      "reason": "Sources of palim_vl16c451; VLSI Technology and Silicon Logic among the named companies; points to this record."
+    },
+    "component.json": {
+      "before_sha256": "e5080bb37234f2650fa5d4fb0f14e729a9e0be66d8d5ab25f1a4cfc3bab4f816",
+      "after_sha256": "25c5ae6bfe26831c91722119ec1f9677fda46d4fc50e63e0187e9fc3a9f8cacd",
+      "reason": "palim_vl16c451 in rtl.all, new group optional_vl16c451; suite vl16c451; forty new negative controls."
+    },
+    "docs/interface.md": {
+      "before_sha256": "f53406a89ebd3479dfe7fa8a19907d52c8837826e1adba544900e09ac765bdcf",
+      "after_sha256": "f465da2089347a1a18426f9b2ea7ccebb976613603a8ca0f9736a53079542912",
+      "reason": "palim_vl16c451 entry."
+    },
+    "rtl/all.f": {
+      "before_sha256": "be9fd24f0b41578b513c731ce1787bab4f38525db25a5f870884bdfc8e5fd482",
+      "after_sha256": "1c636bd1cd6315df71ede1b6f7fdd9579e3112f601b6d7f4da5749f7cc9c8e87",
+      "reason": "palim_vl16c451 added."
+    },
+    "tools/rename_record.py": {
+      "before_sha256": "c0602e4ec9e39863deff9e8eff6cf5e7ef03ac42d7cdefe58e7ed4c0cb06a4e2",
+      "after_sha256": "e0517e2fd52a753904c62b43cda166dceb038faefea03271782d6b6564be2034",
+      "reason": "This record added to the list of later records."
+    }
+  },
+  "other_changes": {
+    ".gitattributes": {
+      "before_sha256": "dd1061f7ac2552dd569abab3de1b7e1b22d07b4afbc2f9ef5d8c3e40d89dd07c",
+      "after_sha256": "c0a466f677ae7e9c16447d4ab5da00b651de6b9f585c470a05a083fdebaf585c",
+      "reason": "-text for the files hashed here."
+    }
+  },
+  "vl16c451": {
+    "module": "palim_vl16c451: UART registers (receive/transmit holding, IER, ISR, LCR, MCR, LSR, MSR, scratchpad, divisor latches), baud generator, transmitter and receiver with 5-8 bits, odd/even/forced parity, 1/1.5/2 stop bits, break, prioritized interrupts with the INTS three-state enable, modem lines and loop-back; printer port, status, command, control and I/O select registers, direction table, ACK~ interrupt with ENIRQ~; CSA~/CSP~, A2-A0, IOR~/IOW~, RDOUT, RESET~.",
+    "readings": "docs/vl16c451.md, sections Readings and LD1107 and TL16C451, lists every reading and every difference between the two data sheets.",
+    "open": [
+      "No VLSI Technology data sheet: identity with the VL16C451 rests on the LD1107 sheet's compatibility claim.",
+      "The LD1107 sheet contradicts itself on the direction of PD7-PD0 (p.2-5, p.2-12, p.2-13, p.2-14); the module follows the table of p.2-13.",
+      "INTP polarity (p.2-4, p.2-7, p.2-12) and the reset value of control bit 5 and of the I/O select register are readings."
+    ]
+  },
+  "tests": {
+    "all_suites_passed": true,
+    "suites": 55,
+    "verilator_version": "Verilator 5.050 2026-07-01 rev vUNKNOWN-built20260702",
+    "run": "builds vl16c451-20261124-all3-<suite>: tools/run_tests.py --suite, once for each suite of component.json, on this change",
+    "existing_suites_same_observation_as": "verification/printer-adapter-20261124.json (54 suites: the 53 observation hashes it lists and the printer-adapter observation; main at 5825d55)",
+    "existing_observations_identical_to_baseline": {
+      "pic": "71ff4fce0db169a5",
+      "dma": "e47873c83b561393",
+      "uart": "6f19e12ab51b77a1",
+      "keyboard": "78d9e2b1bc0c1ce1",
+      "mouse": "7fe187950c9dd17c",
+      "pit": "141ad52f9fe52b71",
+      "uart-clock": "3bdf64f57da903a4",
+      "rtc": "9d53c022afc83e63",
+      "rtc-1512-profile": "a305070ac08d2a9a",
+      "rtc-1640-profile": "a305070ac08d2a9a",
+      "fdc-seek-delay": "ab9eec6e498c9a96",
+      "rtc-bcd-raw": "9c9b2136f0e1c0b7",
+      "rtc-raw-0": "7db52e6c81be82a4",
+      "rtc-raw-1": "7db52e6c81be82a4",
+      "rtc-calendar-cones": "c71c9997380f34b3",
+      "uart-equivalence": "9e2d527f10701005",
+      "fdc": "68d10920de8bbe0e",
+      "fdc-args": "c4bd55745c2494f1",
+      "fdc-ready": "c042412c0c13d5c3",
+      "fdc-ten-sectors": "aafce64e20ccf217",
+      "fdc-80-cylinders": "68323ab5ae8752a1",
+      "fdc-equivalence": "4c33b01081f55ec9",
+      "fdc-equivalence-b": "ae734916a7ed6e56",
+      "fdc-equivalence-80": "accf2ff5f4a4945e",
+      "fdc-equivalence-b80": "bb49057bea2b1c34",
+      "wd37c65": "ef0aa14001097411",
+      "wd37c65-datasheet": "ca198ff893d2f7b2",
+      "fdc-equivalence-split": "4c33b01081f55ec9",
+      "fdc-equivalence-split-b": "ae734916a7ed6e56",
+      "fdc-equivalence-split-80": "accf2ff5f4a4945e",
+      "fdc-equivalence-split-b80": "bb49057bea2b1c34",
+      "wd37c65-equivalence": "82f0cbee75efbf78",
+      "wd37c65-equivalence-short": "1f6ce4ebbabee647",
+      "wd37c65-clock-48": "d384821212ce4260",
+      "wd37c65-clock-28": "dc16bc7774fdd150",
+      "wd37c65-clock-50": "aa963f2abb3ab211",
+      "wd37c65-clock-80": "7c911da8030c088c",
+      "wd37c65-differential": "3854d812394c0da1",
+      "pic-at-pair": "f4ce1323b5be5926",
+      "pic-equivalence": "a7a923d0a3cb5fa4",
+      "pic-equivalence-cascade-single": "f4c7e4cf3e5ef52a",
+      "dma-equivalence": "39f751ef8314cfd7",
+      "dma-equivalence-plain": "090229fff7a84e73",
+      "dma-at-pair": "e7610d9daa42a44f",
+      "dma-plain": "455e8022a8c6a16a",
+      "pit8254": "913552c06f3961c9",
+      "pit8254-at": "6798cef1addfd326",
+      "ata-disk": "5a40ae1c78d4de7d",
+      "ata-disk-timing": "2300c878ebe6db03",
+      "ne558": "88354bb9d3eb598f",
+      "game-adapter": "48fe02364f3a0859",
+      "ns16450": "8f0cd90d3699996d",
+      "ns16450-48": "7fe0bd539aab437a"
+    },
+    "printer_adapter_observation_identical": true,
+    "lint_clean": true,
+    "lint_note": "tools/check_lint.py with palim_vl16c451 in rtl/all.f: no warning.",
+    "new_suites": {
+      "vl16c451": {
+        "passed": true,
+        "cases": 18,
+        "cycles": 2696316,
+        "ticks": 60120,
+        "characters_sent": 137,
+        "characters_received": 209,
+        "checks": 2502985,
+        "observation_sha256_16": "2c06315249ead2a6"
+      }
+    },
+    "negative_controls_caught": {
+      "vl16c451-isr-priority": "ISR: line status first",
+      "vl16c451-thre-isr-clear": "ISR: transmitter holding register empty third",
+      "vl16c451-thre-enable": "ISR: transmitter holding register empty third",
+      "vl16c451-ints-enable": "INTS three state",
+      "vl16c451-lsr-dr": "PE: reading LSR resets it",
+      "vl16c451-overrun": "OE: the next character replaces the unread one",
+      "vl16c451-forced-parity": "TX format",
+      "vl16c451-rx-parity": "no error",
+      "vl16c451-stop-1.5": "TX format 5N1.5",
+      "vl16c451-start-sample": "DR",
+      "vl16c451-start-check": "7 cycles low is not a start bit",
+      "vl16c451-start-edge": "after FE",
+      "vl16c451-break-detect": "FE: LSR",
+      "vl16c451-loop-msr": "loop-back: MSR from MCR",
+      "vl16c451-ri-edge": "RI~",
+      "vl16c451-msr-read": "MSR",
+      "vl16c451-divisor-load-msb": "counter loaded at once by the MSB latch",
+      "vl16c451-divisor-load-lsb": "counter loaded at once by the LSB latch",
+      "vl16c451-divisor-zero": "divisor 0",
+      "vl16c451-reset-divisor": "reset keeps the divisor latches",
+      "vl16c451-rts-loop": "loop-back: RTS~ and DTR~ high",
+      "vl16c451-t31": "T31",
+      "vl16c451-t33": "T33",
+      "vl16c451-break-sout": "break: SOUT low",
+      "vl16c451-thr-full": "a write with both registers full is not accepted",
+      "vl16c451-pd-biden": "direction table",
+      "vl16c451-pd-control-5": "direction table",
+      "vl16c451-pd-read": "output mode reads the latch",
+      "vl16c451-pd-reset": "reset: PD7-PD0 output mode, 0",
+      "vl16c451-iosel-reset": "reset: PD7-PD0 output mode, 0",
+      "vl16c451-status-busy": "status",
+      "vl16c451-init-polarity": "reset: INIT low",
+      "vl16c451-command-pins": "command register reads the pin levels",
+      "vl16c451-irq-clear": "only the status register resets the interrupt",
+      "vl16c451-irq-edge": "INTP~ low at the falling edge of ACK~",
+      "vl16c451-intp-select": "INTP~ latched after ACK~ returns high",
+      "vl16c451-intp-enable": "reset: INTP three state",
+      "vl16c451-select-both": "both chip selects low",
+      "vl16c451-write-edge": "reset keeps the divisor latches",
+      "vl16c451-read-once": "read"
+    },
+    "negative_controls": 40,
+    "negative_run": "builds vl16c451-20261124-n4-neg-*",
+    "simulation_only": true,
+    "synthesis_or_fit_run": false,
+    "physical_hardware_validated": false
+  }
+}

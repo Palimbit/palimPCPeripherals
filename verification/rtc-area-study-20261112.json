@@ -1,0 +1,13 @@
+{
+  "schema": "palimbit-rtc-area-study-v1",
+  "date": "2026-11-12",
+  "base": "cd3d76ffa2b95372c3ccf54cb8427584c3f80c2f",
+  "original_RTC_sha256": "65ac3c85e6a7b4671e60278bb34fbd8c9dd78878b86d449f7c219a1cf5e46787",
+  "candidate_RTC_sha256": "c18ebcc5492b9daccc953249d6084d240db51170f259c7ef095b3d8759eea23b",
+  "production_license": "GPL-3.0-or-later; previous attribution and MIT origin preserved",
+  "new_clocked_state": false,
+  "bus_or_update_latency_changed": false,
+  "scope": "Direct BCD byte steps plus raw-equivalent calendar comparisons, leap-year and DST thresholds; hour formatter/control and all state/bus timing unchanged.",
+  "validation": "Pending isolated consumer tests and fit; no publication or adoption.",
+  "first_variant_revision": "aedf55c170621df8e3dff677c1bb158391c76080"
+}

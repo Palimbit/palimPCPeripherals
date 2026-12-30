@@ -1,0 +1,216 @@
+{
+  "schema": "palimbit-additive-maintenance-v1",
+  "date": "2026-11-25",
+  "baseline_revision": "7494979",
+  "applies_after": "verification/vl16c451-20261124.json",
+  "summary": "palim_wd37c65: the poll after a reset. The module kept the Ready line causes of units 1-3 as interrupt sources after the first SENSE INTERRUPT STATUS, so the line rose again and software that reads one cause after a reset then met a stale cause instead of its seek end. Now the first poll raises one interrupt, SENSE INTERRUPT STATUS clears it, the other causes are readable by further SENSE INTERRUPT STATUS commands without raising the line, and they are dropped by the next other command. Ports unchanged; every other module is untouched and every other suite gives the observation of the baseline record. Simulation only; no fit was run.",
+  "tracking": "Issue #58 (related: #43, #44)",
+  "sources": {
+    "WD37C65/A/B data sheet (A/B p.N, printed pages)": "p.12 Polling routine: an interrupt will only be generated following a reset, because a reset forces Not Ready status which then promptly becomes Ready; polling between commands and between step pulses, every 1.024 ms (2.048 ms). p.24 Sense Interrupt Status: the command, when issued, resets the Interrupt signal; Table 31, IC 11 Ready line changed state; busy bits set during the seek and cleared by SENSE INTERRUPT STATUS; no other command while step pulses are sent. p.25 Invalid: SENSE INTERRUPT STATUS must be sent after a Seek or Recalibrate interrupt. p.26: the reset IRQ demands a Sense Interrupt Status command execution in order to clear the IRQ. p.8 Table 2: busy bits.",
+    "WD37C65C data sheet (C p.31-N)": "p.31-21 Polling routine and p.31-40 Sense Interrupt Status: the same text.",
+    "IBM Personal Computer AT Technical Reference 6280070 (1985)": "BIOS listing p.5-100, DISK_RESET: one wait for the interrupt, then four SENSE INTERRUPT STATUS commands expecting C0h to C3h in order, then SPECIFY. Used as a record of what software of the period does, not as a description of the chip.",
+    "observations": "Issue #58: the BIOSes of the Olivetti PCS286 (1.42) and PCS86 (1.08) and the AMI BIOS of the PC Chips M396F issue one SENSE INTERRUPT STATUS after a reset, expect C0h, then SPECIFY, and expect the SENSE INTERRUPT STATUS after the next RECALIBRATE or SEEK to return its end after a new interrupt.",
+    "note": "The documents are not included in the repository. No uPD765 data sheet was available and none was used. No emulator or other core was consulted for behaviour."
+  },
+  "changes": {
+    "rtl/chips/palim_wd37c65.sv": {
+      "before_sha256": "f7b4f893c79b75f90996ccf3cedefdb47e810411a4038fb9b60ebb3060993daa",
+      "after_sha256": "ebb88dc84496e9f09c54043e28d3f20fbe9cf8ba5f23b75e4ef4fd02ec0d4c6c",
+      "reason": "The poll after a reset raises one interrupt, cleared by SENSE INTERRUPT STATUS; the Ready line causes of units 1-3 no longer raise the line, are dropped by the next other command once the interrupt is cleared, come after a seek end and leave the busy bit alone. Ports unchanged."
+    },
+    "sim/wd37c65_datasheet_test.cpp": {
+      "before_sha256": "c8406cbcc0d5590a36538bf30be52a94cd3f56347ecd4e83dec8431df50b1145",
+      "after_sha256": "ecbb117237b4b0a688c56c1762f5d3a881ce082dffe850d2885bef56f2db73f0",
+      "reason": "New case \"reset poll\": the one-SENSE and four-SENSE sequences after a reset and their corner cases; an interrupt edge counter."
+    },
+    "docs/wd37c65.md": {
+      "before_sha256": "ec0bae39187a0e739cdc15702cb20ed33d136c7d7a34e962b4ad2a2c4abf6e9a",
+      "after_sha256": "5a5022287459f8f92ba3dd08ba106a0e77cbfe4a11f10772182f9051e2b61adb",
+      "reason": "Section \"The poll after a reset\" with the data sheet text, what software does and the reading; invalid-command and SENSE INTERRUPT STATUS entries; unsettled readings; tests."
+    },
+    "component.json": {
+      "before_sha256": "25c5ae6bfe26831c91722119ec1f9677fda46d4fc50e63e0187e9fc3a9f8cacd",
+      "after_sha256": "bee46cee730a366e255fed3fb1248f9c951bd06750e27ba71f966f12b88f9e6a",
+      "reason": "Seven new negative controls for the poll after a reset; wd37c65-sis-required follows the renamed condition."
+    },
+    "README.md": {
+      "before_sha256": "7725dd62f46aa4d075d33ab5766e3893415b27f41dbb398dbe4edbd7aa09e9bd",
+      "after_sha256": "132b5a926d3591a95f7bb7fe911d860296b3755dfd7792a68e97f949fcbc5f16",
+      "reason": "Two hundred and thirteen negative controls."
+    },
+    "NOTICE.md": {
+      "before_sha256": "3c20092a1fe9ebe56826f1238c3ca2b8a438221184c694db5c8764e0fc64774c",
+      "after_sha256": "cfd1363fd67c46626c4a6c02f4feb4e5edd975f46bfd5abd64d44334f6097674",
+      "reason": "Points to this record."
+    },
+    "tools/rename_record.py": {
+      "before_sha256": "e0517e2fd52a753904c62b43cda166dceb038faefea03271782d6b6564be2034",
+      "after_sha256": "1db90bbc710a562b778336376d273dfaccbc7c15e85b821779a37151a7dc60d6",
+      "reason": "This record added to the list of later records."
+    }
+  },
+  "other_changes": {
+    ".gitattributes": {
+      "before_sha256": "c0a466f677ae7e9c16447d4ab5da00b651de6b9f585c470a05a083fdebaf585c",
+      "after_sha256": "0519e0813ce3df96f993e0c90d71242c376d968f47bbed639906b72761e2f7cc",
+      "reason": "-text for this record."
+    }
+  },
+  "wd37c65": {
+    "reading": {
+      "1_one_interrupt": "The first poll after a reset finds a Ready line change on the four units and raises one interrupt (A/B p.12, p.26).",
+      "2_sense_clears_it": "SENSE INTERRUPT STATUS, when issued, clears that interrupt (A/B p.24, p.26) and returns the lowest unit with a change: C0h, then C1h, C2h, C3h on further commands, each with the PCN. The line does not rise again for them. Order and no second rise: not in the sheet.",
+      "3_only_sense_clears_it": "Until SENSE INTERRUPT STATUS is issued the interrupt stays (A/B p.26), other commands are accepted (A/B p.25 names only seek and recalibrate interrupts) and the four causes stay.",
+      "4_dropped_by_next_command": "Once the interrupt is cleared, causes not yet read are dropped when a command other than SENSE INTERRUPT STATUS is written. Not in the sheet.",
+      "5_seek_end_first": "A seek or recalibrate end is reported before a Ready line change (they meet only when a SEEK is issued before the first poll). Not in the sheet.",
+      "6_busy_bit": "Reading a Ready line change leaves the busy bit of the unit alone. Not in the sheet."
+    },
+    "behaviour_changes_from_baseline": [
+      "After a reset the interrupt line no longer rises again after the result of each SENSE INTERRUPT STATUS while causes of other units are left.",
+      "After one to three SENSE INTERRUPT STATUS commands, the first other command drops the causes left; a later SENSE INTERRUPT STATUS returns 80h instead of C1h-C3h.",
+      "With a seek end and Ready line causes both waiting, the seek end is returned first (before: the lowest unit of either kind).",
+      "A SENSE INTERRUPT STATUS that returns a Ready line cause no longer clears the busy bit of that unit.",
+      "A SEEK or RECALIBRATE on a unit no longer discards the unread Ready line cause of that unit by itself (rule 4 decides)."
+    ],
+    "unchanged": "Four SENSE INTERRUPT STATUS commands after the reset interrupt return C0h-C3h with the PCNs; the time of the reset interrupt; commands are invalid after an unsensed seek interrupt and, other than SEEK, RECALIBRATE and SENSE INTERRUPT STATUS, while a drive is stepped.",
+    "needs_hardware": "Points 2 (order, no second rise), 4, 5 and 6 of the reading; what the chip answers to a command issued while a drive is stepped (A/B p.24 only says it cannot be issued).",
+    "timing": "Not verified. No fit was run for this change (the last recorded component fit is in verification/wd37c65-datasheet-20261124.json). The change removes four state bits (the cause kind per unit), adds five (a Ready change bit per unit and the poll interrupt), and adds one priority encoder and one 2-to-1 choice on the SENSE INTERRUPT STATUS result."
+  },
+  "tests": {
+    "all_suites_passed": true,
+    "suites": 55,
+    "verilator_version": "Verilator 5.050 2026-07-01 rev vUNKNOWN-built20260702",
+    "run": "build all2: tools/run_tests.py --all on this change",
+    "existing_suites_same_observation_as": "verification/vl16c451-20261124.json (54 suites: the observation hashes it lists, the printer-adapter observation of verification/printer-adapter-20261124.json and its vl16c451 observation; main at 7494979)",
+    "existing_observations_identical_to_baseline": {
+      "pic": "71ff4fce0db169a5",
+      "dma": "e47873c83b561393",
+      "uart": "6f19e12ab51b77a1",
+      "keyboard": "78d9e2b1bc0c1ce1",
+      "mouse": "7fe187950c9dd17c",
+      "pit": "141ad52f9fe52b71",
+      "uart-clock": "3bdf64f57da903a4",
+      "rtc": "9d53c022afc83e63",
+      "rtc-1512-profile": "a305070ac08d2a9a",
+      "rtc-1640-profile": "a305070ac08d2a9a",
+      "fdc-seek-delay": "ab9eec6e498c9a96",
+      "rtc-bcd-raw": "9c9b2136f0e1c0b7",
+      "rtc-raw-0": "7db52e6c81be82a4",
+      "rtc-raw-1": "7db52e6c81be82a4",
+      "rtc-calendar-cones": "c71c9997380f34b3",
+      "uart-equivalence": "9e2d527f10701005",
+      "fdc": "68d10920de8bbe0e",
+      "fdc-args": "c4bd55745c2494f1",
+      "fdc-ready": "c042412c0c13d5c3",
+      "fdc-ten-sectors": "aafce64e20ccf217",
+      "fdc-80-cylinders": "68323ab5ae8752a1",
+      "fdc-equivalence": "4c33b01081f55ec9",
+      "fdc-equivalence-b": "ae734916a7ed6e56",
+      "fdc-equivalence-80": "accf2ff5f4a4945e",
+      "fdc-equivalence-b80": "bb49057bea2b1c34",
+      "wd37c65": "ef0aa14001097411",
+      "fdc-equivalence-split": "4c33b01081f55ec9",
+      "fdc-equivalence-split-b": "ae734916a7ed6e56",
+      "fdc-equivalence-split-80": "accf2ff5f4a4945e",
+      "fdc-equivalence-split-b80": "bb49057bea2b1c34",
+      "wd37c65-equivalence": "82f0cbee75efbf78",
+      "wd37c65-equivalence-short": "1f6ce4ebbabee647",
+      "wd37c65-clock-48": "d384821212ce4260",
+      "wd37c65-clock-28": "dc16bc7774fdd150",
+      "wd37c65-clock-50": "aa963f2abb3ab211",
+      "wd37c65-clock-80": "7c911da8030c088c",
+      "wd37c65-differential": "3854d812394c0da1",
+      "pic-at-pair": "f4ce1323b5be5926",
+      "pic-equivalence": "a7a923d0a3cb5fa4",
+      "pic-equivalence-cascade-single": "f4c7e4cf3e5ef52a",
+      "dma-equivalence": "39f751ef8314cfd7",
+      "dma-equivalence-plain": "090229fff7a84e73",
+      "dma-at-pair": "e7610d9daa42a44f",
+      "dma-plain": "455e8022a8c6a16a",
+      "pit8254": "913552c06f3961c9",
+      "pit8254-at": "6798cef1addfd326",
+      "ata-disk": "5a40ae1c78d4de7d",
+      "ata-disk-timing": "2300c878ebe6db03",
+      "ne558": "88354bb9d3eb598f",
+      "game-adapter": "48fe02364f3a0859",
+      "ns16450": "8f0cd90d3699996d",
+      "ns16450-48": "7fe0bd539aab437a",
+      "vl16c451": "2c06315249ead2a6",
+      "printer-adapter": "38c90ea25a215659"
+    },
+    "changed_observations": {
+      "wd37c65-datasheet": {
+        "before": {
+          "passed": true,
+          "cases": 16,
+          "property_checks": 126924,
+          "cycles": 63663845,
+          "backend_requests": 35438,
+          "physical_hardware_validated": false
+        },
+        "after": {
+          "passed": true,
+          "cases": 17,
+          "property_checks": 132158,
+          "cycles": 88429237,
+          "backend_requests": 36462,
+          "physical_hardware_validated": false
+        },
+        "reason": "One new case, \"reset poll\", at the end of the test: more cases, checks, cycles and backend requests. The sixteen earlier cases are unchanged and still pass."
+      }
+    },
+    "reset_poll_case": [
+      "one SENSE INTERRUPT STATUS (C0h) clears the interrupt and it does not come back in three poll periods; SPECIFY; SEEK unit 0 with a new interrupt edge and D0B; SENSE INTERRUPT STATUS returns the seek end; SENSE DRIVE STATUS; RECALIBRATE with a new edge; SENSE INTERRUPT STATUS then finds no cause; a read",
+      "four SENSE INTERRUPT STATUS return C0h-C3h with one interrupt and the line low from the first; the fifth returns 80h",
+      "two causes read, SPECIFY, then no cause",
+      "SENSE DRIVE STATUS and SPECIFY before any SENSE INTERRUPT STATUS are accepted, the interrupt stays, and the four causes are then read",
+      "SEEK before the first poll: the poll interrupt during the steps, C0h read with D0B kept, a second interrupt at the seek end, the seek end returned before C1h-C3h",
+      "the same with nothing read until the seek has ended: one interrupt, the seek end, then C0h-C3h",
+      "the line watched while ST0 and PCN are read and for two poll periods after; SPECIFY, control register, drive select, a pause of 0.1 s, RECALIBRATE accepted with a new edge, a second RECALIBRATE accepted with its own edge",
+      "three resets each with one SENSE INTERRUPT STATUS and SPECIFY; RECALIBRATE; seeks to 48, 10, 9, 8 each with its own interrupt, its seek end and SENSE DRIVE STATUS; a read"
+    ],
+    "lint_clean": true,
+    "new_mutations_caught": {
+      "wd37c65-reset-one-interrupt": "reset poll: reset interrupt cleared by one SENSE INTERRUPT STATUS",
+      "wd37c65-reset-causes-dropped": "reset poll: Ready line changes dropped by another command: c1 00",
+      "wd37c65-reset-irq-needs-sis": "reset poll: only SENSE INTERRUPT STATUS clears the reset interrupt",
+      "wd37c65-reset-four-causes": "RST: reset causes C0-C3: 80",
+      "wd37c65-reset-sis-clears": "RST: no cause left",
+      "wd37c65-seek-end-first": "reset poll: seek end before Ready line changes: c1 00",
+      "wd37c65-ready-change-keeps-busy": "reset poll: busy bit kept by a Ready line change"
+    },
+    "existing_wd37c65_mutations_caught": {
+      "wd37c65-recalibrate-steps": "1.44M: recalibrate ST0 112 got 32 0",
+      "wd37c65-disk-change-polarity": "disk change: changed: bit 7 low, only bit 7 driven",
+      "wd37c65-rate": "1.44M: 500 kbit/s byte slot: 1532",
+      "wd37c65-dmaen": "at mode: reset interrupt withheld without DMAEN",
+      "wd37c65-clock-300": "300 kbit/s: controller microseconds in 10 ms: 10000 for 12000",
+      "wd37c65-clock-byte-slot": "500 kbit/s: 500 kbit/s byte time: 787..788 for 800",
+      "wd37c65-clock-missing": "500 kbit/s: missing address mark time: 14062503 for 11250000",
+      "wd37c65-clock-media-timeout": "backend timeout: backend timeout: 466034 for 273067",
+      "wd37c65-clock-modulus": "500 kbit/s: controller microseconds in 10 ms: 19983 for 20000",
+      "wd37c65-clock-overrun": "500 kbit/s: overrun after 52 MCLK: 450 for 365.625",
+      "wd37c65-clock-poll": "500 kbit/s: reset interrupt 40957 for 81920",
+      "wd37c65-clock-srt-unit": "500 kbit/s: SRT D step rate: 1075890 for 2160000",
+      "wd37c65-sis-required": "seek: SENSE INTERRUPT STATUS required after a seek interrupt: result phase",
+      "wd37c65-busy-until-sis": "DMAEN: seek ended: IRQ withheld, D0B set",
+      "wd37c65-table28-mt": "read: MT 1, head 0, EOT: H complemented, R 1 00 00 00 05 00 01 02",
+      "wd37c65-scan-mask": "scan: SCAN EQUAL hit: SH 00 00 04 01 00 01 02",
+      "wd37c65-stepping-invalid": "seek: SENSE DRIVE STATUS while stepping is invalid: result phase",
+      "wd37c65-decode-fixed-bits": "invalid: invalid 37: result phase, no interrupt",
+      "wd37c65-at-pio-tc": "non-DMA: PC AT non-DMA: TC ignored, EN 00 00 00 01 00 01 02",
+      "wd37c65-pcn-kept": "seek: reset cause keeps PCN: c0 00",
+      "wd37c65-write-zero-fill": "write: zero fill after TC",
+      "wd37c65-read-track-index": "read track: sector data",
+      "wd37c65-special-mode": "modes: Special mode",
+      "wd37c65-differential-unexplained": "unexplained difference (function) in base mode step 12: CMD [46 00 00 00 01 02 09 1b ff ] plan 512"
+    },
+    "negative_note": "Every control that mutates palim_wd37c65.sv (31) was run with tools/run_tests.py --negative on the final sources and failed with the message listed. The other controls target files this change does not touch."
+  },
+  "not_run": [
+    "any FPGA fit or timing analysis",
+    "any core or BIOS using palim_wd37c65",
+    "comparison with a physical WD37C65"
+  ],
+  "physical_hardware_validated": false
+}

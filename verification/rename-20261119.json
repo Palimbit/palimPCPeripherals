@@ -1,0 +1,207 @@
+{
+  "schema": "palimbit-identifier-rename-v1",
+  "date": "2026-11-19",
+  "component": "palimPCPeripherals",
+  "baseline_revision": "2affe4b31438c786ee5326d23a1c02e32ba51819",
+  "reason": "Owner decision: Palimbit modules carry the palim_ prefix; the Amstrad keyboard and mouse keep the machine name because they are specific to it. Clean cut, no compatibility alias.",
+  "substitutions": [
+    [
+      "amstrad_xt_",
+      "palim_amstrad_xt_"
+    ]
+  ],
+  "license_substitution": [
+    [
+      "SPDX-License-Identifier: MIT",
+      "SPDX-License-Identifier: GPL-3.0-or-later"
+    ]
+  ],
+  "license_change": {
+    "from": "MIT (placeholder header not chosen by the owner) on the timer, some tests and the tools",
+    "to": "GPL-3.0-or-later",
+    "basis": "Owner statement, 2026-11-19: no license had been decided during private development; everything the owner authors is released as GPL-3.0-or-later. No MIT copy was distributed.",
+    "copyright_notice": "Copyright (c) 2026 rtzor (Palimbit), replacing the generic \"PC1512 FPGA contributors\"."
+  },
+  "added": {
+    "tools/rename_record.py": "f10e9d5c3d75bd8954206343e06aa0c7a023a3aeeeafb5a020afdf9aeebfdf8d"
+  },
+  "removed": {
+    "LICENSES/MIT-PC1512.txt": {
+      "sha256": "927ff83da6b35e6bc15d1e5eb4d1a76c5707d90b6fe1d631a90414424828e8a3",
+      "reason": "Placeholder license text; never the owner's chosen license."
+    }
+  },
+  "historical_records_sha256": {
+    "ORIGIN.json": "8f4061af21f31abbf2cd71ebc43e0f7d551d731817ae05805e171bee1e464de2",
+    "docs/release-review.md": "8a45acadd212a30daec4389503156582baf89bd783836e23c538c01736e847bd",
+    "evidence/extraction-20261111.json": "24d70768d7cefd1524e1a79e0be666f7c3bdbbaf49be6d3878f50e624b405a36",
+    "evidence/pit-extraction-20261112.json": "477c816f66db923cd52695f868555a4372fb9f0def0a60b93f6b9a1f890dd38e",
+    "evidence/review-20261112/summary.json": "f60817e860d5fbf9a0188196844ed58a3d492ca6225ba79783453d2fd86ea00f",
+    "verification/maintenance-20261112.json": "d4f9df5a997675c12f30af182d05ef87a3a69db2c9266caf798baec063cf402e",
+    "verification/rtc-area-study-20261112.json": "3e477b3caf6086d107ec5b1e971e459a0fd463311f86454fac359fdfc90ee49a",
+    "verification/rtc-fdc-intake-20261112.json": "321064e6b26b1dc999c30aa62dfbe7f210be0b43a107f5dc3bb90e3bd35f52e9",
+    "verification/uart-area-study-20261112.json": "556139fc024c0919565d48010a8f87aaafec21cf61813d3bc5b1b300e728eef8"
+  },
+  "files": {
+    ".gitignore": {
+      "previous_path": ".gitignore",
+      "before_sha256": "db5409b1facc0fd7758ea299932d1e846ebe76d6074ee5f3cef5a5ed6171f425",
+      "after_sha256": "9ca065c882c0270f0941548307ddc27dbbc2012f9056886f7b9e69043fb3157d",
+      "kind": "edited",
+      "reason": "Ignores the local .dide editor directory."
+    },
+    "LICENSE": {
+      "previous_path": "COPYING",
+      "before_sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903",
+      "after_sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903",
+      "kind": "moved",
+      "reason": "Same GPL-3.0 text under the conventional file name."
+    },
+    "NOTICE.md": {
+      "previous_path": "NOTICE.md",
+      "before_sha256": "a61c0211b871d79686a18d14579f9a6ab3ee17a6bb9939d0ce3b0d37110d4024",
+      "after_sha256": "719cbfa483320accb9e1e2b8fc36bd06cd055347fa14568e511eed35247e6803",
+      "kind": "edited",
+      "reason": "Copyright holder, license history and compatibility-name wording."
+    },
+    "README.md": {
+      "previous_path": "README.md",
+      "before_sha256": "72b9c89854361ea7ca4d0f7fba431c588bff4cbd72e452b8c367f84806eeb488",
+      "after_sha256": "a8e40ddddf61f5f84b49f946178554ad5c78bff3feb9e58d30013445ede949c3",
+      "kind": "edited",
+      "reason": "Rewritten in plain language with the new names, license and experimental notes."
+    },
+    "component.json": {
+      "previous_path": "component.json",
+      "before_sha256": "c802f29c182b9814a22bf806a22e0a934b9ddb8a2fb416443deadd1b90a9e014",
+      "after_sha256": "ce956b4778c1fd070e0b5fbefd1485b53a35dc1c9690e573b4480a8ecd3e18ec",
+      "kind": "edited",
+      "reason": "New module names and file paths."
+    },
+    "docs/interface.md": {
+      "previous_path": "docs/interface.md",
+      "before_sha256": "aadb73a190f95d89b44178ca5afcb02f1f4f09b0bca261381d8d4b9b26a7c5f9",
+      "after_sha256": "1102291292cc92ed875f6c50dad8c86f92514b56465c4fc216c3e4359bb28def",
+      "kind": "edited",
+      "reason": "New module names."
+    },
+    "docs/pit.md": {
+      "previous_path": "docs/pit.md",
+      "before_sha256": "20e6d4a888d5e3fd401d5e3994b35a45cdeaa03998d601344e907d647d1b8fde",
+      "after_sha256": "a62c5dd1feaa9c525987b11784108ec6892939c3dcc73b684315e51b3611ada1",
+      "kind": "edited",
+      "reason": "States the license header change."
+    },
+    "docs/rtc-fdc.md": {
+      "previous_path": "docs/rtc-fdc.md",
+      "before_sha256": "506558c8c9a54badb6f518610ada1a52e9d55f14670790fcede50dec07b66c7e",
+      "after_sha256": "a45da137fbdc65e82235b25402c2f7f0aa6e007a36f13e4d0a348c7f6626d3fb",
+      "kind": "edited",
+      "reason": "States the license header change."
+    },
+    "rtl/all.f": {
+      "previous_path": "rtl/all.f",
+      "before_sha256": "a718734bd04744740efca299ae170f9d78a238f2e2fff0141b09bf9bc0db5db9",
+      "after_sha256": "f2ac2f24474e235a5d9e8baa4e1cda1aa1d63a6e64865fe4836568f6c5522dba",
+      "kind": "identifier-substitution"
+    },
+    "rtl/amstrad/palim_amstrad_xt_keyboard.sv": {
+      "previous_path": "rtl/amstrad/amstrad_xt_keyboard.sv",
+      "before_sha256": "657addd20f436bbe7f909ac63ca75ad1a84ba70be37bf471f3a06896c5efebbf",
+      "after_sha256": "8253cee32808fe7b0eb4f30e264c35d1c34a9174466cd8c71d8641513669dfc5",
+      "kind": "identifier-substitution"
+    },
+    "rtl/amstrad/palim_amstrad_xt_keyboard_rx.sv": {
+      "previous_path": "rtl/amstrad/amstrad_xt_keyboard_rx.sv",
+      "before_sha256": "0a8b10767f03f96c3c17bd38a997acf0318443b43ae60ccf81af6c3112d3c7f8",
+      "after_sha256": "326ece7daaa69285b446833377f8a3e356288703413f86f979b4a8d61322d049",
+      "kind": "identifier-substitution"
+    },
+    "rtl/amstrad/palim_amstrad_xt_mouse.sv": {
+      "previous_path": "rtl/amstrad/amstrad_xt_mouse.sv",
+      "before_sha256": "7c473bbb5cbb474222ab461cf108f49bb69e999925266005d162132dbf973d00",
+      "after_sha256": "dc6b18820df1ef40b401328852bd601ad6ee4cb4cb6e4567777a816b4e1cc660",
+      "kind": "identifier-substitution"
+    },
+    "rtl/chips/palim_pit8253.sv": {
+      "previous_path": "rtl/chips/palim_pit8253.sv",
+      "before_sha256": "4210957446728c206515ff81b8cd1d497c698ec5363175976818ddc6ef20bd98",
+      "after_sha256": "4c16c42e068ad11ecdcc72118b4e55ad0a3874e631dcd3fce0bca8dc78aadfd3",
+      "kind": "license-header-substitution"
+    },
+    "rtl/chips/palim_pit_channel.sv": {
+      "previous_path": "rtl/chips/palim_pit_channel.sv",
+      "before_sha256": "5bfbbd94aed0c08e1e0d181c966f65d5d7168eeba1d18b8e993f26f106129e6f",
+      "after_sha256": "d355306f04e86c8174f1b2a3fdc043de87c4e4a8eb58e774fd475507326e923e",
+      "kind": "license-header-substitution"
+    },
+    "rtl/native.f": {
+      "previous_path": "rtl/native.f",
+      "before_sha256": "efe91130a7ec9b2d2f4ce681fd8c208838864ebf3ad6d18fc9a8ca23ee7bdd59",
+      "after_sha256": "661f32f658fb59f9f40c73c0149668005fd658de46c317b8a67b63d947a03957",
+      "kind": "identifier-substitution"
+    },
+    "sim/fixtures/pc1512_system_control.sv": {
+      "previous_path": "sim/fixtures/pc1512_system_control.sv",
+      "before_sha256": "a63917ae8d691ebcfc7d5496602b437196a8da6242329c384cc77887c35d536c",
+      "after_sha256": "55f620bea531e7636dad7573bac9b2cd75bf8f958095091e4b61072482f8248a",
+      "kind": "license-header-substitution"
+    },
+    "sim/keyboard_lab.sv": {
+      "previous_path": "sim/keyboard_lab.sv",
+      "before_sha256": "9aa474af3e74ae0aea8ff11656400275307e949dff2d7713e78958879810a0a8",
+      "after_sha256": "9398ddc5d18c3a85ddc25cc196ff7bee102949d29d1d695bc82ea615a777fb84",
+      "kind": "identifier-substitution"
+    },
+    "sim/mouse_lab.sv": {
+      "previous_path": "sim/mouse_lab.sv",
+      "before_sha256": "1718e066d3e59b3848bb7bf4fcbf9c3a09814f01e81997a1f9719079d8ae728f",
+      "after_sha256": "f29d9cb35468c5613ea6ff149f7d08e036c0a0eb0cd1e67fa21c230dc5f85ecf",
+      "kind": "identifier-substitution"
+    },
+    "sim/pit_lab.sv": {
+      "previous_path": "sim/pit_lab.sv",
+      "before_sha256": "2b2a74dbdfd61dc976171e89a11f498824f1407355ff6ac9acedc6f9504c7d11",
+      "after_sha256": "04c3bec5dadac1250b14ff80c4ce42840e242ca49d35010ca8436aa76dc471d7",
+      "kind": "license-header-substitution"
+    },
+    "sim/pit_test.cpp": {
+      "previous_path": "sim/pit_test.cpp",
+      "before_sha256": "8c041b00cdf854b0ff8c7bdecdc2cd5d25616f4fccd0c60274d1448e32f956c8",
+      "after_sha256": "7ff0dbee3f880a8211058a58ffe5c8f1b09670ac49875c227f12346f52822a8c",
+      "kind": "license-header-substitution"
+    },
+    "sim/reference/pc1512_rtc146818.sv": {
+      "previous_path": "sim/reference/pc1512_rtc146818.sv",
+      "before_sha256": "b6c346b9d1ab80a68697f9647e978a1aafcbda919558d829133c151c09579a82",
+      "after_sha256": "7c6d699a5e04a74ce1576f29ca2b3541c465d8ee8fc0f552767cf978d0cfb2a2",
+      "kind": "license-header-substitution"
+    },
+    "sim/reference/pc1640_rtc146818.sv": {
+      "previous_path": "sim/reference/pc1640_rtc146818.sv",
+      "before_sha256": "f7516caf70673178d3d99b727c9b9bc24c79e87da6aea6a978880fe893cbb532",
+      "after_sha256": "75e9a397591c872cf63f307f6dd9d6efe91d655bafda5b1b395042a665d28bd0",
+      "kind": "license-header-substitution"
+    },
+    "sim/uart_clock_test.cpp": {
+      "previous_path": "sim/uart_clock_test.cpp",
+      "before_sha256": "9848b07eb45a2a84975f9b0a8cb33ccf421412bbb8bf433ba3c8c9a564aab59c",
+      "after_sha256": "21de94fb19053fca6d28a93d819cc3d0bdfe2ff4b05e1a659e3c22327f3c70bb",
+      "kind": "license-header-substitution"
+    },
+    "tools/check_release.py": {
+      "previous_path": "tools/check_release.py",
+      "before_sha256": "cb696e91d0af120a8a74a478a7c3cf0e62a62565bd30fffc0f7da2a5c77dafff",
+      "after_sha256": "4ca0d9129c2b53f4cc9c546c6ebce4f5860819ee0c38746a5c4930ebb9de0bdb",
+      "kind": "edited",
+      "reason": "Follows the rename record; GPL-3.0-or-later."
+    },
+    "tools/run_tests.py": {
+      "previous_path": "tools/run_tests.py",
+      "before_sha256": "71d9fd5923ea3874ce363cf7968705acc94c43d426111e0caa7f8865e21b9ed2",
+      "after_sha256": "ba77daf22a763e3c3ab8e6f5fd6204712375f02e4cdc24808768830433ccff37",
+      "kind": "edited",
+      "reason": "Placeholder MIT header replaced by GPL-3.0-or-later, copyright rtzor (Palimbit)."
+    }
+  }
+}

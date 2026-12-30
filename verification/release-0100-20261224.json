@@ -1,0 +1,148 @@
+{
+ "schema": "palimbit-additive-maintenance-v1",
+ "date": "2026-12-24",
+ "baseline_revision": "9cf0c30",
+ "applies_after": "verification/mcs51-20261222.json",
+ "summary": "Corrections against the uPD765A, 8259A, 8237A and 8254 data sheets, and the typematic delay of the Amstrad keyboard as a parameter. Simulation only: no synthesis, timing or hardware run.",
+ "changes": {
+  "component.json": {
+   "before_sha256": "1b683c83bfe85ae76ba5f1e82c3a0090a20b14837eb1f93edcf3597d5f170a8e",
+   "after_sha256": "f9cef97ce3b68d67e5608848a516c6efcfa4e0480c0f9943e5344caf6cb97369",
+   "reason": "suites and negative controls"
+  },
+  "docs/dma8237.md": {
+   "before_sha256": "bee20e8549c76443d433dae5e36943945d3325174514d7ff3f81b2eabd9a95fc",
+   "after_sha256": "55a5bd87f2e4154d047fb63406fd0273e893a0e87166f3282d3c81cb5a809eda",
+   "reason": "documentation"
+  },
+  "docs/fdc.md": {
+   "before_sha256": "72935efd8cd7d64cba1ef68b0d32f729b0f3eff5562245c610f82894e1574759",
+   "after_sha256": "299535a8a901cb564ad7f444dcfcdd9f29938d91ebac86ee902acc88bf32620e",
+   "reason": "documentation"
+  },
+  "docs/game_adapter.md": {
+   "before_sha256": "32eb1f6e031b7941c25914497d7fb1d4323c78599a3648fd1c7410f0e3b75225",
+   "after_sha256": "e4cac1de995943b0ee0ece84bde71a5553afbcadf4d4aea9aeeb7c30b2cd425b",
+   "reason": "documentation"
+  },
+  "docs/interface.md": {
+   "before_sha256": "6486ceec5d42ccbfc918d0e18d5a282bf9924a688c04fe9426de87215d8002e0",
+   "after_sha256": "71f3b2e45b81a7df8ecd25885535d57c8e1b2efbac4804abea159348ab027b5e",
+   "reason": "documentation"
+  },
+  "docs/pic8259.md": {
+   "before_sha256": "0fd887f61b3f500d1ae3537137150526e67d2eb9f3492b9d55132849b335457e",
+   "after_sha256": "c0f2eca096a938547e50942ea2d81b4f8b074b12fc9635289b4c89377f0c39d4",
+   "reason": "documentation"
+  },
+  "docs/pit8254.md": {
+   "before_sha256": "28efa71c3001f0b4a811af4a34ac8c520fce0a505e36a87982fbaf03179b9138",
+   "after_sha256": "02934893b50638a4a79679c31a25f7a476fa708105a315c9f7c994245c884a85",
+   "reason": "documentation"
+  },
+  "rtl/amstrad/palim_amstrad_xt_keyboard.sv": {
+   "before_sha256": "f55b73847bab7b544986b650c66c43508877318c7446217a83101be2bb81a891",
+   "after_sha256": "1d2525b0f927b08d200c9a5108fc0bdfeebf3b2be7e9f446c05656ba1287d653",
+   "reason": "parameter REPEAT_DELAY_MS, default unchanged"
+  },
+  "rtl/chips/palim_dma8237.sv": {
+   "before_sha256": "f19ccd543417f9d303ceef5ace4e21ecbbe93963573ba09a1cbdb60b8d4396b6",
+   "after_sha256": "b5a4504f05bc45f79ea9d897c36287142f82006ff20ee37a1eaee193808dd2c6",
+   "reason": "cascade mode ignores the transfer type bits"
+  },
+  "rtl/chips/palim_fdc765.sv": {
+   "before_sha256": "96947d151e03d8d59c112dc9f284be2c70cb2c977e4aaf9bcc9c81669790f707",
+   "after_sha256": "d84817ee6f85b86f52c448d9500675e66399569d32df9a6e4004e299736dc893",
+   "reason": "uPD765A data sheet: SCAN, HD against H, drive busy bits, RECALIBRATE limit; declaration order for Icarus"
+  },
+  "rtl/chips/palim_fdc765_seek_delay.sv": {
+   "before_sha256": "472bdf50ed7a91f6cb7e98ad7217d8cc5b6c7ca6c04c7e208973c8220c7cd6b4",
+   "after_sha256": "42717a45e32c45766b8177f3eb9e81803c23b678eb328c04a0afcb7d2837b2ed",
+   "reason": "multiplier hints hidden from Icarus"
+  },
+  "rtl/chips/palim_ls612.sv": {
+   "before_sha256": "6a9ee1977eee803c62f801839ff93d5ddf81d2ba40ede2c6e24fe3eb8e877e94",
+   "after_sha256": "e14be7a3b885197b1534caa5a3a3b4bbfacc690b0cab8bd88140a9597668c488",
+   "reason": "comment only"
+  },
+  "rtl/chips/palim_pic8259.sv": {
+   "before_sha256": "1735cdd225f3244767486ab17fd733e1d01fe4c128a635b175a58ba4c135f299",
+   "after_sha256": "38e5d7f2277891d4f665b9292099e9cdf64fc226e6dc77e2346a8f949bb09d5c",
+   "reason": "poll result frozen at the OCW3 write"
+  },
+  "rtl/chips/palim_pit8254_counter.sv": {
+   "before_sha256": "98e976a103d797dcad45ca23f26bf28b065ea27c3ac069fdacf22c130d3b1898",
+   "after_sha256": "e558d50343dd6df53baa0f9a95d74852954e809e681fb1476da7b80fa2a39bb0",
+   "reason": "count written in the clock of the first load waits"
+  },
+  "sim/dma_equivalence_test.cpp": {
+   "before_sha256": "fe1f2b80e9e473a7726246736f6db9430beb9fc567f7a83e4f3bfbfa9e3cb306",
+   "after_sha256": "0c4ee5ab5b83b80926c8f50347abb317e24c9ba07d5c57513b76ac2f93e1a9b5",
+   "reason": "checks for the changes above"
+  },
+  "sim/dma_test.cpp": {
+   "before_sha256": "1bd1c0d76db279b6d7c38044653f653014ef9f76cefada2bf99ee3a0ba1afb8b",
+   "after_sha256": "eef28c90bcf495393a547102afc5cb84f5dd0cbabadb7a61143bcfdcef9424a0",
+   "reason": "checks for the changes above"
+  },
+  "sim/fdc_equivalence_lab.sv": {
+   "before_sha256": "738341f873fd020c93557dfce95f19fd650e063fcf963a8c52639fe1d8ee2ca0",
+   "after_sha256": "c90697c621bd999a801ceb6dbe94238e6f942ae88ef87d929ce897d3e6270306",
+   "reason": "checks for the changes above"
+  },
+  "sim/fdc_equivalence_test.cpp": {
+   "before_sha256": "2f359cbffc0183903059e6f3466ea53ea41416f60e4557bfb50931f34fcccb47",
+   "after_sha256": "9c2de68d8537a1b1e99e8845b6da60778001f97a760f4f11858a59d2d07a5e12",
+   "reason": "checks for the changes above"
+  },
+  "sim/fdc_lab.sv": {
+   "before_sha256": "ce9aa640acae76e15e826825ea3c924cb81e54f048ba8b94028342f2aff18901",
+   "after_sha256": "62779af27d424d4a863cc5a7262c41e2d7a1e4732802cc640d40ce0e2930db8a",
+   "reason": "checks for the changes above"
+  },
+  "sim/keyboard_lab.sv": {
+   "before_sha256": "f20fb4b1f16835af802be8fa52609b9b88b28276eab61a0f9844c1a5ecf436fb",
+   "after_sha256": "8651ee6c5ae7c0cd30633d9addbf0c410a8c1b0082b4ac2ce7063d8ef9df5ed3",
+   "reason": "checks for the changes above"
+  },
+  "sim/keyboard_test.cpp": {
+   "before_sha256": "959c629f92100c7b99156057dc9f7c684e315e31f553e180663a56f18108d5aa",
+   "after_sha256": "0b2d776243a30cfb927e4007f1e4cd760d2d0b742ef50b7746c138e255f33e91",
+   "reason": "checks for the changes above"
+  },
+  "sim/pic_equivalence_test.cpp": {
+   "before_sha256": "4237c7ef230d01ab74ff1129263e24ab3d2d9ef399a033c48cf9750ce529b7ab",
+   "after_sha256": "b90d937ac99b04a0b9c32d46b8ed9f84b3482845b23d94c224d706187393bbde",
+   "reason": "checks for the changes above"
+  },
+  "sim/pic_test.cpp": {
+   "before_sha256": "e58574641c19b3e61ebb8d5099736bf57734ac94472152cbb55ce47027e4bc01",
+   "after_sha256": "e778e977114dc41c5f8e40b3771b98dc54947561d4f1392e9b956a79f5b38402",
+   "reason": "checks for the changes above"
+  },
+  "sim/pit8254_compact_tb.sv": {
+   "before_sha256": "6654145179bca5f94d1e4c7ccd99a3a24950de8530a38201519f7774160e7e8d",
+   "after_sha256": "3008e5d956c3830e5871d551bb587f22599a6aae8b09d7f4773e1de4d392a04a",
+   "reason": "checks for the changes above"
+  },
+  "sim/pit8254_test.cpp": {
+   "before_sha256": "00277350f853db2649b49d77c66a8617acea59150bda75a9689def41e60fb0d1",
+   "after_sha256": "6feebb997bd4bc15273dcf3642602dae08e143edac4b015730c1f3493c141c21",
+   "reason": "checks for the changes above"
+  },
+  "tools/check_lint.py": {
+   "before_sha256": "25c2cd205ca6e5a45d006dc6a68cd44ea090a8a86259e7b9fc206a0072be709a",
+   "after_sha256": "efffa3c5823214cf65d12f44c82b46b7c140196a206317315a0e2052b3541271",
+   "reason": "parameterised lint"
+  },
+  "tools/rename_record.py": {
+   "before_sha256": "d54a40fcd68ec60636e5f18a44688946896deb546dd9c278c25e16d4f5074915",
+   "after_sha256": "28421ef5fc30c0ceada51aa8e2e577c6a2d5b4ce009f59a92ee80e0ffecf40c8",
+   "reason": "record list"
+  }
+ },
+ "added": {
+  "sim/fdc_datasheet_test.cpp": "a161498e4d34081ed348aa0895eb063bb3212260aec545347cf849ef47acdcd3",
+  "tools/check_icarus.py": "c524ee6f8c42fcf5b7d25c57434b94dff0b60238eb4422d69baf9933ae48df44"
+ }
+}

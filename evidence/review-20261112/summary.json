@@ -1,0 +1,219 @@
+{
+  "schema": "palimbit-component-release-review-v1",
+  "date": "2026-11-12",
+  "component": "palimPCPeripherals",
+  "baseline_revision": "d026a8ca52913138a095684e4225034d193a6a6b",
+  "branch": "review/release-readiness-20261112",
+  "tests_passed": true,
+  "tests": [
+    {
+      "id": "review-all/summary.json",
+      "passed": true,
+      "result_sha256": "74fcda3763ca4fbb6e479bcd2e8b2da536c227cd84b4a9f4128a8f0d9b5e3bc8",
+      "observations": [
+        {
+          "suite": "pic",
+          "negative": null,
+          "passed": true,
+          "observation": {
+            "passed": true,
+            "cases": 67576,
+            "property_checks": 2818211,
+            "mask_irq_combinations": 65536,
+            "rotated_combinations": 2040
+          }
+        },
+        {
+          "suite": "dma",
+          "negative": null,
+          "passed": true,
+          "observation": {
+            "passed": true,
+            "cases": 122,
+            "service_cycles": 3162113,
+            "property_checks": 3162113,
+            "full_count_bytes": 65536
+          }
+        },
+        {
+          "suite": "uart",
+          "negative": null,
+          "passed": true,
+          "observation": {
+            "passed": true,
+            "cases": 145,
+            "property_checks": 198432,
+            "formats": 40,
+            "loopback_characters": 10240
+          }
+        },
+        {
+          "suite": "keyboard",
+          "negative": null,
+          "passed": true,
+          "observation": {
+            "passed": true,
+            "cases": 504,
+            "property_checks": 23103,
+            "raw_values": 256,
+            "host_make_break": 232,
+            "pad_make_break": 16,
+            "service_cycles": 61124216
+          }
+        },
+        {
+          "suite": "mouse",
+          "negative": null,
+          "passed": true,
+          "observation": {
+            "passed": true,
+            "cases": 2304,
+            "property_checks": 33880,
+            "direction_wrap_cases": 2048,
+            "clear_states": 256
+          }
+        },
+        {
+          "suite": "pit",
+          "negative": null,
+          "passed": true,
+          "observation": {
+            "passed": true,
+            "cases": 120,
+            "property_checks": 164677,
+            "maximum_binary_clocks": 65536,
+            "maximum_BCD_clocks": 10000
+          }
+        },
+        {
+          "suite": "uart-clock",
+          "negative": null,
+          "passed": true,
+          "observation": {
+            "passed": true,
+            "reset_phases": 625,
+            "checks": 976250,
+            "source_Hz": 48000000,
+            "enable_Hz": 1843200
+          }
+        }
+      ]
+    },
+    {
+      "id": "negative-pic-EOI/summary.json",
+      "passed": true,
+      "result_sha256": "ee3957b4ec9e28d5462a260dd7a8d67fb974055bb56c11a134fedd0f058e9a30",
+      "observations": [
+        {
+          "suite": "pic",
+          "negative": "pic-EOI",
+          "passed": true,
+          "observation": null
+        }
+      ]
+    },
+    {
+      "id": "negative-dma-count/summary.json",
+      "passed": true,
+      "result_sha256": "250b80a71577874a871a5f163588e6a9d6eab27020e17660c65264c8d2150002",
+      "observations": [
+        {
+          "suite": "dma",
+          "negative": "dma-count",
+          "passed": true,
+          "observation": null
+        }
+      ]
+    },
+    {
+      "id": "negative-uart-overrun/summary.json",
+      "passed": true,
+      "result_sha256": "3d9a787834bc03ee85c4e21ee0cdc2a1357be38e15771133a95dd9dd6b6b0640",
+      "observations": [
+        {
+          "suite": "uart",
+          "negative": "uart-overrun",
+          "passed": true,
+          "observation": null
+        }
+      ]
+    },
+    {
+      "id": "negative-keyboard-order/summary.json",
+      "passed": true,
+      "result_sha256": "a534a3ca2bf91a8827c3879db05f19b06e40be9207c23be791e06c71620bde8a",
+      "observations": [
+        {
+          "suite": "keyboard",
+          "negative": "keyboard-order",
+          "passed": true,
+          "observation": null
+        }
+      ]
+    },
+    {
+      "id": "negative-mouse-clear/summary.json",
+      "passed": true,
+      "result_sha256": "38a5aeedd24d75b170651a45f086c6233c8d5a81262b510ac75996f29bbcfde1",
+      "observations": [
+        {
+          "suite": "mouse",
+          "negative": "mouse-clear",
+          "passed": true,
+          "observation": null
+        }
+      ]
+    },
+    {
+      "id": "negative-pit-latch/summary.json",
+      "passed": true,
+      "result_sha256": "4d76ea891cf520403b08cc829f9fb00558199f5cefb73453d8ebbb3e18e2721b",
+      "observations": [
+        {
+          "suite": "pit",
+          "negative": "pit-latch",
+          "passed": true,
+          "observation": null
+        }
+      ]
+    },
+    {
+      "id": "negative-pit-gate/summary.json",
+      "passed": true,
+      "result_sha256": "b5eab766d4f008db72fc7071c097ef287881447ac4bf6bcc56248ad282c22b38",
+      "observations": [
+        {
+          "suite": "pit",
+          "negative": "pit-gate",
+          "passed": true,
+          "observation": null
+        }
+      ]
+    },
+    {
+      "id": "negative-uart-clock-ratio/summary.json",
+      "passed": true,
+      "result_sha256": "0a83cf0d8307cf3b82e6abb3a77b3715ca2addb0adae837a9d6edf3200a3251f",
+      "observations": [
+        {
+          "suite": "uart-clock",
+          "negative": "uart-clock-ratio",
+          "passed": true,
+          "observation": null
+        }
+      ]
+    }
+  ],
+  "finding": "Production RTL is unchanged. Added the UART oscillator-ratio suite across 625 reset phases; clarified module selection, clocks, resets and unsupported chip variants.",
+  "implementation_fidelity": "Functional PC/Amstrad profiles, with explicit PIC/DMA/INS8250 limits, keyboard MCU substitute, mouse reset policies and 8253 rather than 8254.",
+  "validation_confidence": "bounded standalone coverage; see exact results",
+  "real_hardware_evidence": "retained manufacturer/development references, no new captures",
+  "coverage": "Seven suites: PIC 67576 cases, DMA 122, UART 145, keyboard 504, mouse 2304, PIT 120 and 976250 UART-clock checks. Eight compiled negatives detected.",
+  "optimization_assessment": "Preserve distinct reset/response behavior; unused observer outputs can be synthesis-pruned. No new runtime saving demonstrated.",
+  "primary_recommendation": "validate further",
+  "new_full_core_fit": false,
+  "consumer_pins_changed": false,
+  "physical_hardware_tested": false,
+  "published": false,
+  "ARM_flash_SD_changed": false
+}

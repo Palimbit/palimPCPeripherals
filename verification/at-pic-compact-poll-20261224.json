@@ -1,0 +1,52 @@
+{
+  "schema": "palimbit-additive-maintenance-v1",
+  "date": "2026-12-24",
+  "baseline_revision": "8ed7103",
+  "applies_after": "verification/fdc765-refused-seek-20261224.json",
+  "summary": "palim_at_pic_compact: a poll reports and services the request that the chip had at the OCW3 write, as palim_pic8259 does. Eight more registers. Ports are unchanged.",
+  "tracking": "palimPCPeripherals-dev issue #114",
+  "sources": {
+    "Intel 8259A data sheet, 231468-003, p.16": "\"Interrupt is frozen from WR to RD\"."
+  },
+  "changes": {
+    "component.json": {
+      "before_sha256": "fb8c23d0c38bf640ba1dec737f39b282e6203e4c63bf1e2f1844aa03526c3185",
+      "after_sha256": "c3e1c193b5ad45902c653743fbfabe8b1ce5a8833b1eb9273eec033a44dcfd59",
+      "reason": "Suite and two negative controls."
+    },
+    "docs/pic8259.md": {
+      "before_sha256": "c0f2eca096a938547e50942ea2d81b4f8b074b12fc9635289b4c89377f0c39d4",
+      "after_sha256": "71ab3201a2410ee0ab416707ecf3d5405bc2cd198f35e0ce72c4539a8d8c65fe",
+      "reason": "The compact pair does the same."
+    },
+    "rtl/chips/palim_at_pic_compact.sv": {
+      "before_sha256": "388ccd16984c8d9dd19aafa4f9ea7bf9ae56f34140f6c237491be9796b95fe93",
+      "after_sha256": "99e01992a3ce8f3eb2e7c586d2a61e64931c85bafee4b8ee7f9d8ddd4e5a93a8",
+      "reason": "The winner at the OCW3 write is kept until the poll read."
+    },
+    "tools/rename_record.py": {
+      "before_sha256": "b3cfaf2c2015a961ad147da3a5067137412a4c6e2e9363e204505aa149269163",
+      "after_sha256": "0f1fa81c6c4875a9b6a2509450d6ec9042e9534f95f7d85a751ee838ed2af195",
+      "reason": "Follows this manifest."
+    }
+  },
+  "added": {
+    "sim/at_pic_compact_poll_test.cpp": "a15ec34b9edf8729b75e0619da5f39d318325a4cccfde65652dcf464b85664f8"
+  },
+  "tests": {
+    "suites_passed": [
+      "at-pic-compact-poll"
+    ],
+    "negative_controls_rejected": [
+      "at-pic-compact-poll-at-read",
+      "at-pic-compact-poll-isr"
+    ],
+    "lint": "tools/check_lint.py passed",
+    "verilator_version": "Verilator 5.050 2026-07-01 rev vUNKNOWN-built20260702"
+  },
+  "not_run": [
+    "any FPGA fit or timing analysis",
+    "comparison with physical hardware"
+  ],
+  "physical_hardware_validated": false
+}

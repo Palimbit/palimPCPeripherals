@@ -1,0 +1,61 @@
+{
+  "schema": "palimbit-additive-maintenance-v1",
+  "date": "2026-12-25",
+  "baseline_revision": "41484e3",
+  "applies_after": "verification/fdc-eot-20261224.json",
+  "summary": "Two new modules keep the 64 bytes of a 146818 clock chip in a 512-byte file with a check byte: palim_battery_rtc, between the machine and the guest port of the chip, and palim_battery_media, which adds the file to the byte port of the disk images. No existing module changes.",
+  "tracking": "palimPC1512-dev issue #46, palimPC1640-dev issue #38, palimPC2086-dev issue #45",
+  "sources": {
+    "Amstrad PC1512, PC1640 and PC2086 system BIOS (not in this repository)": "They copy the date and the time to bytes 14-19 of the chip every 14 seconds; the PC2086 also writes byte 21, the checksum of bytes 14 to 20."
+  },
+  "changes": {
+    "README.md": {
+      "before_sha256": "ed6c9fae05847cddfa7a373b990e09aa2972685c792a8fe44bc1acb76e31d7a3",
+      "after_sha256": "6a0501acf2c510c3fb24ed7479dc139539513ad0e5b68c055a4ad1de639638f9",
+      "reason": "Rows of the two modules and of their page."
+    },
+    "component.json": {
+      "before_sha256": "4cbd7e2c9240bec5254b0852557da5a3979dd216d0c9342e47a654460738953c",
+      "after_sha256": "2c4db8a1e101428b3be9ebadf47c1f35be4d4903a3381b5b27e4c9525f9ed439",
+      "reason": "One suite and eighteen negative controls."
+    },
+    "docs/rtc-fdc.md": {
+      "before_sha256": "c7d35e8cbf696a2aaac0fec5999198a2cf6acbb734b6b3e91a63fa584efe42a5",
+      "after_sha256": "3d58d317637df541c5f56aff007da87b75d6fe5fc072639d1d51f1670f7f21e9",
+      "reason": "Link to the page of the settings file."
+    },
+    "rtl/all.f": {
+      "before_sha256": "f1a14bede2cd2eedf129f9e34067fe46da6ad2a33283c7a0acc55da4034f4d89",
+      "after_sha256": "abf902494906e25f66f2cceb2d8dd5c7c51919b8b2fe7c6b1fcdf2849dfbe171",
+      "reason": "The two modules."
+    },
+    "tools/rename_record.py": {
+      "before_sha256": "0564543dfa279083ac306bd908b6d0967e9a91908bd7129bdd8d1e3103931453",
+      "after_sha256": "94ae8b3625705252d2a2d0f8854d41b0ea8b97bd2dea55e761512f54983b90bc",
+      "reason": "Follows this manifest."
+    }
+  },
+  "added": {
+    "docs/battery_file.md": "f6c18127cff9de1a120ccf10619628643c90197c38c9943059a94c4cac31f286",
+    "rtl/storage/palim_battery_media.sv": "21b30932446d5f0fbbc468c61b5d365195306ee711024dd0f72904d7a7af6cbe",
+    "rtl/storage/palim_battery_rtc.sv": "fa09988655d2e42e35d57b92adaa11a0b061ee78e3c215a1046c0abc16c02438",
+    "sim/battery_file_lab.sv": "f836a7d4d98538770da5bfdf9966fc17c820dc1d4544fc061313fd57c281763a",
+    "sim/battery_file_test.cpp": "87e83ca1a43bf3ae2c6ab9650ef4e30dacb0df1a2b6298f5c8ab0636c40a1292"
+  },
+  "tests": {
+    "suites_passed": [
+      "battery-file"
+    ],
+    "negative_controls_rejected": [
+      "the 18 controls battery-*"
+    ],
+    "lint": "tools/check_lint.py passed",
+    "icarus": "tools/check_icarus.py passed",
+    "verilator_version": "Verilator 5.050 2026-07-01 rev vUNKNOWN-built20260702"
+  },
+  "not_run": [
+    "any FPGA fit or timing analysis",
+    "comparison with physical hardware"
+  ],
+  "physical_hardware_validated": false
+}

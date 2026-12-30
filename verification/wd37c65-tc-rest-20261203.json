@@ -1,0 +1,52 @@
+{
+ "schema": "palimbit-additive-maintenance-v1",
+ "date": "2026-12-03",
+ "baseline_revision": "1d8a1dc",
+ "applies_after": "verification/wd37c65-dchg-20261125.json",
+ "summary": "palim_wd37c65: a READ DATA ended by TC inside a sector now reads the rest of that sector from the medium before the command ends, as the data sheet describes (the FDC stops transferring but goes on reading the sector and checks its CRC). Before, the model counted the remaining byte times without asking the medium, so a CRC error after TC went unreported and a sector backend saw a sector read stop part way. Ports and parameters are unchanged. Simulation only; no fit was run.",
+ "tracking": "palimPCS286-dev issue #146 (found with the PCS286 MiST disk service)",
+ "sources": {
+  "WD37C65/A/B data sheet (A/B p.N, printed pages)": "p.21 READ DATA: \"Upon receipt of this signal, the FDC stops outputting data to the processor, but will continue to read data from the current sector, check CRC (Cyclic Redundancy Count) bytes, and then at the end of the sector terminate the Read Data command.\" p.21: on a CRC error in the data field the FDC sets DE (ST1) and DD (ST2) and terminates the command."
+ },
+ "changes": {
+  "rtl/chips/palim_wd37c65.sv": {
+   "before_sha256": "cafe25929dcd82836a2a4b86ad003370f8ba78114324b8273703f7dd627f2086",
+   "after_sha256": "0a18b9cc77e4e1d62924c51becd8dc126be257fab5f2c9671b0d9eb135f6fbab",
+   "reason": "After TC in a read, the rest of the current sector is still read from the medium, one request per byte, without a transfer; a media error on those bytes ends the command as any other data error."
+  },
+  "sim/wd37c65_datasheet_test.cpp": {
+   "before_sha256": "9780d596c6343a76212e484a247072614b535ac0b899b2168c460a5711036617",
+   "after_sha256": "9ec1099240fcaaffbc3f1aa58868f6afcec745267a0d1491e294c9a9d2d6e6b6",
+   "reason": "Two cases: a read ended by TC at byte 100 asks the medium for all 512 bytes of the sector; a data CRC error reported from byte 300 on, after TC, ends the command with ST0 40h, ST1 20h (DE), ST2 20h (DD). The lab can flag an error from a byte offset on (error_offset)."
+  },
+  "component.json": {
+   "before_sha256": "2c566179f024e0b600aa8134ee61c2677b1173c8da87eca07b4c7aa371e3667d",
+   "after_sha256": "8ab23ac1ec05e516f60137bf1121165206f9758c2f8132600a5254649c380591",
+   "reason": "Negative control wd37c65-tc-read-rest: the drain without media reads."
+  }
+ },
+ "tests": {
+  "suites_passed": [
+   "wd37c65-datasheet",
+   "wd37c65",
+   "wd37c65-equivalence",
+   "wd37c65-equivalence-short",
+   "wd37c65-clock-48",
+   "wd37c65-clock-28",
+   "wd37c65-clock-50",
+   "wd37c65-clock-80",
+   "wd37c65-differential"
+  ],
+  "negative_controls_rejected": [
+   "wd37c65-tc-read-rest"
+  ],
+  "lint": "tools/check_lint.py passed",
+  "verilator_version": "Verilator 5.050 2026-07-01 rev vUNKNOWN-built20260702"
+ },
+ "not_run": [
+  "the suites of the other modules (untouched)",
+  "any FPGA fit or timing analysis",
+  "comparison with a physical WD37C65"
+ ],
+ "physical_hardware_validated": false
+}

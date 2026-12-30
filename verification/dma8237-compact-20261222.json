@@ -1,0 +1,74 @@
+{
+ "schema": "palimbit-additive-maintenance-v1",
+ "date": "2026-12-22",
+ "baseline_revision": "b68303e",
+ "applies_after": "verification/origin-license-20261219.json",
+ "summary": "palim_at_dma gets COMPACT: the 8237A of palim_dma8237_core with PLAIN=1 with its address and count registers in block RAM and one adder. Default 0, unchanged. Simulation and synthesis only.",
+ "changes": {
+  "rtl/chips/palim_at_dma.sv": {
+   "before_sha256": "4d601b691f553dd1e072a5ef651348ba2eb768630e1f6e2b14e0d4c480bc2135",
+   "after_sha256": "cbc048b7894defbecca7bac9073468ab009411e2405495b63ffb5f541c65d994",
+   "reason": "Parameter COMPACT (default 0): palim_dma8237_compact for both controllers."
+  },
+  "component.json": {
+   "before_sha256": "7730336e03c0c8037bce8acca7d6a21e4093bbd4e4f41a52cb2084dbb84b4f1e",
+   "after_sha256": "69141fb6041458bb0ec3f047d96c78df1e830d3adffc30744d04da59ae1b64a5",
+   "reason": "palim_dma8237_compact.sv in the lists that hold palim_at_dma.sv."
+  },
+  "docs/dma8237.md": {
+   "before_sha256": "02d18c2a91b8b10b9b4b2bd47ba683ee6f4b531db9ed2630fa830e05dad3aa80",
+   "after_sha256": "845ed7fee90252f6fbca0add9d0e587bb1f0f4968230334f86573f6f56bf600f",
+   "reason": "Describes the compact controller."
+  },
+  "tools/rename_record.py": {
+   "before_sha256": "75867310763fa05ea45edd5a73a902cc4d621b67b3c9b8174205db88a09b0ba9",
+   "after_sha256": "c08d794f146d75e98466502184fff31c211b5ba5db2b7b5f4bfbd59fb5514a2a",
+   "reason": "Follows this manifest."
+  }
+ },
+ "added": {
+  "rtl/chips/palim_dma8237_compact.sv": "cf75109c041e417732b83d8c4d6724ac9b64efcf8607ec9cfe7a7d8f0fa06ed7",
+  "sim/dma_compact_tb.sv": "139ab93c9047c0d95d320223a97148ea07aaa9fe5b54ba88cdf786d5cf931a31"
+ },
+ "simulation": {
+  "tool": "Icarus Verilog 13",
+  "bench": "sim/dma_compact_tb.sv",
+  "runs": [
+   {
+    "rounds": 1500,
+    "seed": 7777,
+    "transfers": 25725,
+    "terminal_counts": 1560,
+    "register_reads": 72000
+   },
+   {
+    "rounds": 1500,
+    "seed": 100000,
+    "transfers": 28659,
+    "terminal_counts": 1637,
+    "register_reads": 72000
+   },
+   {
+    "rounds": 1500,
+    "seed": 424242,
+    "transfers": 28349,
+    "terminal_counts": 1655,
+    "register_reads": 72000
+   }
+  ]
+ },
+ "synthesis": {
+  "tool": "Quartus Prime 21.1.0 Lite, analysis and synthesis only, area settings, EP4CE22F17C8, inside a complete machine",
+  "controllers_luts": {
+   "COMPACT=0": [
+    678,
+    662
+   ],
+   "COMPACT=1": [
+    273,
+    283
+   ]
+  },
+  "block_ram": "1 M9K a controller"
+ }
+}

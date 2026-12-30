@@ -1,0 +1,142 @@
+{
+ "schema": "palimbit-additive-maintenance-v1",
+ "date": "2026-11-26",
+ "baseline_revision": "6c787ee",
+ "applies_after": "verification/wd37c65-dchg-20261125.json",
+ "summary": "palim_ds1287, the Dallas DS1287 real-time clock module (MC146818A register set, own 32.768 kHz crystal and cell, 64 bytes with AD6 not decoded), is added as a new component. It instantiates no other module and no existing module is changed: palim_rtc146818 and palim_rtc_clock48 are untouched, so every existing consumer (PC1512, PC1640, M396F) is bit-identical. Simulation only: no synthesis, fit or timing run in this repository and no chip was measured.",
+ "tracking": "DS1287 real-time clock (PCS286 issue #25)",
+ "sources": {
+  "Dallas Semiconductor DS1287 Real Time Clock, data sheet 050898, page 1 (features, pin assignment, description)": {
+   "sha256": "49cdb73e5cd67ef0fd16d8698856e386127a9648bda8e83d37927a052acd9af5"
+  },
+  "Maxim DS12887 Real Time Clock, data sheet 073102, 19 pages": {
+   "sha256": "eaf2f016378654ebb926d2344d326e388392b0c467b0d29eeb8d8c1233376df2"
+  },
+  "Motorola MC146818A Real-Time Clock Plus RAM, ADI1026R3 (printed pages 8-16)": {
+   "sha256": "2bc7ae3d16d6a2d234481eff4fafb04955bdf88075bc626887121293400d1f1d"
+  },
+  "used": "DS1287: 64 locations, pins (no PS pin), MC146818A pin compatibility, reference to the DS12887 sheet. DS12887: identity with the DS1287 (p.2), power-up (p.3), pins, AS latch, RESET (p.4-6), address map and read-only bits (p.6), formats and double buffering (p.7), interrupts and register C (p.8), oscillator control, update cycle (p.9), figure 3 (p.10), registers A-D (p.11-13), DSE (p.12). MC146818A: RESET and PS (p.10), address map, read-only bits, formats (p.11-12), interrupts (p.12-13), divider and rate tables 4-5 (p.13), update cycle and figure 15 (p.14), registers (p.15-16).",
+  "note": "None of the documents is included; they are kept local-only in the library record of the machine that uses the part. The full DS1287 data sheet was not available; rows that rest on the DS12887 sheet alone are marked in docs/ds1287.md. No emulator or other core was consulted for behaviour."
+ },
+ "added": {
+  "rtl/chips/palim_ds1287.sv": "c980dac8aca6e9655fc5b0477bb90e23b4fb24f9ce7153ca73951e44c7785aeb",
+  "sim/ds1287_test.cpp": "2957579318791a43895f861dc0c66cbd4e35ae39f71463ff4df625aaa8bcc742",
+  "docs/ds1287.md": "f2cad54a7b84c369ac3e73401a1409e044a36f8e07c064e7b21180606faae25d"
+ },
+ "changes": {
+  "README.md": {
+   "before_sha256": "184c93182093c602ffdbd31cc83ebed284f09e0d45dce6a2ba8c07816d9c6c1e",
+   "after_sha256": "3e67e63bf89d8dfca98ccbbd8dd1d92694c075b70478c55b12dc93e8ef68f015",
+   "reason": "palim_ds1287 row and link to docs/ds1287.md."
+  },
+  "NOTICE.md": {
+   "before_sha256": "63592204b372f3356437e60a13393f36fd8ac1f83093f061a91982accdb245bd",
+   "after_sha256": "256995fd9a6995775349a877f33a6ece91e59ab1be1e12fec362df89d2c50537",
+   "reason": "Sources of palim_ds1287; points to this record."
+  },
+  "component.json": {
+   "before_sha256": "56938f5c9ebce47d68f299aa0e94634baa88d2e552cce5453f9d2531eb88080d",
+   "after_sha256": "2c566179f024e0b600aa8134ee61c2677b1173c8da87eca07b4c7aa371e3667d",
+   "reason": "palim_ds1287 in rtl.all, new group optional_ds1287; suite ds1287; fifteen new negative controls."
+  },
+  "docs/interface.md": {
+   "before_sha256": "f465da2089347a1a18426f9b2ea7ccebb976613603a8ca0f9736a53079542912",
+   "after_sha256": "9bdc54f95f3e5c9977a81136c6a0749d6f410612ead1c1e5a1a475e783fb4d0d",
+   "reason": "palim_ds1287 entry."
+  },
+  "rtl/all.f": {
+   "before_sha256": "1c636bd1cd6315df71ede1b6f7fdd9579e3112f601b6d7f4da5749f7cc9c8e87",
+   "after_sha256": "d777cb1367bad3de8566432e86ba431c7e83b89acbeb0674b682c08b74f49146",
+   "reason": "palim_ds1287 added."
+  },
+  "tools/rename_record.py": {
+   "before_sha256": "14ca798d222568dfd8b99f1731857a34bc20e86d95b790b1eb5244bb03e0f1b0",
+   "after_sha256": "9f9b2abe9d09bbbafb860ee0dfd2d6dcdc855d4cfa2a730ab2e2b443e6fccdcf",
+   "reason": "This record added to the list of later records."
+  }
+ },
+ "other_changes": {
+  ".gitattributes": {
+   "before_sha256": "c30c3f01d2b0145d5711f63830d5acad40d471cf88e110e808f788993c21a2c3",
+   "after_sha256": "6d1bdff8a1c2490c56bf18166d44f502bdc6f60d6b827c893ac2bddd180ddbe6",
+   "reason": "-text for the files hashed here."
+  }
+ },
+ "ds1287": {
+  "module": "palim_ds1287: 64 bytes (time, calendar, alarm, registers A-D, 50 user bytes), AS/read/write strobes, image port without side effects, oscillator and countdown chain controlled by DV, UIP 244 us before a double-buffered transfer, periodic flag and SQW from the RS tap, alarm with don't care codes, IRQ, DSE, RESET.",
+  "readings": "docs/ds1287.md, tables \"Readings\" and \"Differences from the MC146818A\""
+ },
+ "tests": {
+  "all_suites_passed": true,
+  "suites": 56,
+  "verilator_version": "Verilator 5.050 2026-07-01 rev vUNKNOWN-built20260702",
+  "run": "builds all-<suite>: tools/run_tests.py --suite, once for each suite of component.json, on commit 842bf06",
+  "existing_suites_same_observation_as": "verification/wd37c65-dchg-20261125.json (55 suites: the 52 observation hashes it lists as identical and the three wd37c65 observations it lists as changed)",
+  "observations": {
+   "ata-disk": "5a40ae1c78d4de7d",
+   "ata-disk-timing": "2300c878ebe6db03",
+   "dma": "e47873c83b561393",
+   "dma-at-pair": "e7610d9daa42a44f",
+   "dma-equivalence": "39f751ef8314cfd7",
+   "dma-equivalence-plain": "090229fff7a84e73",
+   "dma-plain": "455e8022a8c6a16a",
+   "ds1287": "e1321cbd379bc7e9",
+   "fdc": "68d10920de8bbe0e",
+   "fdc-80-cylinders": "68323ab5ae8752a1",
+   "fdc-args": "c4bd55745c2494f1",
+   "fdc-equivalence": "4c33b01081f55ec9",
+   "fdc-equivalence-80": "accf2ff5f4a4945e",
+   "fdc-equivalence-b": "ae734916a7ed6e56",
+   "fdc-equivalence-b80": "bb49057bea2b1c34",
+   "fdc-equivalence-split": "4c33b01081f55ec9",
+   "fdc-equivalence-split-80": "accf2ff5f4a4945e",
+   "fdc-equivalence-split-b": "ae734916a7ed6e56",
+   "fdc-equivalence-split-b80": "bb49057bea2b1c34",
+   "fdc-ready": "c042412c0c13d5c3",
+   "fdc-seek-delay": "ab9eec6e498c9a96",
+   "fdc-ten-sectors": "aafce64e20ccf217",
+   "game-adapter": "48fe02364f3a0859",
+   "keyboard": "78d9e2b1bc0c1ce1",
+   "mouse": "7fe187950c9dd17c",
+   "ne558": "88354bb9d3eb598f",
+   "ns16450": "8f0cd90d3699996d",
+   "ns16450-48": "7fe0bd539aab437a",
+   "pic": "71ff4fce0db169a5",
+   "pic-at-pair": "f4ce1323b5be5926",
+   "pic-equivalence": "a7a923d0a3cb5fa4",
+   "pic-equivalence-cascade-single": "f4c7e4cf3e5ef52a",
+   "pit": "141ad52f9fe52b71",
+   "pit8254": "913552c06f3961c9",
+   "pit8254-at": "6798cef1addfd326",
+   "printer-adapter": "38c90ea25a215659",
+   "rtc": "9d53c022afc83e63",
+   "rtc-1512-profile": "a305070ac08d2a9a",
+   "rtc-1640-profile": "a305070ac08d2a9a",
+   "rtc-bcd-raw": "9c9b2136f0e1c0b7",
+   "rtc-calendar-cones": "c71c9997380f34b3",
+   "rtc-raw-0": "7db52e6c81be82a4",
+   "rtc-raw-1": "7db52e6c81be82a4",
+   "uart": "6f19e12ab51b77a1",
+   "uart-clock": "3bdf64f57da903a4",
+   "uart-equivalence": "9e2d527f10701005",
+   "vl16c451": "2c06315249ead2a6",
+   "wd37c65": "d687a2cbc91bcb3b",
+   "wd37c65-clock-28": "dc16bc7774fdd150",
+   "wd37c65-clock-48": "d384821212ce4260",
+   "wd37c65-clock-50": "aa963f2abb3ab211",
+   "wd37c65-clock-80": "7c911da8030c088c",
+   "wd37c65-datasheet": "4361f182d536887a",
+   "wd37c65-differential": "9879436aa92487c3",
+   "wd37c65-equivalence": "82f0cbee75efbf78",
+   "wd37c65-equivalence-short": "1f6ce4ebbabee647"
+  },
+  "lint_clean": true,
+  "new_mutations_caught": 15,
+  "new_suite": {
+   "ds1287": {
+    "checks": 731
+   }
+  }
+ },
+ "physical_hardware_validated": false
+}

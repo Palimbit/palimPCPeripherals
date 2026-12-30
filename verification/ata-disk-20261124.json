@@ -1,0 +1,145 @@
+{
+  "schema": "palimbit-additive-maintenance-v1",
+  "date": "2026-11-24",
+  "baseline_revision": "e33dc89",
+  "applies_after": "verification/pit8254-20261123.json",
+  "summary": "palim_ata_disk, an ATA (IDE) hard disk drive modelled as the Conner CP30104 seen through its task file, is added as a new component, first for the M396F 386SX board. It shares no logic with any existing module, so every existing consumer is bit-identical. Every existing suite gives the same observation as the previous record. The drive is tested at register level against ATA-1 and the drive's product manual with an image model. Simulation, plus a component-level fit.",
+  "tracking": "ATA disk",
+  "sources": {
+    "AT Attachment Interface for Disk Drives, X3T10 791D revision 4c (ANSI X3.221), 1994": {
+      "url": "http://hackipedia.org/raw/Computer/Platform/PC%2c%20IBM%20compatible/IDE/ATA%2d1%20%28ANSI%20X3%2e221%29%20%281994%29%20v4%2e0c%20draft%2epdf",
+      "sha256": "29a1568ee9fe200407986adcee933717edec5cc86f66fd365e16a94ca9c3e6a5"
+    },
+    "Conner Peripherals CP30064/CP30084/CP30104 Product Manual, 00501-045, revision 1.2, July 1991": {
+      "url": "http://www.bitsavers.org/pdf/conner/disk/00501-045_Conner_CP30064_CP30084_CP30104_Product_Manual_199107.pdf",
+      "sha256": "45dfefb610fc459e175e351896cf50744fc4cf23b90fa68ba9438adb84aadba2"
+    },
+    "used": "ATA (clause, page of its table of contents): 6.3.6-6.3.7 DIOR-/DIOW- (p.9); 6.3.10 INTRQ, 6.3.11 IOCS16- (p.10); 6.3.13 PDIAG-, 6.3.14 RESET- (p.10-11); 7.1.2 drive selection, CHS/LBA relation (p.12); 7.2 table 6 register map (p.13); 7.2.1, 7.2.6 device control (p.14); 7.2.7, 7.2.8, 7.2.9 (p.15); 7.2.11 (p.16); 7.2.13 status and note 6 (p.17); 8.1 reset response (p.18); 8.4 table 8 (p.20); 9 command acceptance classes, table 9 (p.21-22); 9.7 (p.23); 9.9 table 11 (p.25-28); 9.12, 9.13 (p.29); 9.14, 9.17 (p.30); 9.18, 9.19 (p.31); 9.21 (p.32); 9.27 (p.34); 9.30 (p.35); 9.32 (p.36); 10.1-10.3 protocols (p.37-39). CP (printed pages): capacity and translation 762/8/39, 1524 physical cylinders, 237,744 blocks (p.4); 3400 RPM, 64K buffer (p.5); standby and sleep (p.7); jumpers C/D and DSP (p.12); pins (p.15-18); register map (p.23); registers (p.24-32); command table and error table (p.33-35); recalibrate (p.37); read, write (p.38-40); format (p.40-42); seek, diagnostic (p.43-44); initialize (p.44); read/write multiple, set multiple (p.45-47); power commands (p.48-50); read/write buffer, identify (p.50-52); cache on/off (p.52); reset and reset timing (p.54-55); busy operation (p.56); split ECC (p.58).",
+    "note": "The documents are not included in the repository; they are kept local-only in the library intake folder. No emulator or other core was consulted for behaviour."
+  },
+  "drive_choice": "Conner CP30104 (121.7 MB, 1991): its product manual was obtained and is complete for the AT interface (register map, every command, IDENTIFY word list, reset timing). The Western Digital Caviar AC2120 technical reference was also obtained; it was not chosen because the OCR of its IDENTIFY table is scrambled and the drive advertises DMA. Manuals for the Seagate ST3144A and the Quantum ProDrive LPS 105AT were not looked at further.",
+  "added": {
+    "rtl/chips/palim_ata_disk.sv": "669bf39ffd4e0f63d4ec4025ab218c289eb1db764c9860b9dc63a786564820e7",
+    "sim/ata_disk_test.cpp": "db5ad496e24b0b5334f500c71d164d13a97360ca5b56e5af5d9d7190f049d940",
+    "sim/ata_disk_timing_test.cpp": "c3c2856d6f8c7cc1798f91a81dd6f803a8777eaa1ae6fb301459b7ac003cfde6",
+    "docs/ata_disk.md": "8a636f9e1fbc4fa713c4c39b8ddd807e369cc91e73add7369444259a5f8c4159"
+  },
+  "changes": {
+    "README.md": {
+      "before_sha256": "def86200522c6766ffcb02f424a2e31f3de6622c53b6d4a2aeb727b26ecad43a",
+      "after_sha256": "f648e3bade27e71bbbd13e011835357bee58cea1fec7577a9625ca25f780823b",
+      "reason": "palim_ata_disk row, link to docs/ata_disk.md, Conner among the part-number names, ninety-nine negative controls."
+    },
+    "NOTICE.md": {
+      "before_sha256": "9ed669a119cd1997424c6efac2c0c077811a6449df332f17f77354901eb96eef",
+      "after_sha256": "167f230b0d6f3a91e70f9fd4f042245c6672efb5e55abe36e7c2779081decef3",
+      "reason": "Sources of palim_ata_disk; points to this record; Conner among the names."
+    },
+    "component.json": {
+      "before_sha256": "df9e1c730657eb95b73ef273514b6eed764d7bfa4e56fa4cdb2fc29de1d282cf",
+      "after_sha256": "eb8a7a9e670cf16635c56bc4a9c9a623439e96bc17ac0ac440ebb2a4d42bf8b6",
+      "reason": "palim_ata_disk in rtl.all, new group optional_ata_disk; suites ata-disk and ata-disk-timing; twenty-four new negative controls."
+    },
+    "docs/interface.md": {
+      "before_sha256": "23557808d177b5edb0d8931ece7503e0e38236744e7d013cf28c843f60407fa0",
+      "after_sha256": "8303210d6de0fa413537cf7f56549b9b9a23703e9e120972ddd0fcd2e9d7b7e5",
+      "reason": "palim_ata_disk entry."
+    },
+    "rtl/all.f": {
+      "before_sha256": "60a1575f9bb009f3b18bfcde1a8d0df50c06636bf87aa1f1e0a5542b514eb75d",
+      "after_sha256": "edd94aca0091f85c18fc21412abbdad0187c583c2a7ae21268865fe704a6e15d",
+      "reason": "palim_ata_disk added."
+    },
+    "tools/rename_record.py": {
+      "before_sha256": "c815eaf08f10c7d9e5b7c59c9883c4c7d640c165f585b4f74718ad1619e86d9f",
+      "after_sha256": "96ba30caacb659662c395cd65ce1bf5be701a3cf4abed43f4a4359f0388d415a",
+      "reason": "This record added to the list of later records."
+    }
+  },
+  "other_changes": {
+    ".gitattributes": {
+      "before_sha256": "8002c76659c0a2b66edc09bdb19790d95bd6e31cfc3cddf831147fcc53917ab8",
+      "after_sha256": "ba361ec9438d651637992ff799b443ebb9e4f2a8edb2452e92840fd828e14682",
+      "reason": "-text for the files hashed here."
+    }
+  },
+  "ata_disk": {
+    "module": "palim_ata_disk: Drive 0, no Drive 1; task file, PIO data through a 16-sector buffer, translation with a sequential divider, IDENTIFY, power modes, index; sector image by LBA with request, 256-word data and done handshakes.",
+    "commands": "1xh, 20h, 21h, 30h, 31h, 40h, 41h, 50h, 7xh, 90h, 91h, C4h, C5h, C6h, E0h-E3h, E5h, E6h, E4h, E8h, ECh, EFh (AAh, 55h). Every other code aborts.",
+    "timing": "Model choices: POWER_ON_US 4000000 and RESET_US 5000 are the shortest times of CP p.55; the index period is 60 s / 3400 RPM (CP p.5), 441 us wide (a choice); BUSY_CLOCKS 16 plus the image latency per command; no seek, rotational or spin-up delay.",
+    "readings": "See docs/ata_disk.md, Readings: IDENTIFY words without a value in the manual read 0; character order first in bits 15-8; Drive 1 absent reads 00h status and leaves Drive 0's interrupt; WRITE BUFFER follows ATA 10.2; write commands show BSY briefly before DRQ; read IDNF ends without DRQ; FORMAT keeps no defect marks; retry bit no effect; standby leaves at once; read/write long aborted (CP p.29 four ECC bytes, p.58 seven)."
+  },
+  "tests": {
+    "all_suites_passed": true,
+    "suites": 46,
+    "verilator_version": "Verilator 5.050 2026-07-01 rev vUNKNOWN-built20260702",
+    "existing_suites_same_observation_as": "build pit8254-20261123-all1 (verification/pit8254-20261123.json)",
+    "existing_suites_same_observation": true,
+    "lint_clean": true,
+    "lint_note": "tools/check_lint.py with palim_ata_disk in rtl/all.f: no warning.",
+    "new_suites": {
+      "ata-disk": {
+        "passed": true,
+        "cases": 37,
+        "cycles": 1064273,
+        "interrupts": 410,
+        "sectors_read": 576,
+        "sectors_written": 57,
+        "checks": 843622
+      },
+      "ata-disk-timing": {
+        "passed": true,
+        "power_on_clocks": 32000001,
+        "reset_clocks": 39999,
+        "index_period_clocks": 141174,
+        "index_width_clocks": 3528,
+        "cycles": 32187674
+      }
+    },
+    "new_mutations_caught": {
+      "ata-status-ack": "ata-disk",
+      "ata-nien": "ata-disk",
+      "ata-first-write-irq": "ata-disk",
+      "ata-lba": "ata-disk",
+      "ata-head-wrap": "ata-disk",
+      "ata-count-zero": "ata-disk",
+      "ata-multiple-block": "ata-disk",
+      "ata-setmult-disable": "ata-disk",
+      "ata-reset-translation": "ata-disk",
+      "ata-drive1-status": "ata-disk",
+      "ata-bsy-shadow": "ata-disk",
+      "ata-unc-sector": "ata-disk",
+      "ata-diag-code": "ata-disk",
+      "ata-srst-intrq": "ata-disk",
+      "ata-write-fault": "ata-disk",
+      "ata-verify-drq": "ata-disk",
+      "ata-cylinder-bound": "ata-disk",
+      "ata-identify-config": "ata-disk",
+      "ata-init-heads": "ata-disk",
+      "ata-check-power": "ata-disk",
+      "ata-drv-command": "ata-disk",
+      "ata-iocs16": "ata-disk",
+      "ata-power-on-time": "ata-disk-timing",
+      "ata-index-period": "ata-disk-timing"
+    },
+    "negative_note": "Each ata- control was run with tools/run_tests.py --negative and was caught with its expected message.",
+    "physical_hardware_validated": false,
+    "firmware_used": false
+  },
+  "fit": {
+    "tool": "Quartus Prime Lite 21.1.0 Build 842",
+    "device": "5CSEBA6U23I7 (Cyclone V)",
+    "clock_mhz": 80,
+    "ports": "all virtual except clk",
+    "seed": 1,
+    "setup_slack_ns_slow_100c": 3.761,
+    "hold_slack_ns_slow_100c": 0.415,
+    "fmax_mhz_slow_100c": 114.43,
+    "alms": 764,
+    "registers": 393,
+    "block_memory_bits": 65536,
+    "dsp_blocks": 3,
+    "rtl_sha256": "669bf39ffd4e0f63d4ec4025ab218c289eb1db764c9860b9dc63a786564820e7",
+    "note": "Component-level timing/fit only; not a board fit and not hardware qualification."
+  }
+}

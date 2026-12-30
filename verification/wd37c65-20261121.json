@@ -1,0 +1,110 @@
+{
+  "schema": "palimbit-additive-maintenance-v1",
+  "date": "2026-11-21",
+  "baseline_revision": "8d783d2",
+  "applies_after": "verification/fdc-80-cylinders-20261120.json",
+  "summary": "New component palim_wd37c65 (Western Digital WD37C65B floppy disk subsystem controller) for the Olivetti PCS86 and PCS286 cores, written from the WD37C65/A/B and WD37C65C data sheets. palim_fdc765 is unchanged for existing users: its controller is now palim_fdc765_core with neutral tie-offs, proven cycle-equivalent to the previous file.",
+  "sources": {
+    "WD37C65/A/B data sheet": {
+      "url": "https://bitsavers.mirrorservice.org/components/westernDigital/_dataSheets/WD37C65.pdf",
+      "sha256": "31f533a9bb004ae52639ee2137b8637f72e44249f27dd1ccd4edd43773dcf94a"
+    },
+    "WD37C65/A/B data sheet, second scan": {
+      "url": "https://bitsavers.mirrorservice.org/components/westernDigital/_dataSheets/WD37C65_Floppy_Disk_Subsystem_Controller_1988.pdf",
+      "sha256": "80ff124d1faeed7e5b36278ccc9da94bd176ecb64be0561384d61e6b4e8856be"
+    },
+    "WD37C65C, 1991 databook ch. 31": {
+      "url": "https://bitsavers.mirrorservice.org/components/westernDigital/_dataBooks/1991_SystemLogic_Imaging_Storage/31_WD37C65C.pdf",
+      "sha256": "9239289cba87b2dbf37cdfe925a78339c98a6bf8e82b180f0a338bb69bc31c44"
+    },
+    "WD37C65C, 1993 databook ch. 26": {
+      "url": "https://bitsavers.mirrorservice.org/components/westernDigital/_dataBooks/1993_SystemLogic_Imaging_Storage/26_WD37C65C.pdf",
+      "sha256": "690eb57c51b87715b8a31d5ba62f2b818b127f74750e8960eb98e603eb8ab330"
+    },
+    "note": "The data sheets are not included in the repository. No other emulator code was consulted."
+  },
+  "reference_copy": {
+    "sim/reference/palim_fdc765_previous.sv": {
+      "from": "rtl/chips/palim_fdc765.sv at the baseline revision",
+      "from_sha256": "1e67bf5e92bc29c07c1c25b764ac233deeff1f691101edc1a095ce77adacd841",
+      "change": "module renamed to palim_fdc765_previous and a two-line comment added after the license line"
+    }
+  },
+  "added": {
+    "rtl/chips/palim_wd37c65.sv": "0f52a08956ac7e03a3b878b47cde18a166126dc7541033fbc23cfab733a27dd9",
+    "sim/wd37c65_test.cpp": "cce74221e625404394ef8421ec095d46542590e6533af1953e8d3f369d41a705",
+    "sim/fdc_equivalence_lab.sv": "d58c7490293b5f528bd785cdc4f42fbcb652b64c8f0161ca659274940b97d095",
+    "sim/fdc_equivalence_test.cpp": "2f359cbffc0183903059e6f3466ea53ea41416f60e4557bfb50931f34fcccb47",
+    "sim/reference/palim_fdc765_previous.sv": "256c2a37d54dcde2cd11483b3d8a503a056ee32ea172d049a0ff1f771d5e3051",
+    "docs/wd37c65.md": "ee9e2f8a6e99ccf2b2614132b4042109ca1abc471531ace214d61af1d376ecd9"
+  },
+  "changes": {
+    "README.md": {
+      "before_sha256": "bee810ce7b6492fdf6755d371225b317761550e8dc4bfd4dfab17a559f837dc8",
+      "after_sha256": "8d3e205a41f97662bb42546abe95742fb435ad8ba019af58766fe5a97da20a8e",
+      "reason": "Module table, links, negative control count, trademarks."
+    },
+    "NOTICE.md": {
+      "before_sha256": "890bd2c0ee5e2f00481034ea12e7ea0dcec5ebfec3f8f620d95bd8e0d35c56b0",
+      "after_sha256": "c719750de5f23f3698c9585417810e3ae16dc9e33be325065c6c37e1786bf700",
+      "reason": "Source of palim_wd37c65 and the core split; trademarks."
+    },
+    "component.json": {
+      "before_sha256": "300a7c2ba079ae5588c9dacadb27d6ed64895006cf565a488522be537a14c74c",
+      "after_sha256": "630b5e76a890b1dd7cf744b80b47f83cfc6e0aaa3fa486b7c8d5608077b7afa9",
+      "reason": "palim_wd37c65 in rtl/all and optional_wd37c65; suites wd37c65 and fdc-equivalence(-b,-80,-b80); five negative controls; test support files."
+    },
+    "rtl/all.f": {
+      "before_sha256": "dcbe91831b0c17f0a4fc68333c7dc0d8b0d9774c298f6a5c42536955c1f4a453",
+      "after_sha256": "49309f04f92c6293d082cfc16f2e4768e2da2cabb468af47002a2a45a59c1e91",
+      "reason": "palim_wd37c65.sv added."
+    },
+    "tools/rename_record.py": {
+      "before_sha256": "81f8dee14c8b7b94d517c610812f0a1db80d3a2e3cb95f265115e2ca7e7458f5",
+      "after_sha256": "c88f8e385cc4eddc80b0ff2134927709dad0f522eb6c3dffd0d114247491b6ec",
+      "reason": "This record added to the list of later records."
+    }
+  },
+  "other_changes": {
+    "rtl/chips/palim_fdc765.sv": {
+      "before_sha256": "1e67bf5e92bc29c07c1c25b764ac233deeff1f691101edc1a095ce77adacd841",
+      "after_sha256": "2177089fb604a0dd14e18f4ebb33c02dbf0c2631487d10851d16df6840f9721f",
+      "reason": "The controller moved into palim_fdc765_core in the same file, with extension inputs and parameters for the WD37C65B; palim_fdc765 keeps its ports and ties them to neutral values. Cycle equivalence with the previous version is tested."
+    },
+    "docs/fdc.md": {
+      "before_sha256": "cf7da1a9f84e5a9feab27a1eacca3f489566e03da0961513c0f9af501947b8bc",
+      "after_sha256": "17f806b3023c2cd121d8481e64a5c08022647156cbd4dd8b590b46e29d0cc4fe",
+      "reason": "Describes the core and the equivalence suites."
+    }
+  },
+  "tests": {
+    "all_suites_passed": true,
+    "suites": 26,
+    "lint_clean": true,
+    "negative_controls_detected": [
+      "wd37c65-recalibrate-steps",
+      "wd37c65-disk-change-polarity",
+      "wd37c65-rate",
+      "wd37c65-dmaen",
+      "fdc-equivalence-tie-off",
+      "fdc-ten-sectors",
+      "fdc-ready-attention",
+      "fdc-80-cylinders"
+    ],
+    "fdc_equivalence_cycles_per_configuration": 100000000,
+    "existing_fdc_observations_identical_to_baseline": {
+      "fdc": "68d10920de8bbe0e",
+      "fdc-args": "c4bd55745c2494f1",
+      "fdc-ready": "c042412c0c13d5c3",
+      "fdc-ten-sectors": "aafce64e20ccf217",
+      "fdc-80-cylinders": "68323ab5ae8752a1",
+      "fdc-seek-delay": "ab9eec6e498c9a96"
+    },
+    "observation_hash_note": "First 16 hex digits of the sha256 of observation.json, the same before (baseline revision) and after."
+  },
+  "not_run": [
+    "Quartus synthesis or fit",
+    "any core using palim_wd37c65",
+    "comparison with a real WD37C65B"
+  ]
+}

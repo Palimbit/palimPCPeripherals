@@ -1,0 +1,374 @@
+{
+ "schema": "palimbit-additive-maintenance-v1",
+ "date": "2026-12-17",
+ "baseline_revision": "1ff3436",
+ "applies_after": "verification/fdc-b40-20261215.json",
+ "tracking": "cleanup/release branch: release cleanup of comments, headers, dead code and documentation",
+ "summary": "Release cleanup with no behaviour change: license headers carry the copyright line, RTL comments describe the chips, one write-only register removed from palim_fdc765, documentation made current. Simulation only.",
+ "changes": {
+  "README.md": {
+   "before_sha256": "d9dbb7d0712367de2c76b75187d2be28dcf98c21e468db2e723751ca096f6240",
+   "after_sha256": "73aa05b2eebf3ba3523f9c9c83ee8b60012b8e1b4c0558b33f2f08cd38d77766",
+   "reason": "The number of negative controls is no longer spelled out (it was stale)."
+  },
+  "docs/fdc.md": {
+   "before_sha256": "80cff80246ab545b16dfcaf9c8451ebdc9731a4407faeb74d339d197195c9603",
+   "after_sha256": "72935efd8cd7d64cba1ef68b0d32f729b0f3eff5562245c610f82894e1574759",
+   "reason": "Documentation: stale and history statements removed or rewritten in the present tense."
+  },
+  "docs/interface.md": {
+   "before_sha256": "da93f82c3220b40c2f1995baf7542d9395aafdd60fedaa0c2d3a08f1205d971b",
+   "after_sha256": "6486ceec5d42ccbfc918d0e18d5a282bf9924a688c04fe9426de87215d8002e0",
+   "reason": "Documentation: stale and history statements removed or rewritten in the present tense."
+  },
+  "docs/rtc-fdc.md": {
+   "before_sha256": "a45da137fbdc65e82235b25402c2f7f0aa6e007a36f13e4d0a348c7f6626d3fb",
+   "after_sha256": "c7d35e8cbf696a2aaac0fec5999198a2cf6acbb734b6b3e91a63fa584efe42a5",
+   "reason": "Documentation: stale and history statements removed or rewritten in the present tense."
+  },
+  "rtl/amstrad/palim_amstrad_xt_keyboard.sv": {
+   "before_sha256": "8253cee32808fe7b0eb4f30e264c35d1c34a9174466cd8c71d8641513669dfc5",
+   "after_sha256": "f55b73847bab7b544986b650c66c43508877318c7446217a83101be2bb81a891",
+   "reason": "Comments and header only: copyright line, comments describe the chip (history and implementation remarks removed, typos fixed). No logic change."
+  },
+  "rtl/amstrad/palim_amstrad_xt_keyboard_rx.sv": {
+   "before_sha256": "2e0ce3fd37749e4917329f520ae47077772dcda37326f7781de73e51510a7deb",
+   "after_sha256": "f58dc12c64bf73ad917b654e5628fc1ac4ef60a25479fbc60a0941f29720d499",
+   "reason": "Comments and header only: copyright line, comments describe the chip (history and implementation remarks removed, typos fixed). No logic change."
+  },
+  "rtl/amstrad/palim_amstrad_xt_mouse.sv": {
+   "before_sha256": "dc6b18820df1ef40b401328852bd601ad6ee4cb4cb6e4567777a816b4e1cc660",
+   "after_sha256": "910cb7449c63850e07686dcc723242472d7c8256459cbdc8d811972c1ccfa801",
+   "reason": "Comments and header only: copyright line, comments describe the chip (history and implementation remarks removed, typos fixed). No logic change."
+  },
+  "rtl/chips/palim_dma8237.sv": {
+   "before_sha256": "6c30a028020c46218c770adf5443328a309b794ccd8f8ec13c0e4f29615ed4ad",
+   "after_sha256": "f19ccd543417f9d303ceef5ace4e21ecbbe93963573ba09a1cbdb60b8d4396b6",
+   "reason": "Comments and header only: copyright line, comments describe the chip (history and implementation remarks removed, typos fixed). No logic change."
+  },
+  "rtl/chips/palim_fdc765.sv": {
+   "before_sha256": "d77f920069b95d54051e0ef735b1d5e7bb07947945b33f17a27293ec87c032c2",
+   "after_sha256": "96947d151e03d8d59c112dc9f284be2c70cb2c977e4aaf9bcc9c81669790f707",
+   "reason": "Comments and header as above; the write-only register hlt_nd (SPECIFY HLT/ND byte, never read) removed. Outputs unchanged, as the equivalence suites show."
+  },
+  "rtl/chips/palim_fdc765_seek_delay.sv": {
+   "before_sha256": "5119d0edfcbd98a73163f640bde97fa31da6d7e0eeb54be71e8176fcb2a25296",
+   "after_sha256": "472bdf50ed7a91f6cb7e98ad7217d8cc5b6c7ca6c04c7e208973c8220c7cd6b4",
+   "reason": "Comments and header only: copyright line, comments describe the chip (history and implementation remarks removed, typos fixed). No logic change."
+  },
+  "rtl/chips/palim_ls612.sv": {
+   "before_sha256": "b6ebb38808b88e7ecd7bd89af7b26d0e47258355bc825aa2a0405519aa7fe335",
+   "after_sha256": "3946346d861c21d10a6297e4e986589ebc67b01f30e669ddae0646127f367dfb",
+   "reason": "Comments and header only: copyright line, comments describe the chip (history and implementation remarks removed, typos fixed). No logic change."
+  },
+  "rtl/chips/palim_pic8259.sv": {
+   "before_sha256": "5f617bca5ddcb814fe2a79df1599d2e14ee0f02b92c50d66a6ad27cace98b0b8",
+   "after_sha256": "1735cdd225f3244767486ab17fd733e1d01fe4c128a635b175a58ba4c135f299",
+   "reason": "Comments and header only: copyright line, comments describe the chip (history and implementation remarks removed, typos fixed). No logic change."
+  },
+  "rtl/chips/palim_pit8253.sv": {
+   "before_sha256": "a1a0db4c5528ba1347db49676e7a7a91a455b3587d2750e5e1ec063f8a9a86df",
+   "after_sha256": "22e5134edfcbfa0d08e022670a8a6890800976b19e64022336ad6b6690c060d6",
+   "reason": "Comments and header only: copyright line, comments describe the chip (history and implementation remarks removed, typos fixed). No logic change."
+  },
+  "rtl/chips/palim_pit_channel.sv": {
+   "before_sha256": "d355306f04e86c8174f1b2a3fdc043de87c4e4a8eb58e774fd475507326e923e",
+   "after_sha256": "1bce58831ddb980f7d03bc82154bbe0f021bd8a4afbc2a011b279ce17966aec9",
+   "reason": "Comments and header only: copyright line, comments describe the chip (history and implementation remarks removed, typos fixed). No logic change."
+  },
+  "rtl/chips/palim_rtc146818.sv": {
+   "before_sha256": "c18ebcc5492b9daccc953249d6084d240db51170f259c7ef095b3d8759eea23b",
+   "after_sha256": "d8a8ddf6555cebca9bb6ccd92a4c7360525fe27cb58a1ea99f2dc88ee21c049e",
+   "reason": "Comments and header only: copyright line, comments describe the chip (history and implementation remarks removed, typos fixed). No logic change."
+  },
+  "rtl/chips/palim_rtc_clock48.sv": {
+   "before_sha256": "3eec6e26dfc51e4af4e0736498c6931762aec9bc03fc50ab2ffb5331ff76fc04",
+   "after_sha256": "4d040d37d149a0fb0ec1ea76ac1046422671087de232ac5e4ea1808ba665b671",
+   "reason": "Comments and header only: copyright line, comments describe the chip (history and implementation remarks removed, typos fixed). No logic change."
+  },
+  "rtl/chips/palim_uart8250.sv": {
+   "before_sha256": "faeb4f43054250e90f8f825e4a6388d81d1f81358421089406677975633df30e",
+   "after_sha256": "74810aa104a99ee2767ea87bd6abf32af7ecb10ac469e4076bd609f970613e61",
+   "reason": "Comments and header only: copyright line, comments describe the chip (history and implementation remarks removed, typos fixed). No logic change."
+  },
+  "rtl/chips/palim_uart_clock48.sv": {
+   "before_sha256": "fd94f63e21a09d508614d4abb1975011aa67ad315665942c7cc8a4fab8b660bf",
+   "after_sha256": "c793ce3938c7fde63f716107cf20376ba8b04b9f2be94349718b86e706e601e8",
+   "reason": "Comments and header only: copyright line, comments describe the chip (history and implementation remarks removed, typos fixed). No logic change."
+  },
+  "sim/dma_test.cpp": {
+   "before_sha256": "be0baa82f0a28bcefee68e5acef4fbcbf492a5b1f49b2ebb6a1470c8e032dc1c",
+   "after_sha256": "1bd1c0d76db279b6d7c38044653f653014ef9f76cefada2bf99ee3a0ba1afb8b",
+   "reason": "Copyright line added to the header. No test change."
+  },
+  "sim/fdc_80_cylinders_test.cpp": {
+   "before_sha256": "17caeece03ca89354ff7ee6f4dd00d9bd20bf2e8e5b0910f0c85cec9094630bf",
+   "after_sha256": "97ce83d7408288eb32ba9d95b5300a3aabdc646825839fcb3c280e5d765e734d",
+   "reason": "Copyright line added to the header. No test change."
+  },
+  "sim/fdc_args_test.cpp": {
+   "before_sha256": "7e3929386c9c79b405b97301a7671c4c5cf1153b43da4bdc180d052cbfe58257",
+   "after_sha256": "798d9ecf5f50e859849f4e459a5fb964e632876324c63d8cd0808932c7c74081",
+   "reason": "Copyright line added to the header. No test change."
+  },
+  "sim/fdc_b40_test.cpp": {
+   "before_sha256": "0df726af4d0f30f8882c2ec30d63ad5e30add110981238a7527715b4cbaca20f",
+   "after_sha256": "b3435d779d0a12719794d0db21af61fb5572bf6b23f3d0a9c71957a22d6a3a7c",
+   "reason": "Copyright line added to the header. No test change."
+  },
+  "sim/fdc_equivalence_lab.sv": {
+   "before_sha256": "916b36e13f1376c174f627cd7bff7283b1cc578b218b4c80d1e47bee6acedc16",
+   "after_sha256": "738341f873fd020c93557dfce95f19fd650e063fcf963a8c52639fe1d8ee2ca0",
+   "reason": "Copyright line added to the header. No test change."
+  },
+  "sim/fdc_fast_test.cpp": {
+   "before_sha256": "ef99de4a2be1ea707ac31b68cfeec0a2456403809271dd8ccd5d71276542f8de",
+   "after_sha256": "cbbf5579388ae3a5cbfbc10163202ffdb637f82087f98c75baf0c3238e9bf95f",
+   "reason": "Copyright line added to the header. No test change."
+  },
+  "sim/fdc_lab.sv": {
+   "before_sha256": "b608dc966aa6ec14555504122292ff88b83233df57e6a34f83806d3a5e98a953",
+   "after_sha256": "ce9aa640acae76e15e826825ea3c924cb81e54f048ba8b94028342f2aff18901",
+   "reason": "Copyright line added to the header. No test change."
+  },
+  "sim/fdc_no_drive_test.cpp": {
+   "before_sha256": "ec5afb933b65f5b7862dce7c158c1fb3c62c937d19f6d16a9ef52dfab64e29dd",
+   "after_sha256": "e043ba6026b44e0a439b13ad776ad788311e3ec1e0cf5636d162d3db5db7eeb6",
+   "reason": "Copyright line added to the header. No test change."
+  },
+  "sim/fdc_ready_test.cpp": {
+   "before_sha256": "96d8f85ca9c9f7eac3787085988a1837cfc8e4971eb90ea07465abfbc2de1ab8",
+   "after_sha256": "ca9e08c4e74ba16008cf9f504286821c37db069f84eadd1891f683394fe44cf1",
+   "reason": "Copyright line added to the header. No test change."
+  },
+  "sim/fdc_seek_delay_test.cpp": {
+   "before_sha256": "704d895575a540495a65d8da715d260972fb6fcbcfe6edcfefd61fe28c165bed",
+   "after_sha256": "9474f8a6bdf2c0a5e3caf35a35fbf5e157864d579e70196149dd9df3a18922b7",
+   "reason": "Copyright line added to the header. No test change."
+  },
+  "sim/fdc_ten_sectors_test.cpp": {
+   "before_sha256": "a48885f423948cce12fc672105f0dc883fab67f0825a1657ded344407ddd34f4",
+   "after_sha256": "3efd090450afbf62b2ae469fec17c1927e3c45db74c3761a34d117bfb4cd5745",
+   "reason": "Copyright line added to the header. No test change."
+  },
+  "sim/fdc_test.cpp": {
+   "before_sha256": "6f4254309e0f01f15b3ccba7ec86d2119129bc3a57399ee816f16fb7e69051e1",
+   "after_sha256": "8974e18e1bd114d8ec7a68ce2c5b3531d2bfdcdaa8defa5821106deca9e41ecf",
+   "reason": "Copyright line added to the header. No test change."
+  },
+  "sim/fixtures/pc1512_system_control.sv": {
+   "before_sha256": "55f620bea531e7636dad7573bac9b2cd75bf8f958095091e4b61072482f8248a",
+   "after_sha256": "936a150df6a2336ab7d77cd57c4c755fb71bf8419a3920f439ad1952aa864322",
+   "reason": "Copyright line added to the header. No test change."
+  },
+  "sim/keyboard_lab.sv": {
+   "before_sha256": "9398ddc5d18c3a85ddc25cc196ff7bee102949d29d1d695bc82ea615a777fb84",
+   "after_sha256": "f20fb4b1f16835af802be8fa52609b9b88b28276eab61a0f9844c1a5ecf436fb",
+   "reason": "Copyright line added to the header. No test change."
+  },
+  "sim/keyboard_test.cpp": {
+   "before_sha256": "a622d4d0b23e2a32dc10e260d307e455b9845e9a153842ab809fedc5c7642829",
+   "after_sha256": "959c629f92100c7b99156057dc9f7c684e315e31f553e180663a56f18108d5aa",
+   "reason": "Copyright line added to the header. No test change."
+  },
+  "sim/mouse_lab.sv": {
+   "before_sha256": "f29d9cb35468c5613ea6ff149f7d08e036c0a0eb0cd1e67fa21c230dc5f85ecf",
+   "after_sha256": "356640249bebde301df10ac5160a188c20dc0ee02f3911e919d041825a094edb",
+   "reason": "Copyright line added to the header. No test change."
+  },
+  "sim/mouse_test.cpp": {
+   "before_sha256": "d19d359b41c06c4d7a2ee02e984ea577fa47bdbccfb58dc0f95ee209721088aa",
+   "after_sha256": "2703b2f5d4c210a348b9aed7101b2a336fb8a538e1cb82958a942d4ea52a3802",
+   "reason": "Copyright line added to the header. No test change."
+  },
+  "sim/pic_lab.sv": {
+   "before_sha256": "851250e5299f11c02d4b09b31638ff5f99bbd1bc4c84df1feb1c73c1373abe3d",
+   "after_sha256": "53b658d7dd574b584f1e6d27712c29fb8559f9233137e29a3b2631458d00a412",
+   "reason": "Copyright line added to the header. No test change."
+  },
+  "sim/pic_test.cpp": {
+   "before_sha256": "4ccc4effc18a6b3681d8c1460aec3bfab7305b4b1c9e1b53c141dbe645b74943",
+   "after_sha256": "e58574641c19b3e61ebb8d5099736bf57734ac94472152cbb55ce47027e4bc01",
+   "reason": "Copyright line added to the header. No test change."
+  },
+  "sim/pit_lab.sv": {
+   "before_sha256": "04c3bec5dadac1250b14ff80c4ce42840e242ca49d35010ca8436aa76dc471d7",
+   "after_sha256": "26d75c2d2cd6e855c86834fd21496075c16d379bcf0b88bfa925a1572882fff8",
+   "reason": "Copyright line added to the header. No test change."
+  },
+  "sim/pit_test.cpp": {
+   "before_sha256": "7ff0dbee3f880a8211058a58ffe5c8f1b09670ac49875c227f12346f52822a8c",
+   "after_sha256": "36c7e1927d26970bedc9933ee5c8857ce15dbe7648803a03cd1e3e9ee25e2ae4",
+   "reason": "Copyright line added to the header. No test change."
+  },
+  "sim/rtc_bcd_math_lab.sv": {
+   "before_sha256": "56232575b4cba9294fbf6fc5ba74d7508023ffcaa3b04680d28d7edca8d6f837",
+   "after_sha256": "53579a3a521fc698279a8186bb6f9b915c925756fe1a86b07ae30a73fba99028",
+   "reason": "Copyright line added to the header. No test change."
+  },
+  "sim/rtc_bcd_math_test.cpp": {
+   "before_sha256": "69e0ac595ec5950b45d183f8fdbd91ef43a6ed571bb7dceefd796257550cd7ab",
+   "after_sha256": "f6c52cb18e1ea91aeef32b5d68dd5e00ca43269e659281dfc11f37c81169e5e7",
+   "reason": "Copyright line added to the header. No test change."
+  },
+  "sim/rtc_calendar_math_lab.sv": {
+   "before_sha256": "36286aeb4fcf4826b380dcbc03c644f64fd1f39c987ea0c987d98afb42211bc1",
+   "after_sha256": "560bdf05c841d837f7a40af43021cbbfda216225ddfe4d5ff15ad5b29f55fc57",
+   "reason": "Copyright line added to the header. No test change."
+  },
+  "sim/rtc_calendar_math_test.cpp": {
+   "before_sha256": "6d63b4772a17cb30485d9dfe1eea9b29d7f4d2df32d19a39bd7856a25c7bee4e",
+   "after_sha256": "e40cc1b5af2aa962828b3e5c20e649929c19aa057235d2c1e2e4712856b3a0e9",
+   "reason": "Copyright line added to the header. No test change."
+  },
+  "sim/rtc_lab.sv": {
+   "before_sha256": "46f5739e294edf14920f4edda39aa06b88c2c703e64cbfc63ab9f88ffd195507",
+   "after_sha256": "f9e87a65b3b89d6b5e8aec45dffd9e32b5cc89aadf81a9c9f7696b332aae0cb6",
+   "reason": "Copyright line added to the header. No test change."
+  },
+  "sim/rtc_profiles_lab.sv": {
+   "before_sha256": "40170b65800c621eb534717b78a115640e0c120c277ff091a753a584b19cae01",
+   "after_sha256": "9e3f3b3b552b5a1a7ff5e215509bc664c279d21ab9c983aaf23a69fa754be440",
+   "reason": "Copyright line added to the header. No test change."
+  },
+  "sim/rtc_profiles_test.cpp": {
+   "before_sha256": "263409a9722165669c36baa74239678ff121b9b4e590f3f107f81a32854f0268",
+   "after_sha256": "0f7926bd834f42fdd4d7958a9bc96ff5bcedbf08eb7c64d5bdc9db37a6e419b7",
+   "reason": "Copyright line added to the header. No test change."
+  },
+  "sim/rtc_raw_profiles_test.cpp": {
+   "before_sha256": "f74405d9f0d8f15e7ef311e8bb15c3ccbb5c2e180d99ca6100ff3875ed2bfe4c",
+   "after_sha256": "e6aef0493e0706a73a93ed298c36604e483ceb7d9b72cddfbadf946cc2a46c37",
+   "reason": "Copyright line added to the header. No test change."
+  },
+  "sim/rtc_test.cpp": {
+   "before_sha256": "5e012f92f74208f848f0ed8eaceb63140f6e6d511f4ac2191c9d292521427564",
+   "after_sha256": "06b567e9f421ece16d1e4ae6ec2724fd332519f87272119cfaf0b0ff66ab53c2",
+   "reason": "Copyright line added to the header. No test change."
+  },
+  "sim/uart_clock_test.cpp": {
+   "before_sha256": "21de94fb19053fca6d28a93d819cc3d0bdfe2ff4b05e1a659e3c22327f3c70bb",
+   "after_sha256": "9613d03de9f90d3ad7004b719d29f6511325bbb28727af856acef9c7133e7f0e",
+   "reason": "Copyright line added to the header. No test change."
+  },
+  "sim/uart_equivalence_lab.sv": {
+   "before_sha256": "3b85864cb0b31d4c070d8d443b758027b05654dbb2d1087fbc0181a7c9c02f87",
+   "after_sha256": "1aeac41d70a6452cd5d6f03f7af006a5cfc0a7504e79938bcabb702bedf4f611",
+   "reason": "Copyright line added to the header. No test change."
+  },
+  "sim/uart_equivalence_test.cpp": {
+   "before_sha256": "d32e004e8ece3b09f5ea6ebc81059d75b08064d4fd3f7267bf0d375bdce2df50",
+   "after_sha256": "e2601d2a61770538cc5c38745e7d993590127553cc1bb6b88ba78ebab3ba4b2c",
+   "reason": "Copyright line added to the header. No test change."
+  },
+  "sim/uart_lab.sv": {
+   "before_sha256": "7a4447e6215f1cb81f76cc3a2fe366cb0af8ac2cd3108f585f1ec4b8d7ae6b22",
+   "after_sha256": "bf5cb5e7997ed088105bc8c4bf164ee7944867e51c0ffe13f3fd73a9a2afe7d1",
+   "reason": "Copyright line added to the header. No test change."
+  },
+  "sim/uart_test.cpp": {
+   "before_sha256": "333e55de3bb8c91f8c4e5711f0f99281d3e84d01bf6f140795d9bd608a85d0f8",
+   "after_sha256": "ef5153587f121640b2644e8d9caf57494192318a58f58c2ee531ae684674afcd",
+   "reason": "Copyright line added to the header. No test change."
+  },
+  "tools/check_release.py": {
+   "before_sha256": "4ca0d9129c2b53f4cc9c546c6ebce4f5860819ee0c38746a5c4930ebb9de0bdb",
+   "after_sha256": "53d9cdae3a63f22b4cbec17e032d172dca6eb36c542105161d962e588b85e147",
+   "reason": "Copyright line added to the header."
+  },
+  "tools/rename_record.py": {
+   "before_sha256": "134e10f1577e5dbcf2891ba9343e52986a8260cdce55a04ba35b700bfbb12a56",
+   "after_sha256": "0c444e503309ec4d2b03122625b1f137988e6be56ff067cd5e02d20430750377",
+   "reason": "Copyright line; the hash chain also follows this record."
+  }
+ },
+ "tests": {
+  "suites_passed": [
+   "ata-disk",
+   "ata-disk-timing",
+   "dma",
+   "dma-at-pair",
+   "dma-equivalence",
+   "dma-equivalence-plain",
+   "dma-plain",
+   "ds1287",
+   "fdc",
+   "fdc-80-cylinders",
+   "fdc-args",
+   "fdc-b-40-cylinders",
+   "fdc-equivalence",
+   "fdc-equivalence-80",
+   "fdc-equivalence-b",
+   "fdc-equivalence-b80",
+   "fdc-equivalence-split",
+   "fdc-equivalence-split-80",
+   "fdc-equivalence-split-b",
+   "fdc-equivalence-split-b80",
+   "fdc-fast",
+   "fdc-no-drive",
+   "fdc-ready",
+   "fdc-seek-delay",
+   "fdc-ten-sectors",
+   "game-adapter",
+   "keyboard",
+   "mouse",
+   "mpu401-uart",
+   "ne558",
+   "ns16450",
+   "ns16450-48",
+   "pic",
+   "pic-at-pair",
+   "pic-equivalence",
+   "pic-equivalence-cascade-single",
+   "pit",
+   "pit8254",
+   "pit8254-at",
+   "printer-adapter",
+   "rtc",
+   "rtc-1512-profile",
+   "rtc-1640-profile",
+   "rtc-bcd-raw",
+   "rtc-calendar-cones",
+   "rtc-raw-0",
+   "rtc-raw-1",
+   "uart",
+   "uart-clock",
+   "uart-equivalence",
+   "vl16c451",
+   "wd37c65",
+   "wd37c65-clock-28",
+   "wd37c65-clock-48",
+   "wd37c65-clock-50",
+   "wd37c65-clock-80",
+   "wd37c65-datasheet",
+   "wd37c65-differential",
+   "wd37c65-equivalence",
+   "wd37c65-equivalence-short"
+  ],
+  "negative_controls_rejected": [
+   "pic-EOI",
+   "dma-count",
+   "uart-overrun",
+   "keyboard-order",
+   "mouse-clear",
+   "pit-latch",
+   "pit-gate",
+   "uart-clock-ratio",
+   "rtc-C-clear",
+   "rtc-NVR-address",
+   "fdc-seek-factor",
+   "fdc-80-cylinders",
+   "fdc-b-40-cylinders-limit",
+   "fdc-no-drive-77-steps"
+  ],
+  "lint": "tools/check_lint.py passed",
+  "verilator_version": "Verilator 5.050 2026-07-01 rev vUNKNOWN-built20260702",
+  "release_check": "tools/check_release.py passed",
+  "note": "All 60 suites of component.json; the other negative controls were not rerun."
+ },
+ "not_run": [
+  "a component-level Quartus fit",
+  "comparison with physical chips"
+ ],
+ "physical_hardware_validated": false
+}

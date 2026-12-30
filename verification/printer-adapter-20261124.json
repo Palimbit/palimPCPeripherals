@@ -1,0 +1,190 @@
+{
+  "schema": "palimbit-additive-maintenance-v1",
+  "date": "2026-11-24",
+  "baseline_revision": "74ff8a6",
+  "applies_after": "verification/ns16450-20261124.json",
+  "summary": "palim_printer_adapter, the IBM Printer Adapter (the TTL parallel printer port of the PC), is added as a new component, first for the M396F 386SX board (ISA multi-I/O card, first printer port at 378h-37Ah, IRQ 7). It shares no logic with any existing module, so every existing consumer is bit-identical. Every existing suite gives the same observation as the baseline record. The adapter is tested against the register description and the logic diagram of its manual. Simulation only.",
+  "tracking": "Printer adapter",
+  "sources": {
+    "IBM Personal Computer Hardware Reference Library, Printer Adapter, 6361507": {
+      "url": "https://www.minuszerodegrees.net/oa/OA%20-%20IBM%20Printer%20Adapter.pdf",
+      "sha256": "7ed586a4124f2a4820fdd1b029cb8ffd706dd916041e15579354448daf3488af"
+    },
+    "IBM Personal Computer Technical Reference, 6025005, August 1981": {
+      "url": "https://www.minuszerodegrees.net/manuals/IBM_5150_Technical_Reference_6025005_AUG81.pdf",
+      "sha256": "09caa5b2d8741959ea35c022ee797ec5b97c386b7bb15fb2c03dc33c7728caed"
+    },
+    "used": "6361507 (printed pages): description, twelve latched outputs, five inputs, interrupt, reset ORed with a program output (p.1); block diagram (p.2); the five instructions, output to 378h and 37Ah, bit and pin tables, open-collector drivers with 4.7 kohm pull-ups (p.3-4); input from 378h, 379h and 37Ah, external data ORed, reset states (p.4-5); connector (p.7); logic diagram: 74LS374, 74LS174 with CLR from RESET, 7405, 74LS244, 74LS240, 74LS125, 74LS155, 74LS86, 74LS02, A2 not connected, IRQ 7 from pin 10 (p.10). 6025005: the same adapter (p.2-65 to 2-69), inputs real time and not latched (p.2-69), logic diagram (p.D-34). IBM 5170 Technical Reference 6280070, I/O address map (p.1-38), for the port ranges only.",
+    "note": "The documents are not included in the repository; they are kept local-only in the library intake folders (manufacturer manuals, redistribution not established). No emulator or other core was consulted for behaviour."
+  },
+  "added": {
+    "rtl/chips/palim_printer_adapter.sv": "319704cd7b832db03dc93e2f78c0aa667ed0e6a29a940899e41aee18c6eb9844",
+    "sim/printer_adapter_test.cpp": "7b3bd4f41f5285ca957a8370099360a85416c7b31ad75822a415e6d74848dd00",
+    "docs/printer_adapter.md": "f0123d525e09ad2126a2fc4ee3e56018420b45053666697e1806bb6dac60ec24"
+  },
+  "changes": {
+    "README.md": {
+      "before_sha256": "7b00baf0c96e497bbfba031caa3e85c25885a57004fa523d7500de76f9890ec6",
+      "after_sha256": "fb11404ff6b1131de07e43367fd08d307580c016e9fc59b693a96a87ec753d59",
+      "reason": "palim_printer_adapter row, link to docs/printer_adapter.md, one hundred and sixty-six negative controls."
+    },
+    "NOTICE.md": {
+      "before_sha256": "ddd4b23abd475ecc666e4871ae710ef920b4a5907f410dcbfa1b6ec1a14290c1",
+      "after_sha256": "ee8c7905fc1b2f7d8eb99dc6f28134f05c6a1c7319d30aba4c7e9ab8a6ed79bc",
+      "reason": "Sources of palim_printer_adapter; points to this record."
+    },
+    "component.json": {
+      "before_sha256": "fc009529c4e70eb8aaeb6d8ab19ddb84ede0882a70de10fb0128497d58fef859",
+      "after_sha256": "e5080bb37234f2650fa5d4fb0f14e729a9e0be66d8d5ab25f1a4cfc3bab4f816",
+      "reason": "palim_printer_adapter in rtl.all, new group optional_printer_adapter; suite printer-adapter; seventeen new negative controls."
+    },
+    "docs/interface.md": {
+      "before_sha256": "bc3a41e003f2cb37596fe7750e19d790755819dec9cedbc110c2a3fa523ae986",
+      "after_sha256": "f53406a89ebd3479dfe7fa8a19907d52c8837826e1adba544900e09ac765bdcf",
+      "reason": "palim_printer_adapter entry."
+    },
+    "rtl/all.f": {
+      "before_sha256": "67681dd681b5547afb4c440cd29abc769bf73e93d1abdb5027b6926bf6c30d3e",
+      "after_sha256": "be9fd24f0b41578b513c731ce1787bab4f38525db25a5f870884bdfc8e5fd482",
+      "reason": "palim_printer_adapter added."
+    },
+    "tools/rename_record.py": {
+      "before_sha256": "22c62a1e30026b81e9ef93b1519e8a17b46a26d05bae68897bb5b7841d4957bb",
+      "after_sha256": "c0602e4ec9e39863deff9e8eff6cf5e7ef03ac42d7cdefe58e7ed4c0cb06a4e2",
+      "reason": "This record added to the list of later records."
+    }
+  },
+  "other_changes": {
+    ".gitattributes": {
+      "before_sha256": "d0605a4af78cc2034c9e136b6d2ffe210b863bcf647505b75c8f718777cc2a92",
+      "after_sha256": "dd1061f7ac2552dd569abab3de1b7e1b22d07b4afbc2f9ef5d8c3e40d89dd07c",
+      "reason": "-text for the files hashed here."
+    }
+  },
+  "printer_adapter": {
+    "modules": {
+      "palim_printer_adapter": "data latch (74LS374) on pins 2-9 read back ORed with external data; control latch (74LS174, cleared by RESET) through open-collector 7405 drivers to pins 1, 14, 17 (inverted) and 16 (true), read back from the pins; real-time status of pins 11 (inverted), 10, 12, 13, 15 in bits 7-3; IRQ 7 = pin 10 while bit 4 enables its driver; byte bus with one accepted request and a held response; port decode by the board."
+    },
+    "readings": {
+      "irq_driver_input": "The 74LS125 of IRQ 7 takes pin 10 itself on 6361507 p.10 and the complement of pin 10 (the XOR output) on 6025005 p.D-34; both texts say pin 10 changing from high to low. The module follows 6361507 p.10: IRQ 7 high at rest, low during -ACK, rising at its end.",
+      "irq_disabled": "With bit 4 = 0 the driver is off; irq is 0 and irq_enable tells the board the line is not driven.",
+      "undriven_bits": "Status bits 2-0, control bits 7-5 and the byte at address 3 read 1 (open LS-TTL inputs); the documents give no level.",
+      "data_latch_power_up": "The 74LS374 has no clear and RESET does not reach it: 00h at power-up, kept through reset.",
+      "open_inputs": "The module takes pin levels from the board; the documents give no level for a connector with nothing attached.",
+      "latch_timing": "Latches load in the service clock that accepts the write (the card loads them at the end of the write strobe); a read returns the pins in the clock that accepts it.",
+      "access_during_reset": "Answered; a write changes nothing."
+    },
+    "documentation_inconsistencies": {
+      "irq_edge": "Text: interrupt when pin 10 changes from high to low (6361507 p.3-4, 6025005 p.2-67). 6361507 p.10 drives IRQ 7 with pin 10 uninverted (rising at the end of the pulse); 6025005 p.D-34 with its complement.",
+      "bits_not_included": "6361507 p.5 and 6025005 p.2-68 say data bits 0-2 are not included in the read of 37Ah; the table and the logic diagram read bits 4-0 and leave bits 7-5 without a buffer.",
+      "addresses_in_text": "6361507 p.4-5 names hex 3BC and 3BE (the Monochrome Display and Printer Adapter) in the text of the 378h and 37Ah inputs.",
+      "busy_bar": "6025005 p.2-68 marks pin 11 with an asterisk in the status table; 6361507 p.4 prints it without a mark. Both logic diagrams invert +BUSY."
+    }
+  },
+  "tests": {
+    "all_suites_passed": true,
+    "suites": 54,
+    "verilator_version": "Verilator 5.050 2026-07-01 rev vUNKNOWN-built20260702",
+    "run": "build printer-adapter-20261124-all2: tools/run_tests.py --all on this change",
+    "existing_suites_same_observation_as": "verification/ns16450-20261124.json (53 suites: the 51 observation hashes it lists and the two ns16450 observations; main at 74ff8a6)",
+    "existing_observations_identical_to_baseline": {
+      "pic": "71ff4fce0db169a5",
+      "dma": "e47873c83b561393",
+      "uart": "6f19e12ab51b77a1",
+      "keyboard": "78d9e2b1bc0c1ce1",
+      "mouse": "7fe187950c9dd17c",
+      "pit": "141ad52f9fe52b71",
+      "uart-clock": "3bdf64f57da903a4",
+      "rtc": "9d53c022afc83e63",
+      "rtc-1512-profile": "a305070ac08d2a9a",
+      "rtc-1640-profile": "a305070ac08d2a9a",
+      "fdc-seek-delay": "ab9eec6e498c9a96",
+      "rtc-bcd-raw": "9c9b2136f0e1c0b7",
+      "rtc-raw-0": "7db52e6c81be82a4",
+      "rtc-raw-1": "7db52e6c81be82a4",
+      "rtc-calendar-cones": "c71c9997380f34b3",
+      "uart-equivalence": "9e2d527f10701005",
+      "fdc": "68d10920de8bbe0e",
+      "fdc-args": "c4bd55745c2494f1",
+      "fdc-ready": "c042412c0c13d5c3",
+      "fdc-ten-sectors": "aafce64e20ccf217",
+      "fdc-80-cylinders": "68323ab5ae8752a1",
+      "fdc-equivalence": "4c33b01081f55ec9",
+      "fdc-equivalence-b": "ae734916a7ed6e56",
+      "fdc-equivalence-80": "accf2ff5f4a4945e",
+      "fdc-equivalence-b80": "bb49057bea2b1c34",
+      "wd37c65": "ef0aa14001097411",
+      "wd37c65-datasheet": "ca198ff893d2f7b2",
+      "fdc-equivalence-split": "4c33b01081f55ec9",
+      "fdc-equivalence-split-b": "ae734916a7ed6e56",
+      "fdc-equivalence-split-80": "accf2ff5f4a4945e",
+      "fdc-equivalence-split-b80": "bb49057bea2b1c34",
+      "wd37c65-equivalence": "82f0cbee75efbf78",
+      "wd37c65-equivalence-short": "1f6ce4ebbabee647",
+      "wd37c65-clock-48": "d384821212ce4260",
+      "wd37c65-clock-28": "dc16bc7774fdd150",
+      "wd37c65-clock-50": "aa963f2abb3ab211",
+      "wd37c65-clock-80": "7c911da8030c088c",
+      "wd37c65-differential": "3854d812394c0da1",
+      "pic-at-pair": "f4ce1323b5be5926",
+      "pic-equivalence": "a7a923d0a3cb5fa4",
+      "pic-equivalence-cascade-single": "f4c7e4cf3e5ef52a",
+      "dma-equivalence": "39f751ef8314cfd7",
+      "dma-equivalence-plain": "090229fff7a84e73",
+      "dma-at-pair": "e7610d9daa42a44f",
+      "dma-plain": "455e8022a8c6a16a",
+      "pit8254": "913552c06f3961c9",
+      "pit8254-at": "6798cef1addfd326",
+      "ata-disk": "5a40ae1c78d4de7d",
+      "ata-disk-timing": "2300c878ebe6db03",
+      "ne558": "88354bb9d3eb598f",
+      "game-adapter": "48fe02364f3a0859",
+      "ns16450": "8f0cd90d3699996d",
+      "ns16450-48": "7fe0bd539aab437a"
+    },
+    "lint_clean": true,
+    "lint_note": "tools/check_lint.py with palim_printer_adapter in rtl/all.f: no warning.",
+    "new_suites": {
+      "printer-adapter": {
+        "passed": true,
+        "cases": 9,
+        "cycles": 4242,
+        "accesses": 2096,
+        "printed": 10,
+        "irq_rises": 24,
+        "checks": 5381
+      }
+    },
+    "new_mutations_caught": {
+      "printer-adapter-strobe-polarity": "reset: pin 1 (-STROBE) high",
+      "printer-adapter-init-polarity": "reset: pin 16 (-INIT) low",
+      "printer-adapter-reset-control": "reset: pin 1 (-STROBE) high",
+      "printer-adapter-reset-data": "RESET does not clear the data latch",
+      "printer-adapter-init-readback": "reset: control reads E0h",
+      "printer-adapter-control-float": "reset: control reads E0h",
+      "printer-adapter-readback-latch": "open collector: read of address 2 gives the pins, control 00h external 01h",
+      "printer-adapter-data-ext": "external data ORed into the read of address 0",
+      "printer-adapter-write-decode": "write of address 1 does not load the data latch",
+      "printer-adapter-irq-bit": "IRQ enable bit after a write of 08h",
+      "printer-adapter-busy-polarity": "status bit 7 is pin 11 (+BUSY) inverted",
+      "printer-adapter-status-order": "status bit 6 is pin 10 (-ACK)",
+      "printer-adapter-status-float": "status bits 2-0 read 1",
+      "printer-adapter-irq-gate": "reset: IRQ 7 not driven",
+      "printer-adapter-irq-polarity": "IRQ 7 follows pin 10: high while -ACK is high",
+      "printer-adapter-read-3": "read of address 3: no buffer, FFh",
+      "printer-adapter-a1-alias": "write of address 3 does not load the control latch"
+    },
+    "negative_note": "Each printer-adapter- control was run with tools/run_tests.py --negative on the final sources and failed with the message listed. The other controls target files this change does not touch."
+  },
+  "not_modelled": [
+    "pin timing and electrical behaviour: propagation delays, the 30 ohm series resistors and 0.0022 uF capacitors, drive currents, open-collector rise time",
+    "a real conflict on the data pins (the read is the OR of 6361507 p.4)",
+    "the address decode and jumper J1 (board logic)"
+  ],
+  "not_run": [
+    "any FPGA fit or timing analysis",
+    "any core using palim_printer_adapter",
+    "comparison with a physical adapter or multi-I/O card"
+  ],
+  "physical_hardware_validated": false
+}

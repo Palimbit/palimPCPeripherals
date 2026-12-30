@@ -1,0 +1,24 @@
+{
+ "schema": "palimbit-additive-maintenance-v1",
+ "date": "2026-12-24",
+ "baseline_revision": "74ecbcd",
+ "applies_after": "verification/release-0100-20261224.json",
+ "summary": "palim_fdc765: the number of steps is registered and the seek delay is loaded one clock later, for timing. Outputs unchanged. Simulation; timing is checked in the fits of the cores that use it.",
+ "changes": {
+  "component.json": {
+   "before_sha256": "f9cef97ce3b68d67e5608848a516c6efcfa4e0480c0f9943e5344caf6cb97369",
+   "after_sha256": "c1438374ff5d1d7ba00f8cb0e72e6c1daa244d2de444ab3735610b37963958b4",
+   "reason": "text of one negative control"
+  },
+  "rtl/chips/palim_fdc765.sv": {
+   "before_sha256": "d84817ee6f85b86f52c448d9500675e66399569d32df9a6e4004e299736dc893",
+   "after_sha256": "a2d44fd8eb85d490c13a35d8d488d4fe3120519ce27509099bbd2bd7466933aa",
+   "reason": "the seek delay is loaded one clock after the command"
+  },
+  "tools/rename_record.py": {
+   "before_sha256": "28421ef5fc30c0ceada51aa8e2e577c6a2d5b4ce009f59a92ee80e0ffecf40c8",
+   "after_sha256": "2b94af17a853c7185f1c6b026a99d4764c5b0ae2de6a1e78af7a22bbafcc6f4e",
+   "reason": "record list"
+  }
+ }
+}

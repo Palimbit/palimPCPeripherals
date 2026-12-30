@@ -1,0 +1,359 @@
+{
+  "date": "2026-11-11",
+  "positive": {
+    "schema": "palimbit-component-tests-v1",
+    "component": "palimPCPeripherals",
+    "verilator_version": "Verilator 5.050 2026-07-01 rev vUNKNOWN-built20260702",
+    "passed": true,
+    "physical_hardware_validated": false,
+    "firmware_used": false,
+    "tests": [
+      {
+        "suite": "pic",
+        "parameters": {},
+        "negative": null,
+        "passed": true,
+        "observation": {
+          "passed": true,
+          "cases": 67576,
+          "property_checks": 2818211,
+          "mask_irq_combinations": 65536,
+          "rotated_combinations": 2040
+        },
+        "source_sha256": {
+          "rtl/chips/palim_pic8259.sv": "7fbc66ce3907c917a1c65b184c596a6393bb9c733298b20e88ed92db19bf9b9a",
+          "rtl/chips/palim_dma8237.sv": "7b7aeb502ed128007c81af64a3dd24316d4cb550226cb56a3777f53febb18dd7",
+          "rtl/chips/palim_uart8250.sv": "720dfa71736e3c6f7f858de7b65dd57d1fa2f767a632a2b4d698fd1e15756103",
+          "rtl/chips/palim_uart_clock48.sv": "785f60b68fbb30089d8ccde5a46aabc97d5cd6d8e0e3b7ea1c2cff8ffd1364a6",
+          "rtl/amstrad/amstrad_xt_keyboard.sv": "657addd20f436bbe7f909ac63ca75ad1a84ba70be37bf471f3a06896c5efebbf",
+          "rtl/amstrad/amstrad_xt_keyboard_rx.sv": "0a8b10767f03f96c3c17bd38a997acf0318443b43ae60ccf81af6c3112d3c7f8",
+          "rtl/amstrad/amstrad_xt_mouse.sv": "7c473bbb5cbb474222ab461cf108f49bb69e999925266005d162132dbf973d00",
+          "sim/pic_test.cpp": "4ccc4effc18a6b3681d8c1460aec3bfab7305b4b1c9e1b53c141dbe645b74943",
+          "component.json": "44b5cf36a33e605fb9955168872eead998d0832cc1baae1795e256f70225e3ef",
+          "ORIGIN.json": "1c288f1d3bcf97807d2beb48f94f5468dca188b226b0169372335c292706aa60",
+          "tools/run_tests.py": "71d9fd5923ea3874ce363cf7968705acc94c43d426111e0caa7f8865e21b9ed2",
+          "sim/pic_lab.sv": "851250e5299f11c02d4b09b31638ff5f99bbd1bc4c84df1feb1c73c1373abe3d",
+          "sim/uart_lab.sv": "7a4447e6215f1cb81f76cc3a2fe366cb0af8ac2cd3108f585f1ec4b8d7ae6b22",
+          "sim/keyboard_lab.sv": "9aa474af3e74ae0aea8ff11656400275307e949dff2d7713e78958879810a0a8",
+          "sim/mouse_lab.sv": "1718e066d3e59b3848bb7bf4fcbf9c3a09814f01e81997a1f9719079d8ae728f",
+          "sim/fixtures/pc1512_system_control.sv": "a63917ae8d691ebcfc7d5496602b437196a8da6242329c384cc77887c35d536c"
+        },
+        "result_sha256": "3d3d3e0ef4f38315d7ee715dbddf238f29d87d902ae58f16d888e49e3100f594"
+      },
+      {
+        "suite": "dma",
+        "parameters": {},
+        "negative": null,
+        "passed": true,
+        "observation": {
+          "passed": true,
+          "cases": 122,
+          "service_cycles": 3162113,
+          "property_checks": 3162113,
+          "full_count_bytes": 65536
+        },
+        "source_sha256": {
+          "rtl/chips/palim_pic8259.sv": "7fbc66ce3907c917a1c65b184c596a6393bb9c733298b20e88ed92db19bf9b9a",
+          "rtl/chips/palim_dma8237.sv": "7b7aeb502ed128007c81af64a3dd24316d4cb550226cb56a3777f53febb18dd7",
+          "rtl/chips/palim_uart8250.sv": "720dfa71736e3c6f7f858de7b65dd57d1fa2f767a632a2b4d698fd1e15756103",
+          "rtl/chips/palim_uart_clock48.sv": "785f60b68fbb30089d8ccde5a46aabc97d5cd6d8e0e3b7ea1c2cff8ffd1364a6",
+          "rtl/amstrad/amstrad_xt_keyboard.sv": "657addd20f436bbe7f909ac63ca75ad1a84ba70be37bf471f3a06896c5efebbf",
+          "rtl/amstrad/amstrad_xt_keyboard_rx.sv": "0a8b10767f03f96c3c17bd38a997acf0318443b43ae60ccf81af6c3112d3c7f8",
+          "rtl/amstrad/amstrad_xt_mouse.sv": "7c473bbb5cbb474222ab461cf108f49bb69e999925266005d162132dbf973d00",
+          "sim/dma_test.cpp": "be0baa82f0a28bcefee68e5acef4fbcbf492a5b1f49b2ebb6a1470c8e032dc1c",
+          "component.json": "44b5cf36a33e605fb9955168872eead998d0832cc1baae1795e256f70225e3ef",
+          "ORIGIN.json": "1c288f1d3bcf97807d2beb48f94f5468dca188b226b0169372335c292706aa60",
+          "tools/run_tests.py": "71d9fd5923ea3874ce363cf7968705acc94c43d426111e0caa7f8865e21b9ed2",
+          "sim/pic_lab.sv": "851250e5299f11c02d4b09b31638ff5f99bbd1bc4c84df1feb1c73c1373abe3d",
+          "sim/uart_lab.sv": "7a4447e6215f1cb81f76cc3a2fe366cb0af8ac2cd3108f585f1ec4b8d7ae6b22",
+          "sim/keyboard_lab.sv": "9aa474af3e74ae0aea8ff11656400275307e949dff2d7713e78958879810a0a8",
+          "sim/mouse_lab.sv": "1718e066d3e59b3848bb7bf4fcbf9c3a09814f01e81997a1f9719079d8ae728f",
+          "sim/fixtures/pc1512_system_control.sv": "a63917ae8d691ebcfc7d5496602b437196a8da6242329c384cc77887c35d536c"
+        },
+        "result_sha256": "6ab83e357f895313b2f86ed397fc7859c73a7339999d7ba6d44b4cf0787ba1ad"
+      },
+      {
+        "suite": "uart",
+        "parameters": {},
+        "negative": null,
+        "passed": true,
+        "observation": {
+          "passed": true,
+          "cases": 145,
+          "property_checks": 198432,
+          "formats": 40,
+          "loopback_characters": 10240
+        },
+        "source_sha256": {
+          "rtl/chips/palim_pic8259.sv": "7fbc66ce3907c917a1c65b184c596a6393bb9c733298b20e88ed92db19bf9b9a",
+          "rtl/chips/palim_dma8237.sv": "7b7aeb502ed128007c81af64a3dd24316d4cb550226cb56a3777f53febb18dd7",
+          "rtl/chips/palim_uart8250.sv": "720dfa71736e3c6f7f858de7b65dd57d1fa2f767a632a2b4d698fd1e15756103",
+          "rtl/chips/palim_uart_clock48.sv": "785f60b68fbb30089d8ccde5a46aabc97d5cd6d8e0e3b7ea1c2cff8ffd1364a6",
+          "rtl/amstrad/amstrad_xt_keyboard.sv": "657addd20f436bbe7f909ac63ca75ad1a84ba70be37bf471f3a06896c5efebbf",
+          "rtl/amstrad/amstrad_xt_keyboard_rx.sv": "0a8b10767f03f96c3c17bd38a997acf0318443b43ae60ccf81af6c3112d3c7f8",
+          "rtl/amstrad/amstrad_xt_mouse.sv": "7c473bbb5cbb474222ab461cf108f49bb69e999925266005d162132dbf973d00",
+          "sim/uart_test.cpp": "333e55de3bb8c91f8c4e5711f0f99281d3e84d01bf6f140795d9bd608a85d0f8",
+          "component.json": "44b5cf36a33e605fb9955168872eead998d0832cc1baae1795e256f70225e3ef",
+          "ORIGIN.json": "1c288f1d3bcf97807d2beb48f94f5468dca188b226b0169372335c292706aa60",
+          "tools/run_tests.py": "71d9fd5923ea3874ce363cf7968705acc94c43d426111e0caa7f8865e21b9ed2",
+          "sim/pic_lab.sv": "851250e5299f11c02d4b09b31638ff5f99bbd1bc4c84df1feb1c73c1373abe3d",
+          "sim/uart_lab.sv": "7a4447e6215f1cb81f76cc3a2fe366cb0af8ac2cd3108f585f1ec4b8d7ae6b22",
+          "sim/keyboard_lab.sv": "9aa474af3e74ae0aea8ff11656400275307e949dff2d7713e78958879810a0a8",
+          "sim/mouse_lab.sv": "1718e066d3e59b3848bb7bf4fcbf9c3a09814f01e81997a1f9719079d8ae728f",
+          "sim/fixtures/pc1512_system_control.sv": "a63917ae8d691ebcfc7d5496602b437196a8da6242329c384cc77887c35d536c"
+        },
+        "result_sha256": "aeafee72fed93e084eadc41e66fcb3172ceb57fe0985a1eedc654ec53756ef79"
+      },
+      {
+        "suite": "keyboard",
+        "parameters": {},
+        "negative": null,
+        "passed": true,
+        "observation": {
+          "passed": true,
+          "cases": 504,
+          "property_checks": 23103,
+          "raw_values": 256,
+          "host_make_break": 232,
+          "pad_make_break": 16,
+          "service_cycles": 61124216
+        },
+        "source_sha256": {
+          "rtl/chips/palim_pic8259.sv": "7fbc66ce3907c917a1c65b184c596a6393bb9c733298b20e88ed92db19bf9b9a",
+          "rtl/chips/palim_dma8237.sv": "7b7aeb502ed128007c81af64a3dd24316d4cb550226cb56a3777f53febb18dd7",
+          "rtl/chips/palim_uart8250.sv": "720dfa71736e3c6f7f858de7b65dd57d1fa2f767a632a2b4d698fd1e15756103",
+          "rtl/chips/palim_uart_clock48.sv": "785f60b68fbb30089d8ccde5a46aabc97d5cd6d8e0e3b7ea1c2cff8ffd1364a6",
+          "rtl/amstrad/amstrad_xt_keyboard.sv": "657addd20f436bbe7f909ac63ca75ad1a84ba70be37bf471f3a06896c5efebbf",
+          "rtl/amstrad/amstrad_xt_keyboard_rx.sv": "0a8b10767f03f96c3c17bd38a997acf0318443b43ae60ccf81af6c3112d3c7f8",
+          "rtl/amstrad/amstrad_xt_mouse.sv": "7c473bbb5cbb474222ab461cf108f49bb69e999925266005d162132dbf973d00",
+          "sim/keyboard_test.cpp": "a622d4d0b23e2a32dc10e260d307e455b9845e9a153842ab809fedc5c7642829",
+          "component.json": "44b5cf36a33e605fb9955168872eead998d0832cc1baae1795e256f70225e3ef",
+          "ORIGIN.json": "1c288f1d3bcf97807d2beb48f94f5468dca188b226b0169372335c292706aa60",
+          "tools/run_tests.py": "71d9fd5923ea3874ce363cf7968705acc94c43d426111e0caa7f8865e21b9ed2",
+          "sim/pic_lab.sv": "851250e5299f11c02d4b09b31638ff5f99bbd1bc4c84df1feb1c73c1373abe3d",
+          "sim/uart_lab.sv": "7a4447e6215f1cb81f76cc3a2fe366cb0af8ac2cd3108f585f1ec4b8d7ae6b22",
+          "sim/keyboard_lab.sv": "9aa474af3e74ae0aea8ff11656400275307e949dff2d7713e78958879810a0a8",
+          "sim/mouse_lab.sv": "1718e066d3e59b3848bb7bf4fcbf9c3a09814f01e81997a1f9719079d8ae728f",
+          "sim/fixtures/pc1512_system_control.sv": "a63917ae8d691ebcfc7d5496602b437196a8da6242329c384cc77887c35d536c"
+        },
+        "result_sha256": "96fe16c9d7fd79d4f76c102917471f3d57aa532125bc9d1d5e6ca3a32f51b52f"
+      },
+      {
+        "suite": "mouse",
+        "parameters": {},
+        "negative": null,
+        "passed": true,
+        "observation": {
+          "passed": true,
+          "cases": 2304,
+          "property_checks": 33880,
+          "direction_wrap_cases": 2048,
+          "clear_states": 256
+        },
+        "source_sha256": {
+          "rtl/chips/palim_pic8259.sv": "7fbc66ce3907c917a1c65b184c596a6393bb9c733298b20e88ed92db19bf9b9a",
+          "rtl/chips/palim_dma8237.sv": "7b7aeb502ed128007c81af64a3dd24316d4cb550226cb56a3777f53febb18dd7",
+          "rtl/chips/palim_uart8250.sv": "720dfa71736e3c6f7f858de7b65dd57d1fa2f767a632a2b4d698fd1e15756103",
+          "rtl/chips/palim_uart_clock48.sv": "785f60b68fbb30089d8ccde5a46aabc97d5cd6d8e0e3b7ea1c2cff8ffd1364a6",
+          "rtl/amstrad/amstrad_xt_keyboard.sv": "657addd20f436bbe7f909ac63ca75ad1a84ba70be37bf471f3a06896c5efebbf",
+          "rtl/amstrad/amstrad_xt_keyboard_rx.sv": "0a8b10767f03f96c3c17bd38a997acf0318443b43ae60ccf81af6c3112d3c7f8",
+          "rtl/amstrad/amstrad_xt_mouse.sv": "7c473bbb5cbb474222ab461cf108f49bb69e999925266005d162132dbf973d00",
+          "sim/mouse_test.cpp": "d19d359b41c06c4d7a2ee02e984ea577fa47bdbccfb58dc0f95ee209721088aa",
+          "component.json": "44b5cf36a33e605fb9955168872eead998d0832cc1baae1795e256f70225e3ef",
+          "ORIGIN.json": "1c288f1d3bcf97807d2beb48f94f5468dca188b226b0169372335c292706aa60",
+          "tools/run_tests.py": "71d9fd5923ea3874ce363cf7968705acc94c43d426111e0caa7f8865e21b9ed2",
+          "sim/pic_lab.sv": "851250e5299f11c02d4b09b31638ff5f99bbd1bc4c84df1feb1c73c1373abe3d",
+          "sim/uart_lab.sv": "7a4447e6215f1cb81f76cc3a2fe366cb0af8ac2cd3108f585f1ec4b8d7ae6b22",
+          "sim/keyboard_lab.sv": "9aa474af3e74ae0aea8ff11656400275307e949dff2d7713e78958879810a0a8",
+          "sim/mouse_lab.sv": "1718e066d3e59b3848bb7bf4fcbf9c3a09814f01e81997a1f9719079d8ae728f",
+          "sim/fixtures/pc1512_system_control.sv": "a63917ae8d691ebcfc7d5496602b437196a8da6242329c384cc77887c35d536c"
+        },
+        "result_sha256": "3c03027266b3cce91d307f60e0b844cdd90e6adeffbadf551091f990391ecfc6"
+      }
+    ]
+  },
+  "negative_controls": {
+    "pic-EOI": {
+      "schema": "palimbit-component-tests-v1",
+      "component": "palimPCPeripherals",
+      "verilator_version": "Verilator 5.050 2026-07-01 rev vUNKNOWN-built20260702",
+      "passed": true,
+      "physical_hardware_validated": false,
+      "firmware_used": false,
+      "tests": [
+        {
+          "suite": "pic",
+          "parameters": {},
+          "negative": "pic-EOI",
+          "passed": true,
+          "observation": null,
+          "source_sha256": {
+            "rtl/chips/palim_pic8259.sv": "7fbc66ce3907c917a1c65b184c596a6393bb9c733298b20e88ed92db19bf9b9a",
+            "rtl/chips/palim_dma8237.sv": "7b7aeb502ed128007c81af64a3dd24316d4cb550226cb56a3777f53febb18dd7",
+            "rtl/chips/palim_uart8250.sv": "720dfa71736e3c6f7f858de7b65dd57d1fa2f767a632a2b4d698fd1e15756103",
+            "rtl/chips/palim_uart_clock48.sv": "785f60b68fbb30089d8ccde5a46aabc97d5cd6d8e0e3b7ea1c2cff8ffd1364a6",
+            "rtl/amstrad/amstrad_xt_keyboard.sv": "657addd20f436bbe7f909ac63ca75ad1a84ba70be37bf471f3a06896c5efebbf",
+            "rtl/amstrad/amstrad_xt_keyboard_rx.sv": "0a8b10767f03f96c3c17bd38a997acf0318443b43ae60ccf81af6c3112d3c7f8",
+            "rtl/amstrad/amstrad_xt_mouse.sv": "7c473bbb5cbb474222ab461cf108f49bb69e999925266005d162132dbf973d00",
+            "sim/pic_test.cpp": "4ccc4effc18a6b3681d8c1460aec3bfab7305b4b1c9e1b53c141dbe645b74943",
+            "component.json": "44b5cf36a33e605fb9955168872eead998d0832cc1baae1795e256f70225e3ef",
+            "ORIGIN.json": "1c288f1d3bcf97807d2beb48f94f5468dca188b226b0169372335c292706aa60",
+            "tools/run_tests.py": "71d9fd5923ea3874ce363cf7968705acc94c43d426111e0caa7f8865e21b9ed2",
+            "sim/pic_lab.sv": "851250e5299f11c02d4b09b31638ff5f99bbd1bc4c84df1feb1c73c1373abe3d",
+            "sim/uart_lab.sv": "7a4447e6215f1cb81f76cc3a2fe366cb0af8ac2cd3108f585f1ec4b8d7ae6b22",
+            "sim/keyboard_lab.sv": "9aa474af3e74ae0aea8ff11656400275307e949dff2d7713e78958879810a0a8",
+            "sim/mouse_lab.sv": "1718e066d3e59b3848bb7bf4fcbf9c3a09814f01e81997a1f9719079d8ae728f",
+            "sim/fixtures/pc1512_system_control.sv": "a63917ae8d691ebcfc7d5496602b437196a8da6242329c384cc77887c35d536c"
+          },
+          "result_sha256": "973a66a8d11d32cf86019af716fc61ebdc024724255375557dbc983170b2fa72"
+        }
+      ]
+    },
+    "dma-count": {
+      "schema": "palimbit-component-tests-v1",
+      "component": "palimPCPeripherals",
+      "verilator_version": "Verilator 5.050 2026-07-01 rev vUNKNOWN-built20260702",
+      "passed": true,
+      "physical_hardware_validated": false,
+      "firmware_used": false,
+      "tests": [
+        {
+          "suite": "dma",
+          "parameters": {},
+          "negative": "dma-count",
+          "passed": true,
+          "observation": null,
+          "source_sha256": {
+            "rtl/chips/palim_pic8259.sv": "7fbc66ce3907c917a1c65b184c596a6393bb9c733298b20e88ed92db19bf9b9a",
+            "rtl/chips/palim_dma8237.sv": "7b7aeb502ed128007c81af64a3dd24316d4cb550226cb56a3777f53febb18dd7",
+            "rtl/chips/palim_uart8250.sv": "720dfa71736e3c6f7f858de7b65dd57d1fa2f767a632a2b4d698fd1e15756103",
+            "rtl/chips/palim_uart_clock48.sv": "785f60b68fbb30089d8ccde5a46aabc97d5cd6d8e0e3b7ea1c2cff8ffd1364a6",
+            "rtl/amstrad/amstrad_xt_keyboard.sv": "657addd20f436bbe7f909ac63ca75ad1a84ba70be37bf471f3a06896c5efebbf",
+            "rtl/amstrad/amstrad_xt_keyboard_rx.sv": "0a8b10767f03f96c3c17bd38a997acf0318443b43ae60ccf81af6c3112d3c7f8",
+            "rtl/amstrad/amstrad_xt_mouse.sv": "7c473bbb5cbb474222ab461cf108f49bb69e999925266005d162132dbf973d00",
+            "sim/dma_test.cpp": "be0baa82f0a28bcefee68e5acef4fbcbf492a5b1f49b2ebb6a1470c8e032dc1c",
+            "component.json": "44b5cf36a33e605fb9955168872eead998d0832cc1baae1795e256f70225e3ef",
+            "ORIGIN.json": "1c288f1d3bcf97807d2beb48f94f5468dca188b226b0169372335c292706aa60",
+            "tools/run_tests.py": "71d9fd5923ea3874ce363cf7968705acc94c43d426111e0caa7f8865e21b9ed2",
+            "sim/pic_lab.sv": "851250e5299f11c02d4b09b31638ff5f99bbd1bc4c84df1feb1c73c1373abe3d",
+            "sim/uart_lab.sv": "7a4447e6215f1cb81f76cc3a2fe366cb0af8ac2cd3108f585f1ec4b8d7ae6b22",
+            "sim/keyboard_lab.sv": "9aa474af3e74ae0aea8ff11656400275307e949dff2d7713e78958879810a0a8",
+            "sim/mouse_lab.sv": "1718e066d3e59b3848bb7bf4fcbf9c3a09814f01e81997a1f9719079d8ae728f",
+            "sim/fixtures/pc1512_system_control.sv": "a63917ae8d691ebcfc7d5496602b437196a8da6242329c384cc77887c35d536c"
+          },
+          "result_sha256": "494f2c0aa86a50e4ec59c528d52ee2bd0d51b5e6b2c0762265e0a5a473ca2905"
+        }
+      ]
+    },
+    "uart-overrun": {
+      "schema": "palimbit-component-tests-v1",
+      "component": "palimPCPeripherals",
+      "verilator_version": "Verilator 5.050 2026-07-01 rev vUNKNOWN-built20260702",
+      "passed": true,
+      "physical_hardware_validated": false,
+      "firmware_used": false,
+      "tests": [
+        {
+          "suite": "uart",
+          "parameters": {},
+          "negative": "uart-overrun",
+          "passed": true,
+          "observation": null,
+          "source_sha256": {
+            "rtl/chips/palim_pic8259.sv": "7fbc66ce3907c917a1c65b184c596a6393bb9c733298b20e88ed92db19bf9b9a",
+            "rtl/chips/palim_dma8237.sv": "7b7aeb502ed128007c81af64a3dd24316d4cb550226cb56a3777f53febb18dd7",
+            "rtl/chips/palim_uart8250.sv": "720dfa71736e3c6f7f858de7b65dd57d1fa2f767a632a2b4d698fd1e15756103",
+            "rtl/chips/palim_uart_clock48.sv": "785f60b68fbb30089d8ccde5a46aabc97d5cd6d8e0e3b7ea1c2cff8ffd1364a6",
+            "rtl/amstrad/amstrad_xt_keyboard.sv": "657addd20f436bbe7f909ac63ca75ad1a84ba70be37bf471f3a06896c5efebbf",
+            "rtl/amstrad/amstrad_xt_keyboard_rx.sv": "0a8b10767f03f96c3c17bd38a997acf0318443b43ae60ccf81af6c3112d3c7f8",
+            "rtl/amstrad/amstrad_xt_mouse.sv": "7c473bbb5cbb474222ab461cf108f49bb69e999925266005d162132dbf973d00",
+            "sim/uart_test.cpp": "333e55de3bb8c91f8c4e5711f0f99281d3e84d01bf6f140795d9bd608a85d0f8",
+            "component.json": "44b5cf36a33e605fb9955168872eead998d0832cc1baae1795e256f70225e3ef",
+            "ORIGIN.json": "1c288f1d3bcf97807d2beb48f94f5468dca188b226b0169372335c292706aa60",
+            "tools/run_tests.py": "71d9fd5923ea3874ce363cf7968705acc94c43d426111e0caa7f8865e21b9ed2",
+            "sim/pic_lab.sv": "851250e5299f11c02d4b09b31638ff5f99bbd1bc4c84df1feb1c73c1373abe3d",
+            "sim/uart_lab.sv": "7a4447e6215f1cb81f76cc3a2fe366cb0af8ac2cd3108f585f1ec4b8d7ae6b22",
+            "sim/keyboard_lab.sv": "9aa474af3e74ae0aea8ff11656400275307e949dff2d7713e78958879810a0a8",
+            "sim/mouse_lab.sv": "1718e066d3e59b3848bb7bf4fcbf9c3a09814f01e81997a1f9719079d8ae728f",
+            "sim/fixtures/pc1512_system_control.sv": "a63917ae8d691ebcfc7d5496602b437196a8da6242329c384cc77887c35d536c"
+          },
+          "result_sha256": "34ea6752e6647037b7b9331c5c8e079ee43e33c92fb5fb4ffe9fd98b496e064f"
+        }
+      ]
+    },
+    "keyboard-order": {
+      "schema": "palimbit-component-tests-v1",
+      "component": "palimPCPeripherals",
+      "verilator_version": "Verilator 5.050 2026-07-01 rev vUNKNOWN-built20260702",
+      "passed": true,
+      "physical_hardware_validated": false,
+      "firmware_used": false,
+      "tests": [
+        {
+          "suite": "keyboard",
+          "parameters": {},
+          "negative": "keyboard-order",
+          "passed": true,
+          "observation": null,
+          "source_sha256": {
+            "rtl/chips/palim_pic8259.sv": "7fbc66ce3907c917a1c65b184c596a6393bb9c733298b20e88ed92db19bf9b9a",
+            "rtl/chips/palim_dma8237.sv": "7b7aeb502ed128007c81af64a3dd24316d4cb550226cb56a3777f53febb18dd7",
+            "rtl/chips/palim_uart8250.sv": "720dfa71736e3c6f7f858de7b65dd57d1fa2f767a632a2b4d698fd1e15756103",
+            "rtl/chips/palim_uart_clock48.sv": "785f60b68fbb30089d8ccde5a46aabc97d5cd6d8e0e3b7ea1c2cff8ffd1364a6",
+            "rtl/amstrad/amstrad_xt_keyboard.sv": "657addd20f436bbe7f909ac63ca75ad1a84ba70be37bf471f3a06896c5efebbf",
+            "rtl/amstrad/amstrad_xt_keyboard_rx.sv": "0a8b10767f03f96c3c17bd38a997acf0318443b43ae60ccf81af6c3112d3c7f8",
+            "rtl/amstrad/amstrad_xt_mouse.sv": "7c473bbb5cbb474222ab461cf108f49bb69e999925266005d162132dbf973d00",
+            "sim/keyboard_test.cpp": "a622d4d0b23e2a32dc10e260d307e455b9845e9a153842ab809fedc5c7642829",
+            "component.json": "44b5cf36a33e605fb9955168872eead998d0832cc1baae1795e256f70225e3ef",
+            "ORIGIN.json": "1c288f1d3bcf97807d2beb48f94f5468dca188b226b0169372335c292706aa60",
+            "tools/run_tests.py": "71d9fd5923ea3874ce363cf7968705acc94c43d426111e0caa7f8865e21b9ed2",
+            "sim/pic_lab.sv": "851250e5299f11c02d4b09b31638ff5f99bbd1bc4c84df1feb1c73c1373abe3d",
+            "sim/uart_lab.sv": "7a4447e6215f1cb81f76cc3a2fe366cb0af8ac2cd3108f585f1ec4b8d7ae6b22",
+            "sim/keyboard_lab.sv": "9aa474af3e74ae0aea8ff11656400275307e949dff2d7713e78958879810a0a8",
+            "sim/mouse_lab.sv": "1718e066d3e59b3848bb7bf4fcbf9c3a09814f01e81997a1f9719079d8ae728f",
+            "sim/fixtures/pc1512_system_control.sv": "a63917ae8d691ebcfc7d5496602b437196a8da6242329c384cc77887c35d536c"
+          },
+          "result_sha256": "af149b0b5cb2a5b547d30c5a8017019e15ca2bbe99468f24caed388799d9c74d"
+        }
+      ]
+    },
+    "mouse-clear": {
+      "schema": "palimbit-component-tests-v1",
+      "component": "palimPCPeripherals",
+      "verilator_version": "Verilator 5.050 2026-07-01 rev vUNKNOWN-built20260702",
+      "passed": true,
+      "physical_hardware_validated": false,
+      "firmware_used": false,
+      "tests": [
+        {
+          "suite": "mouse",
+          "parameters": {},
+          "negative": "mouse-clear",
+          "passed": true,
+          "observation": null,
+          "source_sha256": {
+            "rtl/chips/palim_pic8259.sv": "7fbc66ce3907c917a1c65b184c596a6393bb9c733298b20e88ed92db19bf9b9a",
+            "rtl/chips/palim_dma8237.sv": "7b7aeb502ed128007c81af64a3dd24316d4cb550226cb56a3777f53febb18dd7",
+            "rtl/chips/palim_uart8250.sv": "720dfa71736e3c6f7f858de7b65dd57d1fa2f767a632a2b4d698fd1e15756103",
+            "rtl/chips/palim_uart_clock48.sv": "785f60b68fbb30089d8ccde5a46aabc97d5cd6d8e0e3b7ea1c2cff8ffd1364a6",
+            "rtl/amstrad/amstrad_xt_keyboard.sv": "657addd20f436bbe7f909ac63ca75ad1a84ba70be37bf471f3a06896c5efebbf",
+            "rtl/amstrad/amstrad_xt_keyboard_rx.sv": "0a8b10767f03f96c3c17bd38a997acf0318443b43ae60ccf81af6c3112d3c7f8",
+            "rtl/amstrad/amstrad_xt_mouse.sv": "7c473bbb5cbb474222ab461cf108f49bb69e999925266005d162132dbf973d00",
+            "sim/mouse_test.cpp": "d19d359b41c06c4d7a2ee02e984ea577fa47bdbccfb58dc0f95ee209721088aa",
+            "component.json": "44b5cf36a33e605fb9955168872eead998d0832cc1baae1795e256f70225e3ef",
+            "ORIGIN.json": "1c288f1d3bcf97807d2beb48f94f5468dca188b226b0169372335c292706aa60",
+            "tools/run_tests.py": "71d9fd5923ea3874ce363cf7968705acc94c43d426111e0caa7f8865e21b9ed2",
+            "sim/pic_lab.sv": "851250e5299f11c02d4b09b31638ff5f99bbd1bc4c84df1feb1c73c1373abe3d",
+            "sim/uart_lab.sv": "7a4447e6215f1cb81f76cc3a2fe366cb0af8ac2cd3108f585f1ec4b8d7ae6b22",
+            "sim/keyboard_lab.sv": "9aa474af3e74ae0aea8ff11656400275307e949dff2d7713e78958879810a0a8",
+            "sim/mouse_lab.sv": "1718e066d3e59b3848bb7bf4fcbf9c3a09814f01e81997a1f9719079d8ae728f",
+            "sim/fixtures/pc1512_system_control.sv": "a63917ae8d691ebcfc7d5496602b437196a8da6242329c384cc77887c35d536c"
+          },
+          "result_sha256": "3fddcf8b14ffe375fb5f8dcf32933c99d3e02179617d9e0346b0e5b6167ad64f"
+        }
+      ]
+    }
+  },
+  "full_core_fit_measured": false,
+  "physical_hardware_tested": false
+}

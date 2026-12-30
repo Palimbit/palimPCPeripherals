@@ -1,0 +1,165 @@
+{
+ "schema": "palimbit-additive-maintenance-v1",
+ "date": "2026-12-22",
+ "baseline_revision": "6d451bf",
+ "applies_after": "verification/dma8237-compact-20261222.json",
+ "summary": "COMPACT variants, off by default, of the DS1287, the 8254 and the AT page registers, and the PC AT pair of 8259A as one controller: state in block RAM and one datapath in steps. The defaults do not change. Simulation and synthesis only.",
+ "changes": {
+  "component.json": {
+   "before_sha256": "69141fb6041458bb0ec3f047d96c78df1e830d3adffc30744d04da59ae1b64a5",
+   "after_sha256": "5ed9c60e0a260ece63f283483f2d9f5ad35485804e9dce5ebb8db747a86c159c",
+   "reason": "The compact files in the lists that hold their modules; palim_at_pic_compact.sv."
+  },
+  "rtl/all.f": {
+   "before_sha256": "e08581dcce460f67d4851b03c6d5a9c90bae80128ec29f82112aff66c3867749",
+   "after_sha256": "1125f5f405d89bdd3709200c5d814ff1b063b18ca2822494674daddcbd762976",
+   "reason": "The new files."
+  },
+  "rtl/chips/palim_at_dma.sv": {
+   "before_sha256": "cbc048b7894defbecca7bac9073468ab009411e2405495b63ffb5f541c65d994",
+   "after_sha256": "b4ca9d6d139aac24e58d9bfc72f6e64e5ea494326b26eac3f55214bb5e6f3aa2",
+   "reason": "COMPACT=1 also puts the page registers in block RAM; a transfer waits one clock for its page."
+  },
+  "rtl/chips/palim_ls612.sv": {
+   "before_sha256": "3946346d861c21d10a6297e4e986589ebc67b01f30e669ddae0646127f367dfb",
+   "after_sha256": "6a9ee1977eee803c62f801839ff93d5ddf81d2ba40ede2c6e24fe3eb8e877e94",
+   "reason": "Parameter COMPACT (default 0): the registers in block RAM."
+  },
+  "rtl/chips/palim_ds1287.sv": {
+   "before_sha256": "c980dac8aca6e9655fc5b0477bb90e23b4fb24f9ce7153ca73951e44c7785aeb",
+   "after_sha256": "731b5e4b671a3b566c037ec2ab0030139ed8ec73b855a10ddfe5d4ac063c6b99",
+   "reason": "Parameter COMPACT (default 0): palim_ds1287_compact; output busy, 0 by default."
+  },
+  "rtl/chips/palim_pit8254.sv": {
+   "before_sha256": "e87469bac7088a581c420b4552d7292d94e2c32f50baaaa0f4ab224007fe540b",
+   "after_sha256": "3b6f22ce064d7f2c4b8670ce3bc70928dbf098488c710c8232059c76f5003c4f",
+   "reason": "Parameter COMPACT (default 0): palim_pit8254_compact."
+  },
+  "sim/dma_compact_tb.sv": {
+   "before_sha256": "139ab93c9047c0d95d320223a97148ea07aaa9fe5b54ba88cdf786d5cf931a31",
+   "after_sha256": "55d881b1511049e6bf1344e1d2cb2fd18713fb3441f6138d5b518e9ea2a90942",
+   "reason": "Page registers; the transfer port no longer races with the clock edge."
+  },
+  "docs/dma8237.md": {
+   "before_sha256": "845ed7fee90252f6fbca0add9d0e587bb1f0f4968230334f86573f6f56bf600f",
+   "after_sha256": "abb58133e12d5373ef471aa542f37636e80818e551821f21af0aa7428bc1ff98",
+   "reason": "Page registers of the compact pair."
+  },
+  "docs/ds1287.md": {
+   "before_sha256": "f2cad54a7b84c369ac3e73401a1409e044a36f8e07c064e7b21180606faae25d",
+   "after_sha256": "9f29a116023d83ff2fef9b2f6b0afe8a343454cb0d9e5e531737fbdf78ca8a77",
+   "reason": "COMPACT and busy."
+  },
+  "docs/pit8254.md": {
+   "before_sha256": "36710eca37b8e214dbc05aa9264e930bceccaa104a5be1743dca5505cb4f007a",
+   "after_sha256": "28efa71c3001f0b4a811af4a34ac8c520fce0a505e36a87982fbaf03179b9138",
+   "reason": "COMPACT."
+  },
+  "docs/pic8259.md": {
+   "before_sha256": "50371c47b771cadb8fdcad45f40ca9e125ef4326715a544c6ef66ef6375ae278",
+   "after_sha256": "0fd887f61b3f500d1ae3537137150526e67d2eb9f3492b9d55132849b335457e",
+   "reason": "palim_at_pic_compact."
+  },
+  "tools/rename_record.py": {
+   "before_sha256": "c08d794f146d75e98466502184fff31c211b5ba5db2b7b5f4bfbd59fb5514a2a",
+   "after_sha256": "4a333fcec6c61cd55bd8067c59c659d936b70117fa9c73de5dadcae9b99ececd",
+   "reason": "Follows this manifest."
+  }
+ },
+ "added": {
+  "rtl/chips/palim_ds1287_compact.sv": "bcc3c78f24099f1ae1e080ecc7b73d33fbe5c6c0b0249c07bcbeffb6ecda4de5",
+  "rtl/chips/palim_pit8254_compact.sv": "e78619766c65a56f4ba75740893d0cd123f4ea84e3d468733df2a5c06b35b9a5",
+  "rtl/chips/palim_at_pic_compact.sv": "388ccd16984c8d9dd19aafa4f9ea7bf9ae56f34140f6c237491be9796b95fe93",
+  "sim/ds1287_compact_tb.sv": "8b5df3ad09de5bf9df84c897bc090364e62553ded4dd7d2e9a5bb13388e2e4f1",
+  "sim/pit8254_compact_tb.sv": "6654145179bca5f94d1e4c7ccd99a3a24950de8530a38201519f7774160e7e8d"
+ },
+ "simulation": {
+  "tool": "Icarus Verilog 13",
+  "runs": [
+   {
+    "bench": "sim/ds1287_compact_tb.sv",
+    "rounds": 2500,
+    "seeds": [
+     1,
+     500000,
+     77
+    ],
+    "rejected_mutants": "16 of 16"
+   },
+   {
+    "bench": "sim/pit8254_compact_tb.sv",
+    "rounds": 16000,
+    "seeds": [
+     1,
+     900000,
+     5000000
+    ],
+    "rejected_mutants": "21 of 21"
+   },
+   {
+    "bench": "sim/dma_compact_tb.sv",
+    "rounds": 1500,
+    "seeds": [
+     100000
+    ],
+    "rejected_mutants": "4 of 4 (page registers)"
+   },
+   {
+    "bench": "palimHeadland tests/ht101a_pic_compact_tb.sv",
+    "rounds": 16000,
+    "seeds": [
+     1,
+     900000
+    ],
+    "rejected_mutants": "22 of 22"
+   }
+  ],
+  "component_tests": "pit8254, pit8254-at, dma-at-pair, dma-plain, ds1287, pic-at-pair with the defaults (Verilator 5.050); lint passes"
+ },
+ "synthesis": {
+  "tool": "Quartus Prime 21.1.0 Lite, analysis and synthesis only, area settings, EP4CE22F17C8, each module alone",
+  "luts_registers_m9k": {
+   "palim_ds1287": {
+    "COMPACT=0": [
+     1199,
+     553,
+     0
+    ],
+    "COMPACT=1": [
+     172,
+     56,
+     2
+    ]
+   },
+   "palim_pit8254": {
+    "COMPACT=0": [
+     943,
+     273,
+     0
+    ],
+    "COMPACT=1": [
+     215,
+     59,
+     2
+    ]
+   },
+   "palim_ls612": {
+    "COMPACT=0, inside a machine": [
+     107,
+     137,
+     0
+    ],
+    "COMPACT=1": [
+     13,
+     2,
+     1
+    ]
+   },
+   "palim_at_pic_compact": [
+    250,
+    55,
+    2
+   ]
+  }
+ }
+}

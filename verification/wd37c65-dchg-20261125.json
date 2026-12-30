@@ -1,0 +1,279 @@
+{
+  "schema": "palimbit-additive-maintenance-v1",
+  "date": "2026-11-25",
+  "baseline_revision": "41ee55b",
+  "applies_after": "verification/wd37c65-reset-poll-20261124.json",
+  "summary": "palim_wd37c65: the level of the disk change bit. A read of the control register address with DCHGEN low now gives bit 7 = 1 while the DCHG pin is low (disk changed or door open on the selected, installed drive) and 0 while it is high, which includes no drive selected (pull-up). Before, the bit carried the pin level. The disk_changed port keeps its meaning (1 = changed); ports and parameters are unchanged; every other module is untouched and every non-wd37c65 suite gives the observation of the baseline record. The data sheets do not state the level: this is a reading that needs a real chip. Simulation only; no fit was run.",
+  "tracking": "Issue #70",
+  "sources": {
+    "WD37C65/A/B data sheet (A/B p.N, printed pages)": "p.1: \"Direct floppy disk drive interface with no buffers needed\". p.2: pins 17 and 40 became DCHGEN and DCHG, \"Both are active low\". p.3 DCHGEN: \"This input must be at Logic = 0 to enable DCHG input status at pin 40 to be placed on DB7 during a RD = 0 of LDCR = 0. Internal pull-up.\" p.4 DCHG: \"This ST input senses status from the drive, indicating active low that drive door is open or that the diskette has possibly changed since last drive selection.\" p.6 Figure 2: DCHG straight from the drive interface connector with a 150 ohm pull-up, like RDD, WP, TR00, IDX. p.10 Table 6: the Status Register 3 bits \"indicate the status of\" the WRITE PROTECTED and Track 0 signals from the FDD.",
+    "WD37C65C data sheet (C p.31-N)": "Pin descriptions: the same text for DCHGEN (\"on bit 7 of the data bus\") and DCHG, with \"It has internal pull-up\"; p.31-8 Figure 2: the same direct connection.",
+    "IBM Personal Computer AT Technical Reference 6280070 (1985)": "BIOS listing: READ_DSKCHNG (p.5-114) reads 3F7h and tests bit 7; DISK_CHANGE (p.5-102) and MED_CHANGE (p.5-104, 5-105) take a zero bit as \"change line not active\". Used as a record of what PC AT software expects, not as a description of the chip. (The header comment of READ_DSKCHNG states the zero flag the other way round from its code and callers.)",
+    "Flock v2 schematic rev 2.0 (RCBus FDC and RTC module, S. Kiselev, CERN-OHL-S, github.com/skiselev/flock-v2)": "A WD37C65B in PLCC with floppy connector pin 34 wired to DCHG (pin 40) through nothing but a 1 kohm pull-up, DCHGEN grounded. Shows the wiring of Figure 2 in a built design; says nothing about the level of the bit.",
+    "not_in_the_sources": "No sheet gives the level of bit 7 for a level of the pin: there is no table for the read and the word \"inverted\" is not used for it (it is used for MOEN1/MOEN2 in A/B p.11 Table 8). No schematic or measurement of a PC AT board with the PLCC chip was found.",
+    "note": "The documents are not included in the repository. No emulator or other core was consulted for behaviour."
+  },
+  "changes": {
+    "rtl/chips/palim_wd37c65.sv": {
+      "before_sha256": "ebb88dc84496e9f09c54043e28d3f20fbe9cf8ba5f23b75e4ef4fd02ec0d4c6c",
+      "after_sha256": "cafe25929dcd82836a2a4b86ad003370f8ba78114324b8273703f7dd627f2086",
+      "reason": "Bit 7 of a control register read is 1 while the DCHG pin is low and 0 while it is high (one inverter removed on the read data); comments. Ports and parameters unchanged."
+    },
+    "sim/wd37c65_test.cpp": {
+      "before_sha256": "f9608ad6e9f37e8dff2d9fb43333f7a020956ea7c03e65575cf49b110b3878e5",
+      "after_sha256": "a8686d3a36e0e83a2a94f18646c51b71c53ad8ba62578d1f06fc001618dc51d7",
+      "reason": "Case \"disk change\": the new level of bit 7, no drive selected, a 360K drive, the unselected drive ignored in both directions, DCHGEN high."
+    },
+    "sim/wd37c65_datasheet_test.cpp": {
+      "before_sha256": "ecbb117237b4b0a688c56c1762f5d3a881ce082dffe850d2885bef56f2db73f0",
+      "after_sha256": "9780d596c6343a76212e484a247072614b535ac0b899b2168c460a5711036617",
+      "reason": "Case \"disk change\": the same checks, with the driven bits and the error flag."
+    },
+    "sim/wd37c65_differential_test.cpp": {
+      "before_sha256": "e56c60e6c99a5a7042c77ddeecd9c4d12ae1a860c5c6742bdb5ed3217f2aa8d9",
+      "after_sha256": "ee84d2ddd428557ec934712cd3b91a0b6d9e1c3303f1a800a5d7c5a7075828e6",
+      "reason": "Reads of the control register address are compared as a fifth aspect of their own, with one rule, \"disk change status on bit 7\"; they no longer count as a function difference."
+    },
+    "docs/wd37c65.md": {
+      "before_sha256": "5a5022287459f8f92ba3dd08ba106a0e77cbfe4a11f10772182f9051e2b61adb",
+      "after_sha256": "294e2ed7e63ee60075f216aee46ff0bc7ec8a4574d498f5b3500ad53f72fe6e5",
+      "reason": "Section \"Disk change\" with the data sheet text, the reading and its table; ports and drives tables; the reading listed under \"Unsettled readings\"; the pull-up cited to Figure 2 and the C sheet; tests."
+    },
+    "component.json": {
+      "before_sha256": "bee46cee730a366e255fed3fb1248f9c951bd06750e27ba71f966f12b88f9e6a",
+      "after_sha256": "56938f5c9ebce47d68f299aa0e94634baa88d2e552cce5453f9d2531eb88080d",
+      "reason": "wd37c65-disk-change-polarity follows the new level; three new negative controls (no drive selected, DCHGEN high, the unselected drive)."
+    },
+    "README.md": {
+      "before_sha256": "132b5a926d3591a95f7bb7fe911d860296b3755dfd7792a68e97f949fcbc5f16",
+      "after_sha256": "184c93182093c602ffdbd31cc83ebed284f09e0d45dce6a2ba8c07816d9c6c1e",
+      "reason": "Two hundred and sixteen negative controls."
+    },
+    "NOTICE.md": {
+      "before_sha256": "cfd1363fd67c46626c4a6c02f4feb4e5edd975f46bfd5abd64d44334f6097674",
+      "after_sha256": "63592204b372f3356437e60a13393f36fd8ac1f83093f061a91982accdb245bd",
+      "reason": "Points to this record."
+    },
+    "tools/rename_record.py": {
+      "before_sha256": "1db90bbc710a562b778336376d273dfaccbc7c15e85b821779a37151a7dc60d6",
+      "after_sha256": "14ca798d222568dfd8b99f1731857a34bc20e86d95b790b1eb5244bb03e0f1b0",
+      "reason": "This record added to the list of later records."
+    }
+  },
+  "other_changes": {
+    ".gitattributes": {
+      "before_sha256": "0519e0813ce3df96f993e0c90d71242c376d968f47bbed639906b72761e2f7cc",
+      "after_sha256": "c30c3f01d2b0145d5711f63830d5acad40d471cf88e110e808f788993c21a2c3",
+      "reason": "-text for this record."
+    }
+  },
+  "wd37c65": {
+    "reading": "The \"DCHG input status\" placed on bit 7 (A/B p.3) is the state the active-low pin name stands for: 1 while the pin is low. It follows from the use of \"status\" for the Status Register 3 bits, from the direct connection of the drive line in Figure 2 together with what PC AT software expects of the bit, and from nothing that states the level.",
+    "truth_table": [
+      {
+        "DCHGEN": "low",
+        "drive": "A or B selected, installed, not 360K",
+        "DSKCHG line": "low (disk_changed = 1)",
+        "bit 7": 1,
+        "driven": "bit 7"
+      },
+      {
+        "DCHGEN": "low",
+        "drive": "A or B selected, installed, not 360K",
+        "DSKCHG line": "high (disk_changed = 0)",
+        "bit 7": 0,
+        "driven": "bit 7"
+      },
+      {
+        "DCHGEN": "low",
+        "drive": "none selected, empty bay, or 360K (no DSKCHG line)",
+        "DSKCHG line": "pull-up",
+        "bit 7": 0,
+        "driven": "bit 7"
+      },
+      {
+        "DCHGEN": "high",
+        "drive": "any",
+        "DSKCHG line": "any",
+        "bit 7": "not driven (io_rdata 0)",
+        "driven": "none"
+      }
+    ],
+    "behaviour_changes_from_baseline": [
+      "Control register read, DCHGEN low, selected drive with its DSKCHG line low: bit 7 reads 1 (before: 0).",
+      "Control register read, DCHGEN low, line high, no drive selected, empty bay or 360K drive: bit 7 reads 0 (before: 1)."
+    ],
+    "unchanged": "The meaning of disk_changed (1 = changed); which drive is the selected one; DCHGEN high leaves the bit undriven; only bit 7 is ever driven; the mode switch on a read of the address; every port and parameter.",
+    "consumers": "A board that complemented the bit or the line itself to get 1 = changed must remove that. A board whose software takes bit 7 = 0 as a changed disk needs its own inverter on the line.",
+    "needs_hardware": "The level of bit 7 for a level of the DCHG pin, on a real WD37C65A/B/C.",
+    "timing": "Not verified. No fit was run for this change (the last recorded component fit is in verification/wd37c65-datasheet-20261124.json). The change removes one inverter in front of the bit 7 read data register; no state is added or removed."
+  },
+  "tests": {
+    "all_suites_passed": true,
+    "suites": 55,
+    "verilator_version": "Verilator 5.050 2026-07-01 rev vUNKNOWN-built20260702",
+    "run": "build all1: tools/run_tests.py --all on this change",
+    "existing_suites_same_observation_as": "verification/wd37c65-reset-poll-20261124.json (52 suites: the observation hashes it lists; main at 41ee55b)",
+    "existing_observations_identical_to_baseline": {
+      "pic": "71ff4fce0db169a5",
+      "dma": "e47873c83b561393",
+      "uart": "6f19e12ab51b77a1",
+      "keyboard": "78d9e2b1bc0c1ce1",
+      "mouse": "7fe187950c9dd17c",
+      "pit": "141ad52f9fe52b71",
+      "uart-clock": "3bdf64f57da903a4",
+      "rtc": "9d53c022afc83e63",
+      "rtc-1512-profile": "a305070ac08d2a9a",
+      "rtc-1640-profile": "a305070ac08d2a9a",
+      "fdc-seek-delay": "ab9eec6e498c9a96",
+      "rtc-bcd-raw": "9c9b2136f0e1c0b7",
+      "rtc-raw-0": "7db52e6c81be82a4",
+      "rtc-raw-1": "7db52e6c81be82a4",
+      "rtc-calendar-cones": "c71c9997380f34b3",
+      "uart-equivalence": "9e2d527f10701005",
+      "fdc": "68d10920de8bbe0e",
+      "fdc-args": "c4bd55745c2494f1",
+      "fdc-ready": "c042412c0c13d5c3",
+      "fdc-ten-sectors": "aafce64e20ccf217",
+      "fdc-80-cylinders": "68323ab5ae8752a1",
+      "fdc-equivalence": "4c33b01081f55ec9",
+      "fdc-equivalence-b": "ae734916a7ed6e56",
+      "fdc-equivalence-80": "accf2ff5f4a4945e",
+      "fdc-equivalence-b80": "bb49057bea2b1c34",
+      "fdc-equivalence-split": "4c33b01081f55ec9",
+      "fdc-equivalence-split-b": "ae734916a7ed6e56",
+      "fdc-equivalence-split-80": "accf2ff5f4a4945e",
+      "fdc-equivalence-split-b80": "bb49057bea2b1c34",
+      "wd37c65-equivalence": "82f0cbee75efbf78",
+      "wd37c65-equivalence-short": "1f6ce4ebbabee647",
+      "wd37c65-clock-48": "d384821212ce4260",
+      "wd37c65-clock-28": "dc16bc7774fdd150",
+      "wd37c65-clock-50": "aa963f2abb3ab211",
+      "wd37c65-clock-80": "7c911da8030c088c",
+      "pic-at-pair": "f4ce1323b5be5926",
+      "pic-equivalence": "a7a923d0a3cb5fa4",
+      "pic-equivalence-cascade-single": "f4c7e4cf3e5ef52a",
+      "dma-equivalence": "39f751ef8314cfd7",
+      "dma-equivalence-plain": "090229fff7a84e73",
+      "dma-at-pair": "e7610d9daa42a44f",
+      "dma-plain": "455e8022a8c6a16a",
+      "pit8254": "913552c06f3961c9",
+      "pit8254-at": "6798cef1addfd326",
+      "ata-disk": "5a40ae1c78d4de7d",
+      "ata-disk-timing": "2300c878ebe6db03",
+      "ne558": "88354bb9d3eb598f",
+      "game-adapter": "48fe02364f3a0859",
+      "ns16450": "8f0cd90d3699996d",
+      "ns16450-48": "7fe0bd539aab437a",
+      "vl16c451": "2c06315249ead2a6",
+      "printer-adapter": "38c90ea25a215659"
+    },
+    "changed_observations": {
+      "wd37c65": {
+        "before": {
+          "passed": true,
+          "cases": 18,
+          "property_checks": 75900,
+          "cycles": 133136141,
+          "backend_requests": 22528,
+          "physical_hardware_validated": false
+        },
+        "after": {
+          "passed": true,
+          "cases": 18,
+          "property_checks": 75909,
+          "cycles": 133136144,
+          "backend_requests": 22528,
+          "physical_hardware_validated": false
+        },
+        "reason": "The \"disk change\" case makes more control register reads and one more operations register write (the unselected drive in both directions, DCHGEN high with the data checked): more property checks and clock cycles. No case was added or removed; every other case is unchanged."
+      },
+      "wd37c65-datasheet": {
+        "before": {
+          "passed": true,
+          "cases": 17,
+          "property_checks": 132158,
+          "cycles": 88429237,
+          "backend_requests": 36462,
+          "physical_hardware_validated": false
+        },
+        "after": {
+          "passed": true,
+          "cases": 17,
+          "property_checks": 132170,
+          "cycles": 88429241,
+          "backend_requests": 36462,
+          "physical_hardware_validated": false
+        },
+        "reason": "The \"disk change\" case checks more reads (the unselected drive in both directions, the driven bits with no drive selected, DCHGEN low again): more property checks and clock cycles. The same seventeen cases."
+      },
+      "wd37c65-differential": {
+        "before_sha256_16": "3854d812394c0da1",
+        "after_sha256_16": "9879436aa92487c3",
+        "differences": {
+          "first_differences": {
+            "control register read: disk change status on bit 7": {
+              "before": 0,
+              "after": 20
+            }
+          },
+          "first_differences_unchanged": 12,
+          "rules": {
+            "before": 21,
+            "after": 22
+          }
+        },
+        "reason": "The frozen reference puts the pin level on bit 7, so every control register read with DCHGEN low now differs from it by that bit. These reads are compared as a fifth aspect, \"control register read\", with one rule, \"disk change status on bit 7\", which accepts a difference of bit 7 alone with bit 7 driven on both sides and no other flag; any other difference of such a read fails the test. The reads no longer count in the function aspect (they were identical there before), so the function, msr, timing and io_error classifications of every program are the ones of the baseline; the observation gains the new category (counted for each such read before the first function difference of its program), its example and the rule text; programs, steps, cycles and every other count are the baseline ones."
+      }
+    },
+    "unchanged_wd37c65_suites": "wd37c65-equivalence and -short compare the two frozen references and do not contain the module; the four wd37c65-clock suites do not read the bit. Their observations are the baseline ones.",
+    "lint_clean": true,
+    "new_mutations_caught": {
+      "wd37c65-disk-change-no-drive": "disk change: no drive selected: bit 7 low, driven",
+      "wd37c65-disk-change-dchgen": "disk change: DCHGEN high: bit 7 not driven",
+      "wd37c65-disk-change-selected-drive": "disk change: unselected drive ignored: A changed, B selected"
+    },
+    "changed_mutation_caught": {
+      "wd37c65-disk-change-polarity": "disk change: changed: bit 7 high, only bit 7 driven"
+    },
+    "existing_wd37c65_mutations_caught": {
+      "wd37c65-recalibrate-steps": "1.44M: recalibrate ST0 112 got 32 0",
+      "wd37c65-rate": "1.44M: 500 kbit/s byte slot: 1532",
+      "wd37c65-dmaen": "at mode: reset interrupt withheld without DMAEN",
+      "wd37c65-clock-300": "300 kbit/s: controller microseconds in 10 ms: 10000 for 12000",
+      "wd37c65-clock-byte-slot": "500 kbit/s: 500 kbit/s byte time: 787..788 for 800",
+      "wd37c65-clock-missing": "500 kbit/s: missing address mark time: 14062503 for 11250000",
+      "wd37c65-clock-media-timeout": "backend timeout: backend timeout: 466034 for 273067",
+      "wd37c65-clock-modulus": "500 kbit/s: controller microseconds in 10 ms: 19983 for 20000",
+      "wd37c65-clock-overrun": "500 kbit/s: overrun after 52 MCLK: 450 for 365.625",
+      "wd37c65-clock-poll": "500 kbit/s: reset interrupt 40957 for 81920",
+      "wd37c65-clock-srt-unit": "500 kbit/s: SRT D step rate: 1075890 for 2160000",
+      "wd37c65-sis-required": "seek: SENSE INTERRUPT STATUS required after a seek interrupt: result phase",
+      "wd37c65-busy-until-sis": "DMAEN: seek ended: IRQ withheld, D0B set",
+      "wd37c65-table28-mt": "read: MT 1, head 0, EOT: H complemented, R 1 00 00 00 05 00 01 02",
+      "wd37c65-scan-mask": "scan: SCAN EQUAL hit: SH 00 00 04 01 00 01 02",
+      "wd37c65-stepping-invalid": "seek: SENSE DRIVE STATUS while stepping is invalid: result phase",
+      "wd37c65-decode-fixed-bits": "invalid: invalid 37: result phase, no interrupt",
+      "wd37c65-at-pio-tc": "non-DMA: PC AT non-DMA: TC ignored, EN 00 00 00 01 00 01 02",
+      "wd37c65-pcn-kept": "seek: reset cause keeps PCN: c0 00",
+      "wd37c65-write-zero-fill": "write: zero fill after TC",
+      "wd37c65-read-track-index": "read track: sector data",
+      "wd37c65-special-mode": "modes: Special mode",
+      "wd37c65-differential-unexplained": "unexplained difference (function) in base mode step 12: CMD [46 00 00 00 01 02 09 1b ff ] plan 512",
+      "wd37c65-reset-one-interrupt": "reset poll: reset interrupt cleared by one SENSE INTERRUPT STATUS",
+      "wd37c65-reset-causes-dropped": "reset poll: Ready line changes dropped by another command: c1 00",
+      "wd37c65-reset-irq-needs-sis": "reset poll: only SENSE INTERRUPT STATUS clears the reset interrupt",
+      "wd37c65-reset-four-causes": "RST: reset causes C0-C3: 80",
+      "wd37c65-reset-sis-clears": "RST: no cause left",
+      "wd37c65-seek-end-first": "reset poll: seek end before Ready line changes: c1 00",
+      "wd37c65-ready-change-keeps-busy": "reset poll: busy bit kept by a Ready line change"
+    },
+    "negative_note": "Every control that mutates palim_wd37c65.sv (34) was run with tools/run_tests.py --negative on the final sources and failed with the message listed. wd37c65-disk-change-polarity restores the pin level on the bit; -no-drive lets an unselected drive A reach the pin; -dchgen drives the bit with DCHGEN high; -selected-drive always takes the line of drive A. The other controls target files this change does not touch."
+  },
+  "not_run": [
+    "any FPGA fit or timing analysis",
+    "any core or BIOS using palim_wd37c65",
+    "comparison with a physical WD37C65"
+  ],
+  "physical_hardware_validated": false
+}

@@ -1,0 +1,69 @@
+{
+ "schema": "palimbit-additive-maintenance-v1",
+ "date": "2026-12-11",
+ "baseline_revision": "6c787ee",
+ "summary": "palim_mpu401_uart, the host side of a Roland MPU-401 reduced to UART mode (DATAPORT, STATPORT with DSR* and DRR*, COMPORT with $3F and $FF, the $FE acknowledge, DSR* as interrupt, MIDI OUT at 31.25 kbaud with one holding byte, optional MIDI IN), is added as a new module. It instantiates no other module and no existing module is changed, so every existing consumer is bit-identical. Simulation only: no synthesis, fit or timing run in this repository and no hardware was measured.",
+ "tracking": "MPU-401 UART mode for the M396F MiSTer core (owner decision 2026-12-11)",
+ "sources": {
+  "Roland MPU-401 Technical Reference Manual, manual version 1.5, 29 May 1985 (CPU 1.5A)": {
+   "sha256": "b576ec08d64c07dc6be93013efb9b5925432c573d6bd75223cfad47c99c68510"
+  },
+  "MMA/AMEI CA-033, MIDI 1.0 Electrical Specification Update [2014]": {
+   "sha256": "a1670586320e88a60723145e4833723157dfa29ce3fb807954d0b4c0df3fbd0a"
+  },
+  "used": "TRM: host connection and port table, STATPORT bits (p.7), ACK $FE and no ACK on the RESET that leaves UART mode (p.13), UART mode $3F (p.22), RESET $FF (p.37), programming subroutines and DSR clearing (p.57-59), UART-mode MIDI IN buffer size (p.62). CA-033: frame format and rate (p.2).",
+  "note": "None of the documents is included; they are kept local-only in the library. No emulator, other core or driver was consulted for behaviour."
+ },
+ "added": {
+  "rtl/chips/palim_mpu401_uart.sv": "2d95b8221d04170d24cbdf8c0b4759d2a0cd08e460e635012bfbc9aa8f44243b",
+  "sim/mpu401_uart_test.cpp": "5220894f3661a714a6c7dc94ea159b5dd4885827b625ccb46358b20b444255b3",
+  "docs/mpu401_uart.md": "6e662a1bd2030e5ec8c4b326982accf579a1662bdd6b3a84210faac6a2b2659e"
+ },
+ "changes": {
+  "README.md": {
+   "before_sha256": "3e67e63bf89d8dfca98ccbbd8dd1d92694c075b70478c55b12dc93e8ef68f015",
+   "after_sha256": "d9dbb7d0712367de2c76b75187d2be28dcf98c21e468db2e723751ca096f6240",
+   "reason": "palim_mpu401_uart row and link to docs/mpu401_uart.md. palim_isa_mpu401 row."
+  },
+  "NOTICE.md": {
+   "before_sha256": "256995fd9a6995775349a877f33a6ece91e59ab1be1e12fec362df89d2c50537",
+   "after_sha256": "840a1daae7826855824315366012cce10ac1e789d42354a7c7f03ae173baa72e",
+   "reason": "Sources of palim_mpu401_uart; points to this record. Sources of palim_isa_mpu401."
+  },
+  "component.json": {
+   "before_sha256": "8ab23ac1ec05e516f60137bf1121165206f9758c2f8132600a5254649c380591",
+   "after_sha256": "69ca54ae92306aaa43f0ccee26bd9ec73522e8c02bc59058437e38362b02c1a2",
+   "reason": "palim_mpu401_uart in rtl.all, new group optional_mpu401_uart; suite mpu401-uart; four new negative controls. palim_isa_mpu401 in rtl.all, new group optional_isa_mpu401."
+  },
+  "docs/interface.md": {
+   "before_sha256": "9bdc54f95f3e5c9977a81136c6a0749d6f410612ead1c1e5a1a475e783fb4d0d",
+   "after_sha256": "da93f82c3220b40c2f1995baf7542d9395aafdd60fedaa0c2d3a08f1205d971b",
+   "reason": "palim_mpu401_uart entry. palim_isa_mpu401 entry."
+  },
+  "rtl/all.f": {
+   "before_sha256": "d777cb1367bad3de8566432e86ba431c7e83b89acbeb0674b682c08b74f49146",
+   "after_sha256": "e08581dcce460f67d4851b03c6d5a9c90bae80128ec29f82112aff66c3867749",
+   "reason": "palim_mpu401_uart added. palim_isa_mpu401 added."
+  }
+ },
+ "mpu401_uart": {
+  "module": "palim_mpu401_uart: UART-mode subset of the MPU-401 host interface; parameters CLOCK_HZ, MIDI_BAUD, RX.",
+  "readings": "docs/mpu401_uart.md, tables \"Readings\" and \"Differences from the MPU-401\""
+ },
+ "tests": {
+  "verilator_version": "Verilator 5.050 2026-07-01 rev vUNKNOWN-built20260702",
+  "run": "tools/run_tests.py --suite mpu401-uart, and --negative for each of the four new controls, on the tree of this commit; tools/check_lint.py",
+  "existing_suites": "not rerun: no existing RTL, bench or test support file changed",
+  "new_suite": {
+   "mpu401-uart": {
+    "checks": 25,
+    "observation_sha256": "9c4915add34b602fce8e87895d208a6e832f43ead71d43b1e206a4c1d643a9d1"
+   }
+  },
+  "new_mutations_caught": 4,
+  "lint_clean": true
+ },
+ "physical_hardware_validated": false,
+ "merged_onto_revision": "dd02e02",
+ "merge_note": "Rebased by merge onto main dd02e02 (palim_ds1287, palim_wd37c65 TC fix): the before hashes are main at that revision, the after hashes the merged files. The same changes also carry the palim_isa_mpu401 card entries."
+}

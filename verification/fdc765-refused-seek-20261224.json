@@ -1,0 +1,61 @@
+{
+  "schema": "palimbit-additive-maintenance-v1",
+  "date": "2026-12-24",
+  "baseline_revision": "779037c",
+  "applies_after": "verification/ds1287-uip-after-set-20261224.json",
+  "summary": "palim_fdc765: a SEEK or RECALIBRATE refused because its unit is not fitted keeps its own pending status. Before, it replaced the pending status and the target cylinder of drive A. Ports and parameters are unchanged.",
+  "tracking": "palimPCPeripherals-dev issue #112",
+  "sources": {
+    "NEC uPD765A data sheet, 1982 catalog edition, p.473-474": "Each drive has its busy bit, and SENSE INTERRUPT STATUS reports the end of each SEEK or RECALIBRATE."
+  },
+  "changes": {
+    "component.json": {
+      "before_sha256": "e8764afb093b834ad444e551ef37fe7c9617534b0f612a51d0e95d147a97b62e",
+      "after_sha256": "fb8c23d0c38bf640ba1dec737f39b282e6203e4c63bf1e2f1844aa03526c3185",
+      "reason": "Two suites and a negative control; the text that fdc-busy-until-sense replaces."
+    },
+    "docs/fdc.md": {
+      "before_sha256": "299535a8a901cb564ad7f444dcfcdd9f29938d91ebac86ee902acc88bf32620e",
+      "after_sha256": "9322958361c41c5b3f2d91394371b8d60632ed8cc06680beea169d804b046071",
+      "reason": "The rule."
+    },
+    "rtl/chips/palim_fdc765.sv": {
+      "before_sha256": "a2d44fd8eb85d490c13a35d8d488d4fe3120519ce27509099bbd2bd7466933aa",
+      "after_sha256": "cd38cd8b24fc104f3b1bab62c1d7940735239e5d157ee01a6a02834f3d4c3274",
+      "reason": "A pending status for each unit that is not fitted."
+    },
+    "sim/fdc_equivalence_lab.sv": {
+      "before_sha256": "c90697c621bd999a801ceb6dbe94238e6f942ae88ef87d929ce897d3e6270306",
+      "after_sha256": "c98cd44121585513b0f83745334d6a2fbfa5967dd3a33ced7dd6894a28c8f4d4",
+      "reason": "A SEEK to an unfitted unit goes to drive A in both versions."
+    },
+    "sim/fdc_lab.sv": {
+      "before_sha256": "62779af27d424d4a863cc5a7262c41e2d7a1e4732802cc640d40ce0e2930db8a",
+      "after_sha256": "ecc3ff87568429fbb9a1f9fb4fac684ea3135154eb25ea9a4ff553da98fceaa9",
+      "reason": "Output with the number of fitted units."
+    },
+    "tools/rename_record.py": {
+      "before_sha256": "3811589aae426e7383f03d8814481a264bed3006c5cf9bf46a9f6841bd3a7d01",
+      "after_sha256": "b3cfaf2c2015a961ad147da3a5067137412a4c6e2e9363e204505aa149269163",
+      "reason": "Follows this manifest."
+    }
+  },
+  "added": {
+    "sim/fdc_refused_seek_test.cpp": "00ddfd677740abbedc06deee680d3f5992e2bd98626adfd3613b082eb578cf86"
+  },
+  "tests": {
+    "suites_passed": [
+      "every fdc suite"
+    ],
+    "negative_controls_rejected": [
+      "every fdc control"
+    ],
+    "lint": "tools/check_lint.py passed",
+    "verilator_version": "Verilator 5.050 2026-07-01 rev vUNKNOWN-built20260702"
+  },
+  "not_run": [
+    "any FPGA fit or timing analysis",
+    "comparison with physical hardware"
+  ],
+  "physical_hardware_validated": false
+}

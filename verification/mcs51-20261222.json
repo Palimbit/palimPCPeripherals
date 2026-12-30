@@ -1,0 +1,107 @@
+{
+ "schema": "palimbit-additive-maintenance-v1",
+ "date": "2026-12-22",
+ "baseline_revision": "bc68109",
+ "applies_after": "verification/dma-pair-ram-20261222.json",
+ "summary": "palim_mcs51: the Intel 8051 as a microprogrammed core with its registers and RAM in block RAM, written from the Intel MCS-51 user's manual (272383-002). Program memory outside. New module; nothing that existed changes behaviour.",
+ "changes": {
+  "component.json": {
+   "before_sha256": "c9f7cf3ed6d9dd2c5df2acaafc553122eb4d508f456017f81ed2c0b3bf7b1f5f",
+   "after_sha256": "1b683c83bfe85ae76ba5f1e82c3a0090a20b14837eb1f93edcf3597d5f170a8e",
+   "reason": "palim_mcs51.sv in the list of every module and in optional_mcs51."
+  },
+  "rtl/all.f": {
+   "before_sha256": "306261912f700831ec8320c4bc09132111e134e27e50927c3110e3611b56593c",
+   "after_sha256": "f1a14bede2cd2eedf129f9e34067fe46da6ad2a33283c7a0acc55da4034f4d89",
+   "reason": "The new file."
+  },
+  "README.md": {
+   "before_sha256": "73aa05b2eebf3ba3523f9c9c83ee8b60012b8e1b4c0558b33f2f08cd38d77766",
+   "after_sha256": "ed6c9fae05847cddfa7a373b990e09aa2972685c792a8fe44bc1acb76e31d7a3",
+   "reason": "palim_mcs51 in the table of modules and in the list of documents."
+  },
+  "tools/rename_record.py": {
+   "before_sha256": "6227ad4d1c0996eb3eb8510c74f331e57c7cb6f74f4913bc878edb9edede78fe",
+   "after_sha256": "d54a40fcd68ec60636e5f18a44688946896deb546dd9c278c25e16d4f5074915",
+   "reason": "Follows this manifest."
+  }
+ },
+ "added": {
+  "rtl/chips/palim_mcs51.sv": "7072a0a57bf987f2bf8bf3bdf4c3005693348b6f096b0c0c72a25c4d63461e16",
+  "sim/mcs51_tb.sv": "7b5d0e164368d9ca84d01b58f29310d15356e1833a328617792de3d19207f39c",
+  "sim/mcs51_reference_tb.sv": "b7281d18034592cbf41d518452ac3107f08d4d77ef6157da77a39c731a1cd9c4",
+  "sim/mcs51_card_tb.sv": "bda63769cca11ca95505830e5eb2efbc319dde8b72aaf0e285f9f863e4c51d3c",
+  "tools/mcs51_asm.py": "5f0c1fd76b9827a61620d85c61c1f04562cb782c008a273221a0b0bc9936b86f",
+  "tools/mcs51_microcode.py": "f0b18c2c979994233f04f5142a7ff2e590deab3fd27b2b132b09e2a07500ba0a",
+  "tools/mcs51_model.py": "9620c2d2a356b0b7c4878199eeaff0eae99c8e1b43b83c2d7d6e04c67d2f4cd0",
+  "tools/test_mcs51.py": "5b9930010a98e77f1adbab8ed4a7dfa8167a384c8a5d96d2e3feabdc20efb1a1",
+  "tools/test_mcs51_reference.py": "07aca03fedc0bfde87b569023652049b76002cfc602f0a1d9722b5250329b250",
+  "tools/test_mcs51_card.py": "17b85349b33e866e15145d4811d4efaec81c6552e993b63c933fda9bd32416b0",
+  "tools/fit_module.py": "cb2160a77f2a86404a2ce528986a12de721d58ff7b54e53f5fb7a894d66fa067",
+  "docs/mcs51.md": "af48dc81be8a9d8da7bf791a0d28361a5d93fa53307f0e9db4df21f87ff34143"
+ },
+ "simulation": {
+  "tool": "Icarus Verilog 13",
+  "self_check": {
+   "harness": "tools/test_mcs51.py, sim/mcs51_tb.sv, against tools/mcs51_model.py (a model of the manual)",
+   "seeds": 60,
+   "programs": 101,
+   "instructions_compared": 268417,
+   "different": 0,
+   "coverage": "256 opcodes run; both timers overflow in every mode as timer and as counter; INT0, timer 0, INT1 and timer 1 interrupts taken on both levels",
+   "serial_cases": "6 of 6: modes 1 and 3, SMOD, SM2, REN, the serial interrupt",
+   "clocks_per_machine_cycle": "48 in this run: the longest machine cycle takes 51 clocks and none is lost; 20 seeds pass with 96, 40 and 36 and fail with 32 (machine cycles lost)"
+  },
+  "negative_controls": {
+   "rtl": "44 of 44 rejected",
+   "microprogram": "40 of 40 rejected"
+  },
+  "reference": {
+   "harness": "tools/test_mcs51_reference.py, sim/mcs51_reference_tb.sv",
+   "core": "JT8051 of jtcores commit f64dbe2, not in this repository, used through its ports only",
+   "seeds": 80,
+   "programs": 161,
+   "events_compared": 32272,
+   "palim_mcs51_against_the_model": "no difference",
+   "reference_against_the_model": "no difference in the 100 programs without interrupts up to the first case listed in docs/mcs51.md; 43 of the 61 programs with interrupts differ in where an interrupt is taken"
+  },
+  "firmware": {
+   "harness": "tools/test_mcs51_card.py, sim/mcs51_card_tb.sv; the firmware and the card's mailbox are given by path and are no part of this repository",
+   "images": [
+    {
+     "name": "Sound Blaster DSP 2.02",
+     "sha256": "ca043adee25ca2414d810fe5678d1c08522ab2035b466dc5ecad072a6d133cf2",
+     "sequences": 8,
+     "events_the_same_on_both_cores": 1620
+    },
+    {
+     "name": "Sound Blaster Pro 2 DSP 3.02",
+     "sha256": "796cfa6a173b2c1db9dcb644bf655657b1447177f011586bfa59022f51343605",
+     "sequences": 8,
+     "events_the_same_on_both_cores": 675
+    }
+   ]
+  },
+  "lint": "Verilator 5.050 --lint-only -Wall, every top of rtl/all.f: clean",
+  "generated_tables": "tools/mcs51_microcode.py --check: the tables in the RTL are the generated ones, 457 of 512 words"
+ },
+ "synthesis": {
+  "tool": "Quartus Prime Lite 21.1, fit, seed 1, tools/fit_module.py",
+  "device": "Cyclone IV E EP4CE22F17C8",
+  "design": "palim_mcs51 alone, every port a virtual pin, clock constrained to 48 MHz",
+  "logic_elements": 532,
+  "combinational": 497,
+  "registers": 191,
+  "m9k": 3,
+  "memory_bits": 26624,
+  "multipliers": 0,
+  "fmax_mhz_slow_85c": 61.63,
+  "fmax_mhz_slow_0c": 65.61
+ },
+ "not_verified": [
+  "hardware",
+  "the module inside a machine: size and timing there",
+  "serial port modes 0 and 2, idle and power-down: not built",
+  "the model and the core have one author; the worked examples of the manual and the reference core are the independent checks"
+ ]
+}

@@ -1,0 +1,112 @@
+{
+  "schema": "palimbit-additive-intake-v1",
+  "date": "2026-11-20",
+  "baseline_revision": "55297b1",
+  "summary": "One floppy controller for the cores that used two drifted copies of it. The PC1640 copy is the base; READY polling with its attention interrupt and the drive motion outputs come from the PC1512 copy.",
+  "sources": {
+    "pc1640_controller": {
+      "repository": "palimPC1640-dev",
+      "revision": "80763dae9f8dc13d3b45901bb5339ad162cb2ac8",
+      "path": "rtl/system/pc1640_fdc765.sv",
+      "role": "base",
+      "sha256": "34fc909624cbe341bd7373908c015466026f77e436e2152af3972792d7d101b2"
+    },
+    "pc1512_controller": {
+      "repository": "palimPC1512-dev",
+      "revision": "362afea5bb4891c06d053505b83759609500d30f",
+      "path": "rtl/pc1512_fdc765.sv",
+      "role": "READY polling and drive motion outputs",
+      "sha256": "fb2600c2e3727793c367558ec3305727dfd032f723f16c5ca7f5bbf8ecbfd9bb"
+    },
+    "pc1640_bench": {
+      "repository": "palimPC1640-dev",
+      "revision": "80763dae9f8dc13d3b45901bb5339ad162cb2ac8",
+      "path": "sim/pc1640_fdc_test.cpp",
+      "sha256": "be07317b4bba03d82b812a94a731cb19d667ea1acea2953545014b053cd6f580"
+    },
+    "pc1640_lab": {
+      "repository": "palimPC1640-dev",
+      "revision": "80763dae9f8dc13d3b45901bb5339ad162cb2ac8",
+      "path": "sim/pc1640_fdc_lab.sv",
+      "sha256": "582e6ad5cffc5b95904bbd3042cc0ad4409283fd56b458c143c34ecaa8201098"
+    },
+    "pc1640_arguments": {
+      "repository": "palimPC1640-dev",
+      "revision": "80763dae9f8dc13d3b45901bb5339ad162cb2ac8",
+      "path": "sim/pc1640_fdc_args_test.cpp",
+      "sha256": "cae67c016f43674f8d53b76b8510102d9e4500e029f57405e86194325fb1ea08"
+    },
+    "pc1640_ten_sectors": {
+      "repository": "palimPC1640-dev",
+      "revision": "80763dae9f8dc13d3b45901bb5339ad162cb2ac8",
+      "path": "sim/pc1640_fdc_200_test.cpp",
+      "sha256": "485e7a50b1c290cd10887b1c70ab0c967bae1e7693ef3853b5acb3143e05ca06"
+    }
+  },
+  "the_PC1512_test_was_in_the_older_tree": "sim/cpu_fdc_test.cpp of the PC1512 project before its clean-up; sim/fdc_ready_test.cpp is that test plus new READY attention cases",
+  "added": {
+    "rtl/chips/palim_fdc765.sv": "356ad4ac19d56d15a5accd702ed9635d02a9519e79e8341de8ce6330abb79ee4",
+    "sim/fdc_lab.sv": "4af9cd735eef086cade763edb4fab6b1689dccec19d03fdc5c8788b2cd4fa96b",
+    "sim/fdc_test.cpp": "6f4254309e0f01f15b3ccba7ec86d2119129bc3a57399ee816f16fb7e69051e1",
+    "sim/fdc_args_test.cpp": "7e3929386c9c79b405b97301a7671c4c5cf1153b43da4bdc180d052cbfe58257",
+    "sim/fdc_ready_test.cpp": "96d8f85ca9c9f7eac3787085988a1837cfc8e4971eb90ea07465abfbc2de1ab8",
+    "sim/fdc_ten_sectors_test.cpp": "a48885f423948cce12fc672105f0dc883fab67f0825a1657ded344407ddd34f4",
+    "docs/fdc.md": "e71cc10ea072fdd0e56e43dbf8930ad0f87478c6c0f64b4a599d0f52420dd637"
+  },
+  "changes_to_the_base": [
+    "module renamed to palim_fdc765",
+    "READY polling between commands and its Sense Interrupt results (C0/C8, C1/C9)",
+    "motion_us_tick, motion_active, motion_srt and motion_started outputs",
+    "explicit 32-bit cast in the media wait comparison",
+    "commented lint waiver for the unused top bit of the seek delay"
+  ],
+  "new_test_content": [
+    "READY attention cases in fdc-ready: the inherited PC1512 test did not check them",
+    "fdc-ten-sectors builds its 200 KiB image itself instead of reading a file"
+  ],
+  "tests": {
+    "all_suites_passed": true,
+    "suites": 20,
+    "negative_controls_detected": {
+      "fdc-seek-factor": true,
+      "fdc-ten-sectors": true,
+      "fdc-ready-attention": true
+    },
+    "lint_clean": true,
+    "verilator_version": "Verilator 5.050 2026-07-01 rev vUNKNOWN-built20260702"
+  },
+  "not_run": [
+    "Quartus synthesis or fit of this module",
+    "either core with this module in place",
+    "the PC1640 compaction equivalence study and the PC1512 drive sound and pair tests"
+  ],
+  "license": "GPL-3.0-or-later, rtzor (Palimbit). The private working files carried a placeholder MIT header that was never a distribution license.",
+  "applies_after": "verification/maintenance-20261119.json",
+  "changes": {
+    "README.md": {
+      "before_sha256": "059615a0ca7a788257950fc64f09bb123bfc079915789df26dd95e1001387add",
+      "after_sha256": "43f337912fec8a549e492fe92dbc539f0a9876ea0d2b32bb1bbf83136518447a",
+      "reason": "The floppy controller in the module table and the count of negative controls."
+    },
+    "NOTICE.md": {
+      "before_sha256": "719cbfa483320accb9e1e2b8fc36bd06cd055347fa14568e511eed35247e6803",
+      "after_sha256": "890bd2c0ee5e2f00481034ea12e7ea0dcec5ebfec3f8f620d95bd8e0d35c56b0",
+      "reason": "Where the floppy controller comes from."
+    },
+    "tools/rename_record.py": {
+      "before_sha256": "1e8dfa11d8480e8c9e673721f8dddeb06de8921fe006f7dd87112ec557327963",
+      "after_sha256": "76cbc518deea48513a86464f98024c1bb80aa2d58867c505d8e45b6551bfb9be",
+      "reason": "This record added to the list of later records."
+    },
+    "component.json": {
+      "before_sha256": "ce956b4778c1fd070e0b5fbefd1485b53a35dc1c9690e573b4480a8ecd3e18ec",
+      "after_sha256": "4867f5146c6d609f079c7f63ebfa153449db48aee0a21b1130673f59d95f7656",
+      "reason": "Floppy controller module, tests and negative controls."
+    },
+    "rtl/all.f": {
+      "before_sha256": "f2ac2f24474e235a5d9e8baa4e1cda1aa1d63a6e64865fe4836568f6c5522dba",
+      "after_sha256": "dcbe91831b0c17f0a4fc68333c7dc0d8b0d9774c298f6a5c42536955c1f4a453",
+      "reason": "Floppy controller added."
+    }
+  }
+}

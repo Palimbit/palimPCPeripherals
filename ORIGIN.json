@@ -1,0 +1,132 @@
+{
+  "schema": "palimbit-common-peripherals-origin-v1",
+  "date": "2026-11-11",
+  "consumers": {
+    "pc1512-z8086-evaluation": {
+      "branch": "research/amstrad-pc1512-z8086-evaluation",
+      "base_HEAD": "243bd0595fef8059de13aa4de94993300702a27d",
+      "working_snapshot": true
+    },
+    "pc1640-fpga": {
+      "branch": "research/amstrad-pc1640",
+      "base_HEAD": "9a7bc330cf08a8a0bd1c2f55dbdfa994bec6cf98",
+      "working_snapshot": true
+    }
+  },
+  "modules": {
+    "pc1512_pic8259": {
+      "path": "rtl/chips/palim_pic8259.sv",
+      "module": "palim_pic8259",
+      "original_PC1512_sha256": "ba6164d53fd9c25d96921781d07b96ffc4062521655aa1b2bf87a5d37a3911c3",
+      "original_PC1640_sha256": "ba6164d53fd9c25d96921781d07b96ffc4062521655aa1b2bf87a5d37a3911c3",
+      "shared_sha256": "7fbc66ce3907c917a1c65b184c596a6393bb9c733298b20e88ed92db19bf9b9a",
+      "transform": "Module name, SPDX distribution header and LF only"
+    },
+    "pc1512_dma8237": {
+      "path": "rtl/chips/palim_dma8237.sv",
+      "module": "palim_dma8237",
+      "original_PC1512_sha256": "b981cc4564da93f5ebd53857c8975bcab97dc127db168052dfe3b36c68322341",
+      "original_PC1640_sha256": "b981cc4564da93f5ebd53857c8975bcab97dc127db168052dfe3b36c68322341",
+      "shared_sha256": "7b7aeb502ed128007c81af64a3dd24316d4cb550226cb56a3777f53febb18dd7",
+      "transform": "Module name, SPDX distribution header and LF only"
+    },
+    "pc1512_uart8250": {
+      "path": "rtl/chips/palim_uart8250.sv",
+      "module": "palim_uart8250",
+      "original_PC1512_sha256": "5de8d1f771aa868e5058897a180f094f80dca3ba2ef95004df02dedcbaa41cab",
+      "original_PC1640_sha256": "5de8d1f771aa868e5058897a180f094f80dca3ba2ef95004df02dedcbaa41cab",
+      "shared_sha256": "720dfa71736e3c6f7f858de7b65dd57d1fa2f767a632a2b4d698fd1e15756103",
+      "transform": "Module name, SPDX distribution header and LF only"
+    },
+    "pc1512_uart_clock": {
+      "path": "rtl/chips/palim_uart_clock48.sv",
+      "module": "palim_uart_clock48",
+      "original_PC1512_sha256": "d3cd7fb3d8dfd41daeebdb5e1cd4477883b14be594d93412b3a8c8e9e032f7bd",
+      "original_PC1640_sha256": "d3cd7fb3d8dfd41daeebdb5e1cd4477883b14be594d93412b3a8c8e9e032f7bd",
+      "shared_sha256": "785f60b68fbb30089d8ccde5a46aabc97d5cd6d8e0e3b7ea1c2cff8ffd1364a6",
+      "transform": "Module name, SPDX distribution header and LF only"
+    },
+    "pc1512_keyboard": {
+      "path": "rtl/amstrad/amstrad_xt_keyboard.sv",
+      "module": "amstrad_xt_keyboard",
+      "original_PC1512_sha256": "66d9a1afd5b296c74bd1f645e744c4b0bb6b8d7b7d1184db48a1581fd576eb24",
+      "original_PC1640_sha256": "66d9a1afd5b296c74bd1f645e744c4b0bb6b8d7b7d1184db48a1581fd576eb24",
+      "shared_sha256": "657addd20f436bbe7f909ac63ca75ad1a84ba70be37bf471f3a06896c5efebbf",
+      "transform": "Module name, SPDX distribution header and LF only"
+    },
+    "pc1512_keyboard_rx": {
+      "path": "rtl/amstrad/amstrad_xt_keyboard_rx.sv",
+      "module": "amstrad_xt_keyboard_rx",
+      "original_PC1512_sha256": "2235efafc367c51a55b1e82ad70a59bafa8306171938a54ed9306c2d3dedbd0f",
+      "original_PC1640_sha256": "2235efafc367c51a55b1e82ad70a59bafa8306171938a54ed9306c2d3dedbd0f",
+      "shared_sha256": "0a8b10767f03f96c3c17bd38a997acf0318443b43ae60ccf81af6c3112d3c7f8",
+      "transform": "Module name, SPDX distribution header and LF only"
+    },
+    "pc1512_mouse": {
+      "path": "rtl/amstrad/amstrad_xt_mouse.sv",
+      "module": "amstrad_xt_mouse",
+      "original_PC1512_sha256": "b5a0b5935902b6040ddbbfdd7fe3fa987c048c1da45ce5fd79e5e3c73d50aa6d",
+      "original_PC1640_sha256": "b5a0b5935902b6040ddbbfdd7fe3fa987c048c1da45ce5fd79e5e3c73d50aa6d",
+      "shared_sha256": "7c473bbb5cbb474222ab461cf108f49bb69e999925266005d162132dbf973d00",
+      "transform": "Module name, SPDX distribution header and LF only"
+    }
+  },
+  "original_license": "Placeholder MIT header in the private PC1512/PC1640 working files, never chosen by the owner and never distributed",
+  "distribution_license": "GPL-3.0-or-later only, set by the owner on 2026-11-19 (verification/rename-20261119.json); the placeholder MIT text was removed then and is not shipped",
+  "runtime_logic_changed": false,
+  "firmware_included": false,
+  "test_fixture": {
+    "path": "sim/fixtures/pc1512_system_control.sv",
+    "license": "GPL-3.0-or-later (placeholder MIT header until 2026-11-19)",
+    "role": "Historical PC1512 control ports only for the keyboard test; not reusable runtime RTL"
+  },
+  "tests": {
+    "sim\\cpu_pic_lab.sv": "fa1c4eb9cf7eae38c260913b77ed7643a41dc3747ca59a53b3c3ff7174a1c16c",
+    "sim\\cpu_pic_test.cpp": "444a4f27718397f254768b583e50da53bcea0e8c5f82ff6242640427d870aca9",
+    "sim\\cpu_uart_lab.sv": "07ee3e064e2964a9e2f8eebccaae0d4404efdf25a1e53b3677355e6349dc4e7f",
+    "sim\\cpu_uart_test.cpp": "12973015d433c26aba11d764c75426e8008cf9af5edafe5684eabf99e498bbee",
+    "sim\\cpu_keyboard_lab.sv": "b7847ff8d77bf8ccbdaff04cf9837344291d00569d999d9501f980fbda1822f6",
+    "sim\\cpu_keyboard_test.cpp": "64a8769d695e25574cba7b74579617700d5d65dced121964f55fe2a9904f6ce7",
+    "sim\\cpu_mouse_lab.sv": "9e20670742c3c9613215f16e81741ca0f9a93f613ee62182365ad727aaebafbd",
+    "sim\\cpu_mouse_test.cpp": "bb6572abc5bc5ff0ef4413a2b526ff46755ca9f8864972e15226ec0212e160cf",
+    "sim\\cpu_dma_test.cpp": "c6b0ee786fa34ef61401807838a4df669c33288df6cc7e4fb6451e056e37abc4"
+  },
+  "launcher": {
+    "source": "Palimbit/palimDriveSound",
+    "revision": "34b4a10dba01745fd8317555fa45eb589b5216d5",
+    "license": "GPL-3.0-or-later (placeholder MIT header at the recorded revision, replaced on 2026-11-19)",
+    "change": "Support explicit test-only RTL fixtures"
+  },
+  "additions_20261112": {
+    "component": "optional 8253 PIT",
+    "source_worktree": "pc1512-z8086-evaluation",
+    "base_HEAD": "243bd0595fef8059de13aa4de94993300702a27d",
+    "working_snapshot": true,
+    "optimized_arithmetic_study_revision": "2f42e4e963c384d08f7ef00625a69c8837e8436b",
+    "runtime_logic_changed": false,
+    "sources": [
+      {
+        "source": "rtl/system/pc1512_pit_channel.sv",
+        "source_sha256": "27606a5f16039e1fa0d271c2dccf2039f12aebade82550e5ea8aefbc5415e49b",
+        "shared": "rtl/chips/palim_pit_channel.sv",
+        "shared_sha256": "5bfbbd94aed0c08e1e0d181c966f65d5d7168eeba1d18b8e993f26f106129e6f",
+        "transform": "Identifier substitution only; reversible compatibility names",
+        "license": "GPL-3.0-or-later (placeholder MIT header until 2026-11-19)"
+      },
+      {
+        "source": "rtl/system/pc1512_pit8253.sv",
+        "source_sha256": "2da6678e0b88e8d9fd2215d4acf5689d7ca4db58aad9d762c9979528840e1e96",
+        "shared": "rtl/chips/palim_pit8253.sv",
+        "shared_sha256": "4210957446728c206515ff81b8cd1d497c698ec5363175976818ddc6ef20bd98",
+        "transform": "Identifier substitution only; reversible compatibility names",
+        "license": "GPL-3.0-or-later (placeholder MIT header until 2026-11-19)"
+      }
+    ],
+    "tests": {
+      "sim/cpu_pit_lab.sv": "a8f0e36ac3fb63ae2bf59c1e0d4f454e6187d7a158c8f20b9bdfb9dbab65c7a7",
+      "sim/cpu_pit_test.cpp": "8c041b00cdf854b0ff8c7bdecdc2cd5d25616f4fccd0c60274d1448e32f956c8"
+    },
+    "license": "GPL-3.0-or-later; the placeholder MIT header of the private source was replaced on 2026-11-19",
+    "consumer_seed": "Quartus placement seed belongs to each parent, not to this IP"
+  }
+}

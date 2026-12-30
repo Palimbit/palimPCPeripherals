@@ -1,0 +1,54 @@
+{
+  "schema": "palimbit-additive-maintenance-v1",
+  "date": "2026-11-20",
+  "baseline_revision": "fd144b0",
+  "applies_after": "verification/fdc-intake-20261120.json",
+  "summary": "Drive A of the floppy controller can be an 80-cylinder drive (3.5 inch, 720 KiB), as in the Amstrad PC2086. With the default of 40 the module is unchanged for existing users.",
+  "added": {
+    "sim/fdc_80_cylinders_test.cpp": "17caeece03ca89354ff7ee6f4dd00d9bd20bf2e8e5b0910f0c85cec9094630bf"
+  },
+  "changes": {
+    "README.md": {
+      "before_sha256": "43f337912fec8a549e492fe92dbc539f0a9876ea0d2b32bb1bbf83136518447a",
+      "after_sha256": "bee810ce7b6492fdf6755d371225b317761550e8dc4bfd4dfab17a559f837dc8",
+      "reason": "Count of negative controls."
+    },
+    "component.json": {
+      "before_sha256": "4867f5146c6d609f079c7f63ebfa153449db48aee0a21b1130673f59d95f7656",
+      "after_sha256": "300a7c2ba079ae5588c9dacadb27d6ed64895006cf565a488522be537a14c74c",
+      "reason": "New suite fdc-80-cylinders and its negative control."
+    },
+    "tools/rename_record.py": {
+      "before_sha256": "76cbc518deea48513a86464f98024c1bb80aa2d58867c505d8e45b6551bfb9be",
+      "after_sha256": "81f8dee14c8b7b94d517c610812f0a1db80d3a2e3cb95f265115e2ca7e7458f5",
+      "reason": "This record added to the list of later records."
+    }
+  },
+  "other_changes": {
+    "rtl/chips/palim_fdc765.sv": {
+      "before_sha256": "356ad4ac19d56d15a5accd702ed9635d02a9519e79e8341de8ce6330abb79ee4",
+      "after_sha256": "1e67bf5e92bc29c07c1c25b764ac233deeff1f691101edc1a095ce77adacd841",
+      "reason": "Parameter A_CYLINDERS (default 40): the last cylinder and the seek limit of drive A come from it."
+    },
+    "sim/fdc_lab.sv": {
+      "before_sha256": "4af9cd735eef086cade763edb4fab6b1689dccec19d03fdc5c8788b2cd4fa96b",
+      "after_sha256": "34325e2b7266a29ab345ae4963698a5efdbc5c2253617d525a8a49fe53c33ec9",
+      "reason": "Passes A_CYLINDERS through."
+    },
+    "docs/fdc.md": {
+      "before_sha256": "e71cc10ea072fdd0e56e43dbf8930ad0f87478c6c0f64b4a599d0f52420dd637",
+      "after_sha256": "cf7da1a9f84e5a9feab27a1eacca3f489566e03da0961513c0f9af501947b8bc",
+      "reason": "Describes the parameter and the new suite."
+    }
+  },
+  "tests": {
+    "all_suites_passed": true,
+    "suites": 21,
+    "negative_control_fdc-80-cylinders_detected": true,
+    "lint_clean": true
+  },
+  "not_run": [
+    "Quartus synthesis or fit",
+    "any core with A_CYLINDERS=80"
+  ]
+}

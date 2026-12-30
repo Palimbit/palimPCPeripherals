@@ -1,0 +1,53 @@
+{
+  "schema": "palimbit-additive-maintenance-v1",
+  "date": "2026-11-19",
+  "baseline_revision": "f158f75",
+  "applies_after": "verification/rename-20261119.json",
+  "original_intake_records_unchanged": true,
+  "summary": "Verilator -Wall lint of every synthesizable module is clean. Checked by all test suites, including the UART equivalence suite against the frozen earlier versions, and by every negative control.",
+  "added": {
+    "tools/check_lint.py": "25c2cd205ca6e5a45d006dc6a68cd44ea090a8a86259e7b9fc206a0072be709a"
+  },
+  "changes": {
+    "rtl/chips/palim_pic8259.sv": {
+      "before_sha256": "7fbc66ce3907c917a1c65b184c596a6393bb9c733298b20e88ed92db19bf9b9a",
+      "after_sha256": "8ac7b6e0e11b596acfdb4bf4e9c4dd9d09f46496df1e55e32ba58a5ca697facf",
+      "reason": "Priority scan indices are three-bit values instead of masked integers."
+    },
+    "rtl/chips/palim_dma8237.sv": {
+      "before_sha256": "7b7aeb502ed128007c81af64a3dd24316d4cb550226cb56a3777f53febb18dd7",
+      "after_sha256": "256957990bf7f605eed038ec2d567e362683ac054fc53e1e9680cacae914f44e",
+      "reason": "Priority start and register index are sized wires; no blocking assignment in the clocked block. Waiver for the port name abort."
+    },
+    "rtl/chips/palim_uart8250.sv": {
+      "before_sha256": "406b165dcb22ad327b7782a3d961395523c59e695c07bd959287a9b842be2a4c",
+      "after_sha256": "faeb4f43054250e90f8f825e4a6388d81d1f81358421089406677975633df30e",
+      "reason": "Explicit widths in the break-length and stop-time expressions; unused captured format bits and an unused wire removed. Waiver for the four power-up-only registers."
+    },
+    "rtl/amstrad/palim_amstrad_xt_keyboard_rx.sv": {
+      "before_sha256": "326ece7daaa69285b446833377f8a3e356288703413f86f979b4a8d61322d049",
+      "after_sha256": "2e0ce3fd37749e4917329f520ae47077772dcda37326f7781de73e51510a7deb",
+      "reason": "Shift register is seven bits; the eighth was never read."
+    },
+    "rtl/chips/palim_pit8253.sv": {
+      "before_sha256": "4c16c42e068ad11ecdcc72118b4e55ad0a3874e631dcd3fce0bca8dc78aadfd3",
+      "after_sha256": "a1a0db4c5528ba1347db49676e7a7a91a455b3587d2750e5e1ec063f8a9a86df",
+      "reason": "Waiver for the per-channel count that this top does not read."
+    },
+    "rtl/chips/palim_fdc765_seek_delay.sv": {
+      "before_sha256": "6df58ca70151c1795eb5d3162a4b9f94a5d08599c0353b68bf9ad38e2d47b1c0",
+      "after_sha256": "5119d0edfcbd98a73163f640bde97fa31da6d7e0eeb54be71e8176fcb2a25296",
+      "reason": "Function arguments no longer shadow the port names."
+    },
+    "README.md": {
+      "before_sha256": "a8e40ddddf61f5f84b49f946178554ad5c78bff3feb9e58d30013445ede949c3",
+      "after_sha256": "059615a0ca7a788257950fc64f09bb123bfc079915789df26dd95e1001387add",
+      "reason": "Documents tools/check_lint.py. States what the clock chip model covers, as checked against its source and tests."
+    },
+    "tools/rename_record.py": {
+      "before_sha256": "f10e9d5c3d75bd8954206343e06aa0c7a023a3aeeeafb5a020afdf9aeebfdf8d",
+      "after_sha256": "1e8dfa11d8480e8c9e673721f8dddeb06de8921fe006f7dd87112ec557327963",
+      "reason": "Follows later maintenance manifests."
+    }
+  }
+}

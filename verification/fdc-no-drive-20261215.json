@@ -1,0 +1,134 @@
+{
+ "schema": "palimbit-additive-maintenance-v1",
+ "date": "2026-12-15",
+ "baseline_revision": "7a45412",
+ "applies_after": "verification/fdc-fast-20261214.json",
+ "tracking": "Palimbit/palimPCPeripherals-dev#89",
+ "summary": "palim_fdc765 gets an input no_drive (bit 0 drive A, bit 1 drive B; 1 = no drive on the cable). It drives the core's ext_no_track0 without enabling the extended geometry: TRACK 00 of that unit never becomes active, so RECALIBRATE issues 77 step pulses and ends with SE and EC (ST0 70h plus the unit) and SENSE DRIVE STATUS shows TRACK 0 clear. palim_fdc765_core: ext_no_track0 no longer needs ext_geometry, and without a tracked head (RECAL_STEPS 0) a RECALIBRATE without TRACK 00 gives up after 77 steps instead of 255. With no_drive at 0 (also when unconnected) nothing changes, as the equivalence suites show. Simulation only.",
+ "sources": {
+  "IBM Personal Computer Hardware Reference Library, Technical Reference, Options and Adapters Volume 2, Revised Edition (April 1984)": {
+   "sha256": "b5bf24ea3e63082d5c637db8b08469c6d4929b4b9f6b7b24c7a211338b42a15f"
+  },
+  "used": "5-1/4 Inch Diskette Drive Adapter section, Command Status Register 0 table, printed page 'Diskette Adapter 14' (PDF page 283): EC is set 'if the track 0 signal fails to occur after 77 step pulses (recalibrate command)'. The Personal Computer AT Fixed Disk and Diskette Drive Adapter section of the same volume repeats it (printed page 32, PDF page 385). The adapter's controller is the uPD765.",
+  "note": "No NEC uPD765A data sheet is in the library (both recorded acquisitions failed), so the 77-step limit is cited from IBM's description of the chip. The document is not included; it is kept local-only in the library. No emulator, other core or driver was consulted."
+ },
+ "changes": {
+  "rtl/chips/palim_fdc765.sv": {
+   "before_sha256": "0e3620d9209851604776d57b1d6828385c0c7d2f9b4900ab15191e3c7a45aae9",
+   "after_sha256": "20bfbd45f3d2469d25e71910a2985d9f0769f1ed111fd5c5c7d82ecb39a0bc69",
+   "reason": "palim_fdc765: input [1:0] no_drive wired to ext_no_track0. palim_fdc765_core: unit_no_track0 no longer gated by ext_geometry; RECAL_LIMIT is 77 instead of 255 when RECAL_STEPS is 0 (it is used only when TRACK 00 is missing in that case). Comments for the new input and extension."
+  },
+  "sim/fdc_lab.sv": {
+   "before_sha256": "0db5cbbc99b90bf3fa050c907abb20476313fbdf0761b8a0e4598229e1b62bf8",
+   "after_sha256": "a8c09495e19325abd8598cf70df3ed4cd0cbe15e1bd4689f28b1c27630c1625a",
+   "reason": "Port no_drive for the .* connection; the existing tests leave it at 0."
+  },
+  "sim/fdc_equivalence_lab.sv": {
+   "before_sha256": "971592190c5a523c1f4087400b6709bed60b95727a9bfc570bf04e9d7a80060f",
+   "after_sha256": "72905ca598a59ff02f9a31e142aee607ee2ebb908bd58b5ad519e640f62fd73b",
+   "reason": "no_drive tied to 0 inside the lab, so the equivalence suites prove that no_drive=0 is the previous module cycle for cycle."
+  },
+  "component.json": {
+   "before_sha256": "b99f3d00365c34dd97c07e8251cbe459434141f54d6ffd2b789e7951c2a3e002",
+   "after_sha256": "478c8a378d2107a417be75bb027733a0cafaeecbc6cd86b26bd37d099a26fc1a",
+   "reason": "Suite fdc-no-drive; negative controls fdc-no-drive-wrapper, fdc-no-drive-geometry-gate and fdc-no-drive-77-steps."
+  },
+  "docs/fdc.md": {
+   "before_sha256": "e9bb93925c68693bc32854ffa8017af43bb153679ab754c6b4d7f24e3e4ed3cb",
+   "after_sha256": "9978cec00466de400a7d17c76c92bc211cbfa2c04c035d0dfce92bf35d62d643",
+   "reason": "The no_drive port, the core note and the fdc-no-drive suite; the 77-step source."
+  },
+  "sim/fdc_no_drive_test.cpp": {
+   "before_sha256": null,
+   "after_sha256": "ec5afb933b65f5b7862dce7c158c1fb3c62c937d19f6d16a9ef52dfab64e29dd",
+   "reason": "New (ENABLE_B=1, SRT Fh, 2 ms steps): drive B missing: RECALIBRATE ends with ST0 71h, PCN 0, after exactly 77 step times (fast: at once), twice; SENSE DRIVE STATUS 21h (TRACK 0 clear); SEEK to 10 ends with 21h; drive A next to it normal (ST0 20h, ST3 30h). Both drives fitted: SEEK B 5 then RECALIBRATE ST0 21h after 5 step times, ST3 31h. Drive A missing: ST0 70h after 77 step times, ST3 20h; drive B normal."
+  },
+  "tools/rename_record.py": {
+   "before_sha256": "2c7d388b7c6468d1caaa9408851a3c028b642e39191959e27fe2fb02a7d06858",
+   "after_sha256": "57a82bab1145587816dab5a85935fb987a4d1a2711d0dbd34d9a20aca519b017",
+   "reason": "The hash chain also follows this record. Its before hash is the file at 7a45412: the merge 02cbecd added mpu401-uart-20261211.json to the list after fdc-fast-20261214.json recorded f7f0baf2...; the chain does not follow this file, so check_release.py was not affected."
+  }
+ },
+ "tests": {
+  "suites_passed": [
+   "fdc-no-drive",
+   "fdc",
+   "fdc-args",
+   "fdc-ready",
+   "fdc-fast",
+   "fdc-ten-sectors",
+   "fdc-80-cylinders",
+   "fdc-seek-delay",
+   "fdc-equivalence-b",
+   "fdc-equivalence-split-b80"
+  ],
+  "negative_controls_rejected": [
+   "fdc-no-drive-wrapper",
+   "fdc-no-drive-geometry-gate",
+   "fdc-no-drive-77-steps",
+   "fdc-equivalence-tie-off",
+   "fdc-fast-step-time",
+   "fdc-ready-attention"
+  ],
+  "lint": "tools/check_lint.py passed",
+  "verilator_version": "Verilator 5.050 2026-07-01 rev vUNKNOWN-built20260702",
+  "fdc_no_drive_clocks_48MHz": {
+   "absent B RECALIBRATE B": {
+    "clocks": 7392025,
+    "st0": "71h",
+    "pcn": 0,
+    "st3": "21h"
+   },
+   "absent B RECALIBRATE A": {
+    "clocks": 32,
+    "st0": "20h",
+    "pcn": 0,
+    "st3": "30h"
+   },
+   "absent B fast RECALIBRATE B": {
+    "clocks": 25,
+    "st0": "71h",
+    "pcn": 0,
+    "st3": "21h"
+   },
+   "absent B fast RECALIBRATE A": {
+    "clocks": 32,
+    "st0": "20h",
+    "pcn": 0,
+    "st3": "30h"
+   },
+   "present B RECALIBRATE B from 5": {
+    "clocks": 480032,
+    "st0": "21h",
+    "pcn": 0,
+    "st3": "31h"
+   },
+   "present B RECALIBRATE A": {
+    "clocks": 32,
+    "st0": "20h",
+    "pcn": 0,
+    "st3": "30h"
+   },
+   "absent A RECALIBRATE A": {
+    "clocks": 7392025,
+    "st0": "70h",
+    "pcn": 0,
+    "st3": "20h"
+   },
+   "absent A RECALIBRATE B": {
+    "clocks": 32,
+    "st0": "21h",
+    "pcn": 0,
+    "st3": "31h"
+   }
+  },
+  "note": "77 steps at SRT Fh (2 ms at 250 kbit/s) are 154 ms = 7,392,000 clocks; the RECALIBRATE took 7,392,025 from its first command byte to the interrupt. The other six equivalence configurations were not rerun: the two run cover drive B with 40 and 80 cylinders against both frozen references.",
+  "release_check": "tools/check_release.py passed"
+ },
+ "not_run": [
+  "the suites of the other modules (untouched)",
+  "a component-level Quartus fit (one gate input on two existing wires; the PC2086 MiSTer build carries it)",
+  "comparison with a physical uPD765A"
+ ],
+ "physical_hardware_validated": false
+}

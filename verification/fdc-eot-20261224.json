@@ -1,0 +1,59 @@
+{
+  "schema": "palimbit-additive-maintenance-v1",
+  "date": "2026-12-24",
+  "baseline_revision": "851b836",
+  "applies_after": "verification/at-pic-compact-poll-20261224.json",
+  "summary": "palim_fdc765: a transfer ends after the sector whose number is equal to EOT, so an EOT lower than R no longer refuses the command: it runs until TC or a missing sector. READ A TRACK with EOT lower than R is still refused. Nothing changes with EOT equal to or above R. Ports and parameters are unchanged.",
+  "tracking": "palimPCPeripherals-dev issue #125",
+  "sources": {
+    "NEC uPD765A data sheet, 1982 catalog edition, p.467": "EOT: the transfer stops after the sector whose number is equal to EOT.",
+    "NEC uPD765A data sheet, 1982 catalog edition, p.470-473": "Missing sector, Table 2 with the result ID, READ A TRACK, and SCAN with STP = 2."
+  },
+  "changes": {
+    "component.json": {
+      "before_sha256": "c3e1c193b5ad45902c653743fbfabe8b1ce5a8833b1eb9273eec033a44dcfd59",
+      "after_sha256": "4cbd7e2c9240bec5254b0852557da5a3979dd216d0c9342e47a654460738953c",
+      "reason": "Two suites and five negative controls."
+    },
+    "docs/fdc.md": {
+      "before_sha256": "9322958361c41c5b3f2d91394371b8d60632ed8cc06680beea169d804b046071",
+      "after_sha256": "3150082e780f05e270deb5433b48b5de15348a05dd707916592a706b2ce08b16",
+      "reason": "The rule and its readings."
+    },
+    "rtl/chips/palim_fdc765.sv": {
+      "before_sha256": "cd38cd8b24fc104f3b1bab62c1d7940735239e5d157ee01a6a02834f3d4c3274",
+      "after_sha256": "3554677d8ef49522ceb99ab83ae3e8a8bd67febed94e8174efc2faca7d414a4c",
+      "reason": "A transfer ends after the sector equal to EOT; an EOT lower than R is accepted."
+    },
+    "sim/fdc_equivalence_lab.sv": {
+      "before_sha256": "c98cd44121585513b0f83745334d6a2fbfa5967dd3a33ced7dd6894a28c8f4d4",
+      "after_sha256": "ffee646e7f39e54f7fc882b842079734e3f3d5a9301d02ca935d102d510d0b61",
+      "reason": "An EOT lower than R reaches both versions as R."
+    },
+    "tools/rename_record.py": {
+      "before_sha256": "0f1fa81c6c4875a9b6a2509450d6ec9042e9534f95f7d85a751ee838ed2af195",
+      "after_sha256": "0564543dfa279083ac306bd908b6d0967e9a91908bd7129bdd8d1e3103931453",
+      "reason": "Follows this manifest."
+    }
+  },
+  "added": {
+    "sim/fdc_eot_test.cpp": "ea4134edde096936f32d1a3dfd5e7869038f577a02de04d3b15f258fb98be8d5"
+  },
+  "tests": {
+    "suites_passed": [
+      "every fdc suite"
+    ],
+    "negative_controls_rejected": [
+      "every fdc control"
+    ],
+    "lint": "tools/check_lint.py passed",
+    "icarus": "tools/check_icarus.py passed",
+    "fails_without_the_fix": "fdc-eot and fdc-eot-b on 851b836: the first read with EOT = 0 ends after 0 bytes",
+    "verilator_version": "Verilator 5.050 2026-07-01 rev vUNKNOWN-built20260702"
+  },
+  "not_run": [
+    "any FPGA fit or timing analysis",
+    "comparison with physical hardware"
+  ],
+  "physical_hardware_validated": false
+}

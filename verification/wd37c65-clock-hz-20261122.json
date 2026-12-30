@@ -1,0 +1,1099 @@
+{
+  "schema": "palimbit-additive-maintenance-v1",
+  "date": "2026-11-22",
+  "baseline_revision": "757694d",
+  "applies_after": "verification/wd37c65-20261121.json",
+  "summary": "palim_wd37c65 gets a CLOCK_HZ parameter (default 48 MHz) so a core can run it at another clock with the data sheet timings: at a multiple of 6 MHz the timers count clocks as before, at any other clock of 16 MHz or more a phase accumulator gives the chip clock (32 times the data rate) as a clock enable, exact on average. With the defaults palim_wd37c65 and palim_fdc765 are proven cycle-equivalent to their files at 757694d, and the 26 existing suites give byte-identical observations. Simulation only.",
+  "sources": {
+    "WD37C65/A/B data sheet": {
+      "url": "https://bitsavers.mirrorservice.org/components/westernDigital/_dataSheets/WD37C65.pdf",
+      "sha256": "31f533a9bb004ae52639ee2137b8637f72e44249f27dd1ccd4edd43773dcf94a"
+    },
+    "WD37C65C, 1991 databook ch. 31": {
+      "url": "https://bitsavers.mirrorservice.org/components/westernDigital/_dataBooks/1991_SystemLogic_Imaging_Storage/31_WD37C65C.pdf",
+      "sha256": "9239289cba87b2dbf37cdfe925a78339c98a6bf8e82b180f0a338bb69bc31c44"
+    },
+    "used": "Clock data rate (C p.31-25, Table 13: chip clock 32x, MCLK 8x the MFM rate), SRT/HUT/HLT scaling with the clock (C p.31-40), control register (C p.31-10, Table 1), the 13 us MFM service limit (C p.31-36), overrun and missing address mark flags (C p.31-15, p.31-35).",
+    "note": "The data sheets are not included in the repository. No other emulator or core was consulted."
+  },
+  "reference_copy": {
+    "sim/reference/palim_fdc765_split_previous.sv": {
+      "from": "rtl/chips/palim_fdc765.sv at the baseline revision",
+      "from_sha256": "2177089fb604a0dd14e18f4ebb33c02dbf0c2631487d10851d16df6840f9721f",
+      "change": "modules palim_fdc765 and palim_fdc765_core renamed to palim_fdc765_split_previous and palim_fdc765_core_previous (also where the comments name them) and a two-line comment added after the license line"
+    },
+    "sim/reference/palim_wd37c65_previous.sv": {
+      "from": "rtl/chips/palim_wd37c65.sv at the baseline revision",
+      "from_sha256": "0f52a08956ac7e03a3b878b47cde18a166126dc7541033fbc23cfab733a27dd9",
+      "change": "module renamed to palim_wd37c65_previous and its core to palim_fdc765_core_previous (also where the comments name them) and a two-line comment added after the license line"
+    }
+  },
+  "added": {
+    "sim/reference/palim_fdc765_split_previous.sv": "77574079112ee2fffe234f9a89b5dd3b89b5912218b36837a15157364cc04611",
+    "sim/reference/palim_wd37c65_previous.sv": "2c79457288496b34d89be751aa2620812f94971502fb65a48cc6bc13c7d62aa4",
+    "sim/wd37c65_equivalence_lab.sv": "47bbe82f46ae732b19c013d7286e06de1217735087d0e18c8f03d24f2e75b9d5",
+    "sim/wd37c65_equivalence_test.cpp": "60c15218905baf58576b304a4182bbb03d1ab358abe5e56384157479652fb092",
+    "sim/wd37c65_clock_lab.sv": "373f18ad1b2bbef59841c8dd42d5323539c1d0700f8c92cca8fbeb703738f247",
+    "sim/wd37c65_clock_test.cpp": "81c4f261e0d83aa22a188ff5b14426786c4aa8451ea0a8a1f56199d7ff0de4f6"
+  },
+  "changes": {
+    "README.md": {
+      "before_sha256": "8d3e205a41f97662bb42546abe95742fb435ad8ba019af58766fe5a97da20a8e",
+      "after_sha256": "3c6aec381f78c9db74639013015e6ba4649b53ce456d3695edf2c398cfd3bd15",
+      "reason": "palim_wd37c65 row and the clock note: CLOCK_HZ; thirty-one negative controls."
+    },
+    "NOTICE.md": {
+      "before_sha256": "c719750de5f23f3698c9585417810e3ae16dc9e33be325065c6c37e1786bf700",
+      "after_sha256": "04a6fc53dd34ec201f276f84c98df979fa7c85f11a8348b74e0f4c2f03d3cc95",
+      "reason": "Points to this record."
+    },
+    "component.json": {
+      "before_sha256": "630b5e76a890b1dd7cf744b80b47f83cfc6e0aaa3fa486b7c8d5608077b7afa9",
+      "after_sha256": "49b0cd10b07487a317e382f632af968d498a1c7097b3d0d19b4b3e36794f638c",
+      "reason": "Test support files; suites fdc-equivalence-split(-b,-80,-b80), wd37c65-equivalence(-short), wd37c65-clock-48/-28/-50; wd37c65-rate follows the new timebase names; eight new negative controls."
+    },
+    "tools/rename_record.py": {
+      "before_sha256": "c88f8e385cc4eddc80b0ff2134927709dad0f522eb6c3dffd0d114247491b6ec",
+      "after_sha256": "91f3e78c345e6a3b49a92d2af2a58f4b9abf6d0bf098e3e968d99b4f23e0f7f9",
+      "reason": "This record added to the list of later records."
+    }
+  },
+  "other_changes": {
+    "rtl/chips/palim_fdc765.sv": {
+      "before_sha256": "2177089fb604a0dd14e18f4ebb33c02dbf0c2631487d10851d16df6840f9721f",
+      "after_sha256": "740f2e0b8424c798cf12e690eae0e00614b8a2e2c8a7906d9dc824ef8a46c6e0",
+      "reason": "palim_fdc765_core: input timer_tick (clock enable of every timer) and parameter TICK_TIMERS (byte slot one tick longer when counting ticks). palim_fdc765 ties timer_tick to 1; TICK_TIMERS stays 0. Cycle equivalence with the file at 757694d is tested."
+    },
+    "rtl/chips/palim_wd37c65.sv": {
+      "before_sha256": "0f52a08956ac7e03a3b878b47cde18a166126dc7541033fbc23cfab733a27dd9",
+      "after_sha256": "a121bc726b7dbf6e827e1377dc92e426bc10a918787610b6f5e351c54af896c1",
+      "reason": "Parameter CLOCK_HZ (default 48000000) first; MEDIA_TIMEOUT_CLOCKS and MISSING_MARK_CLOCKS default from it (262144 and 19200000 at 48 MHz). Whole clocks per controller microsecond at multiples of 6 MHz up to 64 MHz; otherwise a phase accumulator gives the chip clock as timer_tick. Cycle equivalence with the file at 757694d at the defaults is tested."
+    },
+    "sim/fdc_equivalence_lab.sv": {
+      "before_sha256": "d58c7490293b5f528bd785cdc4f42fbcb652b64c8f0161ca659274940b97d095",
+      "after_sha256": "41e6de5f80b0516e83d86011e8c5d3588ce443fd5f69c9d2d9d7a4fa81f0457e",
+      "reason": "Parameter REFERENCE: 0 (default) the file at 8d783d2 as before, 1 the file at 757694d."
+    },
+    "docs/wd37c65.md": {
+      "before_sha256": "ee9e2f8a6e99ccf2b2614132b4042109ca1abc471531ace214d61af1d376ecd9",
+      "after_sha256": "8c0ae13a5059713742a33a49d9899ab37b25cdfdcbe7b7ebae70eec57dc714df",
+      "reason": "Timing section: CLOCK_HZ, the accumulator, worst-case error, derived parameters, measured values; tests and negative controls."
+    },
+    "docs/fdc.md": {
+      "before_sha256": "17f806b3023c2cd121d8481e64a5c08022647156cbd4dd8b590b46e29d0cc4fe",
+      "after_sha256": "00006d361e4cbd14f910e3748842a1721dc1410d2fd5ecabc54813f9ec961ac9",
+      "reason": "The new equivalence suites; CLOCK_HZ belongs to palim_wd37c65 only."
+    },
+    ".gitattributes": {
+      "before_sha256": "a8dabef0cd179f249b5cbbb171432b0e7172bcfd687e8e7e035fe669e6c28f7c",
+      "after_sha256": "45f0851d1c103a54176beb8179094212e542fe6562ad8fe51e75d1aee4b8049f",
+      "reason": "-text for the files hashed here."
+    }
+  },
+  "clock": {
+    "parameter": "CLOCK_HZ, default 48000000; MEDIA_TIMEOUT_CLOCKS default round(262144*CLOCK_HZ/48e6); MISSING_MARK_CLOCKS default floor((2*CLOCK_HZ+2)/5), 0.4 s; both still take explicit values.",
+    "integer_path": "CLOCK_HZ a multiple of 6 MHz from 6 to 64 MHz: timebase CLOCK_HZ/2e6-1, CLOCK_HZ/1.2e6-1, CLOCK_HZ/1e6-1 at 500, 300, 250 kbit/s (23, 39, 47 at 48 MHz, as before); timers count clocks.",
+    "accumulator_path": "Other CLOCK_HZ of 16 MHz or more: phase += chip clock (16, 9.6 or 8 MHz) each clock, tick and phase -= CLOCK_HZ when it reaches CLOCK_HZ, all divided by their gcd (28.125 MHz: modulus 1125, steps 640/384/320, 11 bits). Controller microsecond is 8 ticks. Below 16 MHz and not a multiple of 6 MHz: elaboration error.",
+    "worst_case_error": "Each tick at most one clock after its exact time, no drift; a controller microsecond lasts floor or ceil of its exact length in clocks. Times started by a host event (byte slot after a DMA cycle, overrun after DRQ) may be up to one chip clock short (62.5 ns at 500 kbit/s, 104 ns at 300, 125 ns at 250) plus one clock; seek, reset and polling times up to one controller microsecond short at their start."
+  },
+  "tests": {
+    "all_suites_passed": true,
+    "suites": 35,
+    "verilator_version": "Verilator 5.050 2026-07-01 rev vUNKNOWN-built20260702",
+    "lint_clean": true,
+    "lint_note": "tools/check_lint.py, and palim_wd37c65 linted with -Wall at CLOCK_HZ 12, 16, 28.125, 33.333333, 50 and 100 MHz: no warning. 10 MHz gives the intended elaboration error.",
+    "negative_controls_detected": [
+      "pic-EOI",
+      "dma-count",
+      "uart-overrun",
+      "keyboard-order",
+      "mouse-clear",
+      "pit-latch",
+      "pit-gate",
+      "uart-clock-ratio",
+      "rtc-C-clear",
+      "rtc-NVR-address",
+      "rtc-seed-policy",
+      "fdc-seek-factor",
+      "rtc-bcd-raw",
+      "rtc-calendar-alias",
+      "uart-parity-prefix",
+      "fdc-ten-sectors",
+      "fdc-ready-attention",
+      "fdc-80-cylinders",
+      "fdc-equivalence-tie-off",
+      "wd37c65-recalibrate-steps",
+      "wd37c65-disk-change-polarity",
+      "wd37c65-rate",
+      "wd37c65-dmaen",
+      "fdc-equivalence-timer-tick",
+      "wd37c65-equivalence-timebase",
+      "wd37c65-equivalence-missing-default",
+      "wd37c65-clock-ignored",
+      "wd37c65-clock-300",
+      "wd37c65-clock-byte-slot",
+      "wd37c65-clock-missing",
+      "wd37c65-clock-media-timeout"
+    ],
+    "cycle_equivalence": {
+      "fdc-equivalence-split, -split-b, -split-80, -split-b80": "palim_fdc765 against the file at 757694d, ENABLE_B 0/1 x A_CYLINDERS 40/80, 100000000 cycles each",
+      "fdc-equivalence, -b, -80, -b80": "palim_fdc765 against the file at 8d783d2, as before, 100000000 cycles each",
+      "wd37c65-equivalence": "palim_wd37c65 with every parameter at its default against the file at 757694d at its defaults, 120000000 cycles, including one wait of the full default backend timeout and one of the full default missing address mark time",
+      "wd37c65-equivalence-short": "both with MEDIA_TIMEOUT_CLOCKS 40 and MISSING_MARK_CLOCKS 30000, 120000000 cycles",
+      "observations": {
+        "uart-equivalence": {
+          "passed": true,
+          "cases": 147,
+          "property_checks": 20058145,
+          "formats": 40,
+          "equivalence_random_cycles": 400000,
+          "loopback_characters": 10240
+        },
+        "fdc-equivalence": {
+          "passed": true,
+          "cycles": 100000000,
+          "compares": 300000000,
+          "commands": 1025463,
+          "result_bytes": 1791338,
+          "dma_bytes": 21972,
+          "pio_bytes": 27245,
+          "media_requests": 42384,
+          "seek_commands": 98863,
+          "resets": 75,
+          "state_cycles": [
+            18459352,
+            6405106,
+            457202,
+            52501,
+            350545,
+            60504034,
+            96055,
+            9094557,
+            195137,
+            275,
+            774256,
+            4201,
+            3606779,
+            0,
+            0,
+            0
+          ],
+          "st0_bits765": [
+            271796,
+            5137,
+            191879,
+            12032,
+            49205,
+            1573,
+            4587,
+            3119
+          ]
+        },
+        "fdc-equivalence-b": {
+          "passed": true,
+          "cycles": 100000000,
+          "compares": 300000000,
+          "commands": 632955,
+          "result_bytes": 1112807,
+          "dma_bytes": 6779,
+          "pio_bytes": 41801,
+          "media_requests": 39455,
+          "seek_commands": 61056,
+          "resets": 70,
+          "state_cycles": [
+            29289421,
+            3935895,
+            281175,
+            48591,
+            326236,
+            55164600,
+            51505,
+            5592106,
+            149063,
+            209,
+            903939,
+            5330,
+            4251930,
+            0,
+            0,
+            0
+          ],
+          "st0_bits765": [
+            168449,
+            5368,
+            119481,
+            9759,
+            31444,
+            2592,
+            4440,
+            3556
+          ]
+        },
+        "fdc-equivalence-80": {
+          "passed": true,
+          "cycles": 100000000,
+          "compares": 300000000,
+          "commands": 1213094,
+          "result_bytes": 2119620,
+          "dma_bytes": 11701,
+          "pio_bytes": 25063,
+          "media_requests": 30676,
+          "seek_commands": 117006,
+          "resets": 73,
+          "state_cycles": [
+            33704507,
+            7594558,
+            541868,
+            38413,
+            255914,
+            43607874,
+            59786,
+            10777053,
+            99019,
+            117,
+            0,
+            0,
+            3320891,
+            0,
+            0,
+            0
+          ],
+          "st0_bits765": [
+            322793,
+            5172,
+            225956,
+            14121,
+            57604,
+            1330,
+            5019,
+            3174
+          ]
+        },
+        "fdc-equivalence-b80": {
+          "passed": true,
+          "cycles": 100000000,
+          "compares": 300000000,
+          "commands": 737528,
+          "result_bytes": 1300055,
+          "dma_bytes": 10079,
+          "pio_bytes": 38162,
+          "media_requests": 38988,
+          "seek_commands": 70566,
+          "resets": 81,
+          "state_cycles": [
+            28211094,
+            4617663,
+            329056,
+            48604,
+            327287,
+            55989107,
+            64147,
+            6553714,
+            208766,
+            359,
+            105674,
+            597,
+            3543932,
+            0,
+            0,
+            0
+          ],
+          "st0_bits765": [
+            196289,
+            5408,
+            139119,
+            10505,
+            36091,
+            2240,
+            4498,
+            3361
+          ]
+        },
+        "fdc-equivalence-split": {
+          "passed": true,
+          "cycles": 100000000,
+          "compares": 300000000,
+          "commands": 1025463,
+          "result_bytes": 1791338,
+          "dma_bytes": 21972,
+          "pio_bytes": 27245,
+          "media_requests": 42384,
+          "seek_commands": 98863,
+          "resets": 75,
+          "state_cycles": [
+            18459352,
+            6405106,
+            457202,
+            52501,
+            350545,
+            60504034,
+            96055,
+            9094557,
+            195137,
+            275,
+            774256,
+            4201,
+            3606779,
+            0,
+            0,
+            0
+          ],
+          "st0_bits765": [
+            271796,
+            5137,
+            191879,
+            12032,
+            49205,
+            1573,
+            4587,
+            3119
+          ]
+        },
+        "fdc-equivalence-split-b": {
+          "passed": true,
+          "cycles": 100000000,
+          "compares": 300000000,
+          "commands": 632955,
+          "result_bytes": 1112807,
+          "dma_bytes": 6779,
+          "pio_bytes": 41801,
+          "media_requests": 39455,
+          "seek_commands": 61056,
+          "resets": 70,
+          "state_cycles": [
+            29289421,
+            3935895,
+            281175,
+            48591,
+            326236,
+            55164600,
+            51505,
+            5592106,
+            149063,
+            209,
+            903939,
+            5330,
+            4251930,
+            0,
+            0,
+            0
+          ],
+          "st0_bits765": [
+            168449,
+            5368,
+            119481,
+            9759,
+            31444,
+            2592,
+            4440,
+            3556
+          ]
+        },
+        "fdc-equivalence-split-80": {
+          "passed": true,
+          "cycles": 100000000,
+          "compares": 300000000,
+          "commands": 1213094,
+          "result_bytes": 2119620,
+          "dma_bytes": 11701,
+          "pio_bytes": 25063,
+          "media_requests": 30676,
+          "seek_commands": 117006,
+          "resets": 73,
+          "state_cycles": [
+            33704507,
+            7594558,
+            541868,
+            38413,
+            255914,
+            43607874,
+            59786,
+            10777053,
+            99019,
+            117,
+            0,
+            0,
+            3320891,
+            0,
+            0,
+            0
+          ],
+          "st0_bits765": [
+            322793,
+            5172,
+            225956,
+            14121,
+            57604,
+            1330,
+            5019,
+            3174
+          ]
+        },
+        "fdc-equivalence-split-b80": {
+          "passed": true,
+          "cycles": 100000000,
+          "compares": 300000000,
+          "commands": 737528,
+          "result_bytes": 1300055,
+          "dma_bytes": 10079,
+          "pio_bytes": 38162,
+          "media_requests": 38988,
+          "seek_commands": 70566,
+          "resets": 81,
+          "state_cycles": [
+            28211094,
+            4617663,
+            329056,
+            48604,
+            327287,
+            55989107,
+            64147,
+            6553714,
+            208766,
+            359,
+            105674,
+            597,
+            3543932,
+            0,
+            0,
+            0
+          ],
+          "st0_bits765": [
+            196289,
+            5408,
+            139119,
+            10505,
+            36091,
+            2240,
+            4498,
+            3361
+          ]
+        },
+        "wd37c65-equivalence": {
+          "passed": true,
+          "cycles": 120000000,
+          "compares": 360000000,
+          "commands": 924526,
+          "result_bytes": 1360358,
+          "dma_bytes": 48900,
+          "pio_bytes": 2255,
+          "media_requests": 48898,
+          "seek_commands": 81240,
+          "resets": 55,
+          "missing_mark_cycles": 41212013,
+          "missing_mark_waits": 54,
+          "longest_missing_mark_wait": 19200000,
+          "backend_stall_cycles": 262207,
+          "state_cycles": [
+            15948151,
+            5320180,
+            326213,
+            61068,
+            673831,
+            49492069,
+            174176,
+            6786133,
+            6147,
+            19,
+            0,
+            0,
+            0,
+            41212013,
+            0,
+            0
+          ],
+          "mode_cycles": [
+            91,
+            1762274,
+            24815888,
+            93421747
+          ],
+          "control_cycles": [
+            40328141,
+            19813632,
+            49664993,
+            10193234
+          ]
+        },
+        "wd37c65-equivalence-short": {
+          "passed": true,
+          "cycles": 120000000,
+          "compares": 360000000,
+          "commands": 1157733,
+          "result_bytes": 1724001,
+          "dma_bytes": 11222,
+          "pio_bytes": 1613,
+          "media_requests": 11855,
+          "seek_commands": 101744,
+          "resets": 52,
+          "missing_mark_cycles": 17455955,
+          "missing_mark_waits": 603,
+          "longest_missing_mark_wait": 30000,
+          "backend_stall_cycles": 111,
+          "state_cycles": [
+            74198938,
+            6748056,
+            412890,
+            14849,
+            88674,
+            12425522,
+            39378,
+            8589260,
+            26411,
+            67,
+            0,
+            0,
+            0,
+            17455955,
+            0,
+            0
+          ],
+          "mode_cycles": [
+            83,
+            785241,
+            26161615,
+            93053061
+          ],
+          "control_cycles": [
+            60048714,
+            19306533,
+            30244838,
+            10399915
+          ]
+        }
+      }
+    },
+    "existing_observations_identical_to_baseline": {
+      "dma": "e47873c83b561393",
+      "fdc": "68d10920de8bbe0e",
+      "fdc-80-cylinders": "68323ab5ae8752a1",
+      "fdc-args": "c4bd55745c2494f1",
+      "fdc-equivalence": "4c33b01081f55ec9",
+      "fdc-equivalence-80": "accf2ff5f4a4945e",
+      "fdc-equivalence-b": "ae734916a7ed6e56",
+      "fdc-equivalence-b80": "bb49057bea2b1c34",
+      "fdc-ready": "c042412c0c13d5c3",
+      "fdc-seek-delay": "ab9eec6e498c9a96",
+      "fdc-ten-sectors": "aafce64e20ccf217",
+      "keyboard": "78d9e2b1bc0c1ce1",
+      "mouse": "7fe187950c9dd17c",
+      "pic": "71ff4fce0db169a5",
+      "pit": "141ad52f9fe52b71",
+      "rtc": "9d53c022afc83e63",
+      "rtc-1512-profile": "a305070ac08d2a9a",
+      "rtc-1640-profile": "a305070ac08d2a9a",
+      "rtc-bcd-raw": "9c9b2136f0e1c0b7",
+      "rtc-calendar-cones": "c71c9997380f34b3",
+      "rtc-raw-0": "7db52e6c81be82a4",
+      "rtc-raw-1": "7db52e6c81be82a4",
+      "uart": "6f19e12ab51b77a1",
+      "uart-clock": "3bdf64f57da903a4",
+      "uart-equivalence": "9e2d527f10701005",
+      "wd37c65": "198639927eef4e21"
+    },
+    "observation_hash_note": "First 16 hex digits of the sha256 of observation.json, the same at the baseline revision and after, for every suite that existed before.",
+    "measured_timing": {
+      "wd37c65-clock-48": {
+        "clock_hz": 48000000,
+        "integer_clock": true,
+        "backend_timeout_clocks": {
+          "measured": 262144,
+          "ideal": 262144
+        },
+        "rates": [
+          {
+            "rate_kbit": 500,
+            "control": 0,
+            "clocks_per_controller_us": 24,
+            "controller_us_in_10ms": {
+              "measured": 20000,
+              "ideal": 20000,
+              "interval_min": 24,
+              "interval_max": 24
+            },
+            "reset_interrupt_clocks": {
+              "measured": 24570,
+              "ideal": 24576
+            },
+            "seek_10_srt_d_clocks": {
+              "measured": 1440012,
+              "ideal": 1440000,
+              "ms": 30.00025
+            },
+            "seek_2_srt_0_clocks": {
+              "measured": 1536005,
+              "ideal": 1536000,
+              "ms": 32.00010417
+            },
+            "byte_slot_clocks": {
+              "min": 768,
+              "max": 768,
+              "mean": 768,
+              "ideal": 768,
+              "ideal_us": 16
+            },
+            "overrun_clocks": {
+              "measured": 768,
+              "ideal": 768
+            },
+            "missing_mark_clocks": {
+              "measured": 19200001,
+              "ideal": 19200000,
+              "ms": 400.0000208
+            }
+          },
+          {
+            "rate_kbit": 300,
+            "control": 1,
+            "clocks_per_controller_us": 40,
+            "controller_us_in_10ms": {
+              "measured": 12000,
+              "ideal": 12000,
+              "interval_min": 40,
+              "interval_max": 40
+            },
+            "reset_interrupt_clocks": {
+              "measured": 40944,
+              "ideal": 40960
+            },
+            "seek_10_srt_d_clocks": {
+              "measured": 2400028,
+              "ideal": 2400000,
+              "ms": 50.00058333
+            },
+            "seek_2_srt_0_clocks": {
+              "measured": 2560021,
+              "ideal": 2560000,
+              "ms": 53.33377083
+            },
+            "byte_slot_clocks": {
+              "min": 1280,
+              "max": 1280,
+              "mean": 1280,
+              "ideal": 1280,
+              "ideal_us": 26.66666667
+            },
+            "overrun_clocks": {
+              "measured": 1280,
+              "ideal": 1280
+            },
+            "missing_mark_clocks": {
+              "measured": 19200001,
+              "ideal": 19200000,
+              "ms": 400.0000208
+            }
+          },
+          {
+            "rate_kbit": 250,
+            "control": 2,
+            "clocks_per_controller_us": 48,
+            "controller_us_in_10ms": {
+              "measured": 10000,
+              "ideal": 10000,
+              "interval_min": 48,
+              "interval_max": 48
+            },
+            "reset_interrupt_clocks": {
+              "measured": 49144,
+              "ideal": 49152
+            },
+            "seek_10_srt_d_clocks": {
+              "measured": 2880036,
+              "ideal": 2880000,
+              "ms": 60.00075
+            },
+            "seek_2_srt_0_clocks": {
+              "measured": 3072029,
+              "ideal": 3072000,
+              "ms": 64.00060417
+            },
+            "byte_slot_clocks": {
+              "min": 1536,
+              "max": 1536,
+              "mean": 1536,
+              "ideal": 1536,
+              "ideal_us": 32
+            },
+            "overrun_clocks": {
+              "measured": 1536,
+              "ideal": 1536
+            },
+            "missing_mark_clocks": {
+              "measured": 19200001,
+              "ideal": 19200000,
+              "ms": 400.0000208
+            }
+          },
+          {
+            "rate_kbit": 125,
+            "control": 3,
+            "clocks_per_controller_us": 48,
+            "controller_us_in_10ms": {
+              "measured": 10000,
+              "ideal": 10000,
+              "interval_min": 48,
+              "interval_max": 48
+            },
+            "reset_interrupt_clocks": {
+              "measured": 49128,
+              "ideal": 49152
+            },
+            "seek_10_srt_d_clocks": {
+              "measured": 2880036,
+              "ideal": 2880000,
+              "ms": 60.00075
+            },
+            "seek_2_srt_0_clocks": {
+              "measured": 3072029,
+              "ideal": 3072000,
+              "ms": 64.00060417
+            },
+            "missing_mark_clocks": {
+              "measured": 19200001,
+              "ideal": 19200000,
+              "ms": 400.0000208
+            }
+          }
+        ]
+      },
+      "wd37c65-clock-28": {
+        "clock_hz": 28125000,
+        "integer_clock": false,
+        "backend_timeout_clocks": {
+          "measured": 153600,
+          "ideal": 153600
+        },
+        "rates": [
+          {
+            "rate_kbit": 500,
+            "control": 0,
+            "clocks_per_controller_us": 14.0625,
+            "controller_us_in_10ms": {
+              "measured": 20000,
+              "ideal": 20000,
+              "interval_min": 14,
+              "interval_max": 15
+            },
+            "reset_interrupt_clocks": {
+              "measured": 14388,
+              "ideal": 14400
+            },
+            "seek_10_srt_d_clocks": {
+              "measured": 843752,
+              "ideal": 843750,
+              "ms": 30.00007111
+            },
+            "seek_2_srt_0_clocks": {
+              "measured": 900009,
+              "ideal": 900000,
+              "ms": 32.00032
+            },
+            "byte_slot_clocks": {
+              "min": 450,
+              "max": 451,
+              "mean": 450.5166341,
+              "ideal": 450,
+              "ideal_us": 16
+            },
+            "overrun_clocks": {
+              "measured": 450,
+              "ideal": 450
+            },
+            "missing_mark_clocks": {
+              "measured": 11250001,
+              "ideal": 11250000,
+              "ms": 400.0000356
+            }
+          },
+          {
+            "rate_kbit": 300,
+            "control": 1,
+            "clocks_per_controller_us": 23.4375,
+            "controller_us_in_10ms": {
+              "measured": 12000,
+              "ideal": 12000,
+              "interval_min": 23,
+              "interval_max": 24
+            },
+            "reset_interrupt_clocks": {
+              "measured": 23991,
+              "ideal": 24000
+            },
+            "seek_10_srt_d_clocks": {
+              "measured": 1406262,
+              "ideal": 1406250,
+              "ms": 50.00042667
+            },
+            "seek_2_srt_0_clocks": {
+              "measured": 1500004,
+              "ideal": 1500000,
+              "ms": 53.33347556
+            },
+            "byte_slot_clocks": {
+              "min": 749,
+              "max": 750,
+              "mean": 749.9295499,
+              "ideal": 750,
+              "ideal_us": 26.66666667
+            },
+            "overrun_clocks": {
+              "measured": 750,
+              "ideal": 750
+            },
+            "missing_mark_clocks": {
+              "measured": 11250001,
+              "ideal": 11250000,
+              "ms": 400.0000356
+            }
+          },
+          {
+            "rate_kbit": 250,
+            "control": 2,
+            "clocks_per_controller_us": 28.125,
+            "controller_us_in_10ms": {
+              "measured": 10000,
+              "ideal": 10000,
+              "interval_min": 28,
+              "interval_max": 29
+            },
+            "reset_interrupt_clocks": {
+              "measured": 28777,
+              "ideal": 28800
+            },
+            "seek_10_srt_d_clocks": {
+              "measured": 1687516,
+              "ideal": 1687500,
+              "ms": 60.00056889
+            },
+            "seek_2_srt_0_clocks": {
+              "measured": 1800009,
+              "ideal": 1800000,
+              "ms": 64.00032
+            },
+            "byte_slot_clocks": {
+              "min": 900,
+              "max": 901,
+              "mean": 900.5146771,
+              "ideal": 900,
+              "ideal_us": 32
+            },
+            "overrun_clocks": {
+              "measured": 900,
+              "ideal": 900
+            },
+            "missing_mark_clocks": {
+              "measured": 11250001,
+              "ideal": 11250000,
+              "ms": 400.0000356
+            }
+          },
+          {
+            "rate_kbit": 125,
+            "control": 3,
+            "clocks_per_controller_us": 28.125,
+            "controller_us_in_10ms": {
+              "measured": 10000,
+              "ideal": 10000,
+              "interval_min": 28,
+              "interval_max": 29
+            },
+            "reset_interrupt_clocks": {
+              "measured": 28797,
+              "ideal": 28800
+            },
+            "seek_10_srt_d_clocks": {
+              "measured": 1687516,
+              "ideal": 1687500,
+              "ms": 60.00056889
+            },
+            "seek_2_srt_0_clocks": {
+              "measured": 1800009,
+              "ideal": 1800000,
+              "ms": 64.00032
+            },
+            "missing_mark_clocks": {
+              "measured": 11250001,
+              "ideal": 11250000,
+              "ms": 400.0000356
+            }
+          }
+        ]
+      },
+      "wd37c65-clock-50": {
+        "clock_hz": 50000000,
+        "integer_clock": false,
+        "backend_timeout_clocks": {
+          "measured": 273067,
+          "ideal": 273067
+        },
+        "rates": [
+          {
+            "rate_kbit": 500,
+            "control": 0,
+            "clocks_per_controller_us": 25,
+            "controller_us_in_10ms": {
+              "measured": 20000,
+              "ideal": 20000,
+              "interval_min": 25,
+              "interval_max": 25
+            },
+            "reset_interrupt_clocks": {
+              "measured": 25577,
+              "ideal": 25600
+            },
+            "seek_10_srt_d_clocks": {
+              "measured": 1500013,
+              "ideal": 1500000,
+              "ms": 30.00026
+            },
+            "seek_2_srt_0_clocks": {
+              "measured": 1600006,
+              "ideal": 1600000,
+              "ms": 32.00012
+            },
+            "byte_slot_clocks": {
+              "min": 800,
+              "max": 801,
+              "mean": 800.1252446,
+              "ideal": 800,
+              "ideal_us": 16
+            },
+            "overrun_clocks": {
+              "measured": 800,
+              "ideal": 800
+            },
+            "missing_mark_clocks": {
+              "measured": 20000001,
+              "ideal": 20000000,
+              "ms": 400.00002
+            }
+          },
+          {
+            "rate_kbit": 300,
+            "control": 1,
+            "clocks_per_controller_us": 41.66666667,
+            "controller_us_in_10ms": {
+              "measured": 12000,
+              "ideal": 12000,
+              "interval_min": 41,
+              "interval_max": 42
+            },
+            "reset_interrupt_clocks": {
+              "measured": 42661,
+              "ideal": 42666.66667
+            },
+            "seek_10_srt_d_clocks": {
+              "measured": 2500030,
+              "ideal": 2500000,
+              "ms": 50.0006
+            },
+            "seek_2_srt_0_clocks": {
+              "measured": 2666689,
+              "ideal": 2666666.667,
+              "ms": 53.33378
+            },
+            "byte_slot_clocks": {
+              "min": 1330,
+              "max": 1331,
+              "mean": 1330.332681,
+              "ideal": 1333.333333,
+              "ideal_us": 26.66666667
+            },
+            "overrun_clocks": {
+              "measured": 1333,
+              "ideal": 1333.333333
+            },
+            "missing_mark_clocks": {
+              "measured": 20000001,
+              "ideal": 20000000,
+              "ms": 400.00002
+            }
+          },
+          {
+            "rate_kbit": 250,
+            "control": 2,
+            "clocks_per_controller_us": 50,
+            "controller_us_in_10ms": {
+              "measured": 10000,
+              "ideal": 10000,
+              "interval_min": 50,
+              "interval_max": 50
+            },
+            "reset_interrupt_clocks": {
+              "measured": 51172,
+              "ideal": 51200
+            },
+            "seek_10_srt_d_clocks": {
+              "measured": 3000038,
+              "ideal": 3000000,
+              "ms": 60.00076
+            },
+            "seek_2_srt_0_clocks": {
+              "measured": 3200031,
+              "ideal": 3200000,
+              "ms": 64.00062
+            },
+            "byte_slot_clocks": {
+              "min": 1597,
+              "max": 1597,
+              "mean": 1597,
+              "ideal": 1600,
+              "ideal_us": 32
+            },
+            "overrun_clocks": {
+              "measured": 1600,
+              "ideal": 1600
+            },
+            "missing_mark_clocks": {
+              "measured": 20000001,
+              "ideal": 20000000,
+              "ms": 400.00002
+            }
+          },
+          {
+            "rate_kbit": 125,
+            "control": 3,
+            "clocks_per_controller_us": 50,
+            "controller_us_in_10ms": {
+              "measured": 10000,
+              "ideal": 10000,
+              "interval_min": 50,
+              "interval_max": 50
+            },
+            "reset_interrupt_clocks": {
+              "measured": 51187,
+              "ideal": 51200
+            },
+            "seek_10_srt_d_clocks": {
+              "measured": 3000038,
+              "ideal": 3000000,
+              "ms": 60.00076
+            },
+            "seek_2_srt_0_clocks": {
+              "measured": 3200031,
+              "ideal": 3200000,
+              "ms": 64.00062
+            },
+            "missing_mark_clocks": {
+              "measured": 20000001,
+              "ideal": 20000000,
+              "ms": 400.00002
+            }
+          }
+        ]
+      }
+    },
+    "measured_timing_note": "Clocks of CLOCK_HZ. Ideal values from the data sheet: byte 8 bits at the data rate; SRT D 3 ms per step at 16 MHz, times 16 MHz / chip clock; missing mark two index holes at 300 rpm; controller microsecond 8 chip clocks. Reset interrupt (1024 controller microseconds), overrun (one byte after DRQ) and backend timeout are the model's own times, unchanged at 48 MHz. 125 kbit/s FM has no transfers in the model."
+  },
+  "not_modelled": [
+    "head load, unload and settle times",
+    "the 13 us MFM write service limit of the data sheet (the model gives one byte time)",
+    "FM transfers"
+  ],
+  "not_run": [
+    "Quartus synthesis or fit",
+    "any core using palim_wd37c65",
+    "comparison with a real WD37C65B"
+  ],
+  "physical_hardware_validated": false
+}

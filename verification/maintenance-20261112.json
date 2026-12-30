@@ -1,0 +1,211 @@
+{
+  "schema": "palimbit-additive-maintenance-v1",
+  "date": "2026-11-12",
+  "baseline_revision": "d026a8ca52913138a095684e4225034d193a6a6b",
+  "original_intake_records_unchanged": true,
+  "changes": {
+    "component.json": {
+      "before_sha256": "b09f386d5ebdfb66968aaeb3a816986d9e57142791f8598b4b2aaa4130bcc7b6",
+      "after_sha256": "c802f29c182b9814a22bf806a22e0a934b9ddb8a2fb416443deadd1b90a9e014",
+      "reason": "Isolated UART/clock compaction; see verification/uart-area-study-20261112.json.",
+      "history": [
+        {
+          "through_revision": "521089a45e396de1ef1f731860c76c7e2ac62c5f",
+          "sha256": "54727b8fb020093c29617d72620cb13530fc8b3cb660f86bac6b4a64dbb4099e"
+        },
+        {
+          "through_revision": "cd3d76ffa2b95372c3ccf54cb8427584c3f80c2f",
+          "sha256": "ad2ec3d4714c2c7d4565eceeb131b02a66a5ad001d438dd3d131f0cd0b9a7134"
+        },
+        {
+          "through_revision": "aedf55c170621df8e3dff677c1bb158391c76080",
+          "sha256": "843b1919f5ee230e37e2984ced42359303137d94ff4f3b0d50f17a56001a4c4a"
+        },
+        {
+          "through_revision": "962303aa0a59240c056d5ad9794b694bc6bfbc69",
+          "sha256": "62852c32c7a6b84c1a8a22cf8b4a9973700b3c00772fd4b1a7693e6f27eeebc4"
+        }
+      ]
+    },
+    "README.md": {
+      "before_sha256": "5377f87d95793d765fc99babd4ca4dee35a68d1a3b69e4f49896a186633e4a92",
+      "after_sha256": "72b9c89854361ea7ca4d0f7fba431c588bff4cbd72e452b8c367f84806eeb488",
+      "reason": "Reviewed fix, regression, English contract or reproducibility; see docs/release-review.md"
+    },
+    "docs/interface.md": {
+      "before_sha256": "31b4ee4728f53639a85f5049c5abc607dd3991f20b7efdce84e05728da793409",
+      "after_sha256": "aadb73a190f95d89b44178ca5afcb02f1f4f09b0bca261381d8d4b9b26a7c5f9",
+      "reason": "Reviewed fix, regression, English contract or reproducibility; see docs/release-review.md"
+    },
+    "docs/release-review.md": {
+      "before_sha256": null,
+      "after_sha256": "8a45acadd212a30daec4389503156582baf89bd783836e23c538c01736e847bd",
+      "reason": "Reviewed fix, regression, English contract or reproducibility; see docs/release-review.md"
+    },
+    "sim/uart_clock_test.cpp": {
+      "before_sha256": null,
+      "after_sha256": "9848b07eb45a2a84975f9b0a8cb33ccf421412bbb8bf433ba3c8c9a564aab59c",
+      "reason": "Reviewed fix, regression, English contract or reproducibility; see docs/release-review.md"
+    },
+    "tools/check_release.py": {
+      "before_sha256": null,
+      "after_sha256": "cb696e91d0af120a8a74a478a7c3cf0e62a62565bd30fffc0f7da2a5c77dafff",
+      "reason": "Reviewed fix, regression, English contract or reproducibility; see docs/release-review.md"
+    },
+    "evidence/review-20261112/summary.json": {
+      "before_sha256": null,
+      "after_sha256": "f60817e860d5fbf9a0188196844ed58a3d492ca6225ba79783453d2fd86ea00f",
+      "reason": "Reviewed fix, regression, English contract or reproducibility; see docs/release-review.md"
+    },
+    "rtl/all.f": {
+      "before_sha256": null,
+      "after_sha256": "a718734bd04744740efca299ae170f9d78a238f2e2fff0141b09bf9bc0db5db9",
+      "reason": "Add optional RTC profiles/FDC seek helper from preserved c46e3c1 trial, retaining current main PIT and native peripherals. See verification/rtc-fdc-intake-20261112.json."
+    },
+    "NOTICE.md": {
+      "before_sha256": null,
+      "after_sha256": "a61c0211b871d79686a18d14579f9a6ab3ee17a6bb9939d0ce3b0d37110d4024",
+      "reason": "Add optional RTC profiles/FDC seek helper from preserved c46e3c1 trial, retaining current main PIT and native peripherals. See verification/rtc-fdc-intake-20261112.json."
+    },
+    "rtl/chips/palim_rtc146818.sv": {
+      "before_sha256": null,
+      "after_sha256": "c18ebcc5492b9daccc953249d6084d240db51170f259c7ef095b3d8759eea23b",
+      "reason": "Second isolated RTC variant with direct raw-equivalent comparisons; original state and ports retained.",
+      "history": [
+        {
+          "through_revision": "cd3d76ffa2b95372c3ccf54cb8427584c3f80c2f",
+          "sha256": "65ac3c85e6a7b4671e60278bb34fbd8c9dd78878b86d449f7c219a1cf5e46787"
+        },
+        {
+          "through_revision": "aedf55c170621df8e3dff677c1bb158391c76080",
+          "sha256": "bff22d6594ea5d2a6caabdac2dfce811f4cc42c5545ff391e51de55291b3ae6d"
+        }
+      ]
+    },
+    "rtl/chips/palim_rtc_clock48.sv": {
+      "before_sha256": null,
+      "after_sha256": "3eec6e26dfc51e4af4e0736498c6931762aec9bc03fc50ab2ffb5331ff76fc04",
+      "reason": "Add optional RTC profiles/FDC seek helper from preserved c46e3c1 trial, retaining current main PIT and native peripherals. See verification/rtc-fdc-intake-20261112.json."
+    },
+    "rtl/chips/palim_fdc765_seek_delay.sv": {
+      "before_sha256": null,
+      "after_sha256": "6df58ca70151c1795eb5d3162a4b9f94a5d08599c0353b68bf9ad38e2d47b1c0",
+      "reason": "Add optional RTC profiles/FDC seek helper from preserved c46e3c1 trial, retaining current main PIT and native peripherals. See verification/rtc-fdc-intake-20261112.json."
+    },
+    "sim/rtc_lab.sv": {
+      "before_sha256": null,
+      "after_sha256": "46f5739e294edf14920f4edda39aa06b88c2c703e64cbfc63ab9f88ffd195507",
+      "reason": "Add optional RTC profiles/FDC seek helper from preserved c46e3c1 trial, retaining current main PIT and native peripherals. See verification/rtc-fdc-intake-20261112.json."
+    },
+    "sim/rtc_test.cpp": {
+      "before_sha256": null,
+      "after_sha256": "5e012f92f74208f848f0ed8eaceb63140f6e6d511f4ac2191c9d292521427564",
+      "reason": "Add optional RTC profiles/FDC seek helper from preserved c46e3c1 trial, retaining current main PIT and native peripherals. See verification/rtc-fdc-intake-20261112.json."
+    },
+    "sim/rtc_profiles_lab.sv": {
+      "before_sha256": null,
+      "after_sha256": "40170b65800c621eb534717b78a115640e0c120c277ff091a753a584b19cae01",
+      "reason": "Add optional RTC profiles/FDC seek helper from preserved c46e3c1 trial, retaining current main PIT and native peripherals. See verification/rtc-fdc-intake-20261112.json."
+    },
+    "sim/rtc_profiles_test.cpp": {
+      "before_sha256": null,
+      "after_sha256": "263409a9722165669c36baa74239678ff121b9b4e590f3f107f81a32854f0268",
+      "reason": "Add optional RTC profiles/FDC seek helper from preserved c46e3c1 trial, retaining current main PIT and native peripherals. See verification/rtc-fdc-intake-20261112.json."
+    },
+    "sim/reference/pc1512_rtc146818.sv": {
+      "before_sha256": null,
+      "after_sha256": "b6c346b9d1ab80a68697f9647e978a1aafcbda919558d829133c151c09579a82",
+      "reason": "Add optional RTC profiles/FDC seek helper from preserved c46e3c1 trial, retaining current main PIT and native peripherals. See verification/rtc-fdc-intake-20261112.json."
+    },
+    "sim/reference/pc1640_rtc146818.sv": {
+      "before_sha256": null,
+      "after_sha256": "f7516caf70673178d3d99b727c9b9bc24c79e87da6aea6a978880fe893cbb532",
+      "reason": "Add optional RTC profiles/FDC seek helper from preserved c46e3c1 trial, retaining current main PIT and native peripherals. See verification/rtc-fdc-intake-20261112.json."
+    },
+    "sim/fdc_seek_delay_test.cpp": {
+      "before_sha256": null,
+      "after_sha256": "704d895575a540495a65d8da715d260972fb6fcbcfe6edcfefd61fe28c165bed",
+      "reason": "Add optional RTC profiles/FDC seek helper from preserved c46e3c1 trial, retaining current main PIT and native peripherals. See verification/rtc-fdc-intake-20261112.json."
+    },
+    "docs/rtc-fdc.md": {
+      "before_sha256": null,
+      "after_sha256": "506558c8c9a54badb6f518610ada1a52e9d55f14670790fcede50dec07b66c7e",
+      "reason": "Add optional RTC profiles/FDC seek helper from preserved c46e3c1 trial, retaining current main PIT and native peripherals. See verification/rtc-fdc-intake-20261112.json."
+    },
+    "verification/rtc-fdc-intake-20261112.json": {
+      "before_sha256": null,
+      "after_sha256": "321064e6b26b1dc999c30aa62dfbe7f210be0b43a107f5dc3bb90e3bd35f52e9",
+      "reason": "Add optional RTC profiles/FDC seek helper from preserved c46e3c1 trial, retaining current main PIT and native peripherals. See verification/rtc-fdc-intake-20261112.json."
+    },
+    "sim/rtc_bcd_math_lab.sv": {
+      "before_sha256": null,
+      "after_sha256": "56232575b4cba9294fbf6fc5ba74d7508023ffcaa3b04680d28d7edca8d6f837",
+      "reason": "Isolated raw-equivalent direct BCD update optimization; see verification/rtc-area-study-20261112.json."
+    },
+    "sim/rtc_bcd_math_test.cpp": {
+      "before_sha256": null,
+      "after_sha256": "69e0ac595ec5950b45d183f8fdbd91ef43a6ed571bb7dceefd796257550cd7ab",
+      "reason": "Isolated raw-equivalent direct BCD update optimization; see verification/rtc-area-study-20261112.json."
+    },
+    "sim/rtc_raw_profiles_test.cpp": {
+      "before_sha256": null,
+      "after_sha256": "f74405d9f0d8f15e7ef311e8bb15c3ccbb5c2e180d99ca6100ff3875ed2bfe4c",
+      "reason": "Isolated raw-equivalent direct BCD update optimization; see verification/rtc-area-study-20261112.json."
+    },
+    "sim/reference/previous_shared_rtc.sv": {
+      "before_sha256": null,
+      "after_sha256": "6c79289a6bc2c915ab7d3418cd59a15cbbe4eb6a6429d7fc4ffadfaa9bfe5a36",
+      "reason": "Second isolated RTC variant with direct raw-equivalent comparisons; original state and ports retained."
+    },
+    "sim/rtc_calendar_math_lab.sv": {
+      "before_sha256": null,
+      "after_sha256": "36286aeb4fcf4826b380dcbc03c644f64fd1f39c987ea0c987d98afb42211bc1",
+      "reason": "Second isolated RTC variant with direct raw-equivalent comparisons; original state and ports retained."
+    },
+    "sim/rtc_calendar_math_test.cpp": {
+      "before_sha256": null,
+      "after_sha256": "6d63b4772a17cb30485d9dfe1eea9b29d7f4d2df32d19a39bd7856a25c7bee4e",
+      "reason": "Second isolated RTC variant with direct raw-equivalent comparisons; original state and ports retained."
+    },
+    "rtl/chips/palim_uart8250.sv": {
+      "before_sha256": null,
+      "after_sha256": "406b165dcb22ad327b7782a3d961395523c59e695c07bd959287a9b842be2a4c",
+      "reason": "Isolated UART/clock compaction; see verification/uart-area-study-20261112.json."
+    },
+    "rtl/chips/palim_uart_clock48.sv": {
+      "before_sha256": null,
+      "after_sha256": "fd94f63e21a09d508614d4abb1975011aa67ad315665942c7cc8a4fab8b660bf",
+      "reason": "Isolated UART/clock compaction; see verification/uart-area-study-20261112.json."
+    },
+    "sim/reference/uart_area_previous.sv": {
+      "before_sha256": null,
+      "after_sha256": "b15a8551ab457e18c815525a917b5ce6c882190fe892e529554776309d980e5b",
+      "reason": "Isolated UART/clock compaction; see verification/uart-area-study-20261112.json."
+    },
+    "sim/reference/uart_clock_area_previous.sv": {
+      "before_sha256": null,
+      "after_sha256": "9fdc136467d5fb7394809a6835b9b1485b501abdb76d4dc5712bc0efe5dbef17",
+      "reason": "Isolated UART/clock compaction; see verification/uart-area-study-20261112.json."
+    },
+    "sim/reference/pc1512_uart8250.sv": {
+      "before_sha256": null,
+      "after_sha256": "62c16ec48d80737d5bee82ccac7dfe2442d596f8ec995123b9f3743d4261a4ef",
+      "reason": "Isolated UART/clock compaction; see verification/uart-area-study-20261112.json."
+    },
+    "sim/reference/pc1512_uart_clock.sv": {
+      "before_sha256": null,
+      "after_sha256": "a63f6160748476f4ea810ace6bc6de03db959feeab2d0f051b82b0d99e6f8ed7",
+      "reason": "Isolated UART/clock compaction; see verification/uart-area-study-20261112.json."
+    },
+    "sim/uart_equivalence_lab.sv": {
+      "before_sha256": null,
+      "after_sha256": "3b85864cb0b31d4c070d8d443b758027b05654dbb2d1087fbc0181a7c9c02f87",
+      "reason": "Isolated UART/clock compaction; see verification/uart-area-study-20261112.json."
+    },
+    "sim/uart_equivalence_test.cpp": {
+      "before_sha256": null,
+      "after_sha256": "d32e004e8ece3b09f5ea6ebc81059d75b08064d4fd3f7267bf0d375bdce2df50",
+      "reason": "Isolated UART/clock compaction; see verification/uart-area-study-20261112.json."
+    }
+  }
+}

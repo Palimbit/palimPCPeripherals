@@ -1,0 +1,112 @@
+* text=auto eol=lf
+
+rtl/chips/palim_pit*.sv -text -whitespace
+sim/pit* -text -whitespace
+
+# Files whose sha256 is recorded in verification/wd37c65-clock-hz-20261122.json.
+rtl/chips/palim_fdc765.sv -text -whitespace
+rtl/chips/palim_wd37c65.sv -text -whitespace
+sim/reference/palim_fdc765_split_previous.sv -text -whitespace
+sim/reference/palim_wd37c65_previous.sv -text -whitespace
+sim/fdc_equivalence_lab.sv -text -whitespace
+sim/wd37c65_equivalence_lab.sv -text -whitespace
+sim/wd37c65_equivalence_test.cpp -text -whitespace
+sim/wd37c65_clock_lab.sv -text -whitespace
+sim/wd37c65_clock_test.cpp -text -whitespace
+docs/wd37c65.md -text -whitespace
+docs/fdc.md -text -whitespace
+README.md -text -whitespace
+NOTICE.md -text -whitespace
+component.json -text -whitespace
+tools/rename_record.py -text -whitespace
+verification/wd37c65-clock-hz-20261122.json -text -whitespace
+
+# Files whose sha256 is recorded in verification/pic8259-cascade-20261123.json.
+rtl/chips/palim_pic8259.sv -text -whitespace
+sim/reference/palim_pic8259_previous.sv -text -whitespace
+sim/pic_equivalence_lab.sv -text -whitespace
+sim/pic_equivalence_test.cpp -text -whitespace
+sim/pic_pair_lab.sv -text -whitespace
+sim/pic_pair_test.cpp -text -whitespace
+docs/pic8259.md -text -whitespace
+docs/interface.md -text -whitespace
+verification/pic8259-cascade-20261123.json -text -whitespace
+
+# Files whose sha256 is recorded in verification/dma8237-at-20261123.json.
+rtl/chips/palim_dma8237.sv -text -whitespace
+rtl/chips/palim_ls612.sv -text -whitespace
+rtl/chips/palim_at_dma.sv -text -whitespace
+rtl/all.f -text -whitespace
+sim/reference/palim_dma8237_previous.sv -text -whitespace
+sim/dma_equivalence_lab.sv -text -whitespace
+sim/dma_equivalence_test.cpp -text -whitespace
+sim/dma_plain_test.cpp -text -whitespace
+sim/dma_at_pair_test.cpp -text -whitespace
+docs/dma8237.md -text -whitespace
+verification/dma8237-at-20261123.json -text -whitespace
+
+# Files whose sha256 is recorded in verification/pit8254-20261123.json.
+rtl/chips/palim_pit8254_counter.sv -text -whitespace
+rtl/chips/palim_pit8254.sv -text -whitespace
+docs/pit8254.md -text -whitespace
+verification/pit8254-20261123.json -text -whitespace
+
+# Files whose sha256 is recorded in verification/ata-disk-20261124.json.
+rtl/chips/palim_ata_disk.sv -text -whitespace
+sim/ata_disk_test.cpp -text -whitespace
+sim/ata_disk_timing_test.cpp -text -whitespace
+docs/ata_disk.md -text -whitespace
+verification/ata-disk-20261124.json -text -whitespace
+
+# Files whose sha256 is recorded in verification/wd37c65-datasheet-20261124.json.
+sim/reference/palim_wd37c65_fdc765_previous.sv -text -whitespace
+sim/wd37c65_test.cpp -text -whitespace
+sim/wd37c65_datasheet_test.cpp -text -whitespace
+sim/wd37c65_differential_lab.sv -text -whitespace
+sim/wd37c65_differential_test.cpp -text -whitespace
+verification/wd37c65-datasheet-20261124.json -text -whitespace
+
+# Files whose sha256 is recorded in verification/game-adapter-20261124.json.
+rtl/chips/palim_ne558.sv -text -whitespace
+rtl/chips/palim_game_adapter.sv -text -whitespace
+sim/ne558_test.cpp -text -whitespace
+sim/game_adapter_test.cpp -text -whitespace
+docs/game_adapter.md -text -whitespace
+verification/game-adapter-20261124.json -text -whitespace
+
+# Files whose sha256 is recorded in verification/ns16450-20261124.json.
+rtl/chips/palim_ns16450_xin.sv -text -whitespace
+rtl/chips/palim_ns16450.sv -text -whitespace
+sim/ns16450_lab.sv -text -whitespace
+sim/ns16450_test.cpp -text -whitespace
+docs/ns16450.md -text -whitespace
+verification/ns16450-20261124.json -text -whitespace
+
+# Files whose sha256 is recorded in verification/printer-adapter-20261124.json.
+rtl/chips/palim_printer_adapter.sv -text -whitespace
+sim/printer_adapter_test.cpp -text -whitespace
+docs/printer_adapter.md -text -whitespace
+verification/printer-adapter-20261124.json -text -whitespace
+
+# Files whose sha256 is recorded in verification/vl16c451-20261124.json.
+rtl/chips/palim_vl16c451.sv -text -whitespace
+sim/vl16c451_test.cpp -text -whitespace
+docs/vl16c451.md -text -whitespace
+verification/vl16c451-20261124.json -text -whitespace
+
+# Files whose sha256 is recorded in verification/wd37c65-reset-poll-20261124.json.
+verification/wd37c65-reset-poll-20261124.json -text -whitespace
+
+# Files whose sha256 is recorded in verification/wd37c65-dchg-20261125.json.
+verification/wd37c65-dchg-20261125.json -text -whitespace
+
+# Files whose sha256 is recorded in verification/ds1287-20261126.json.
+rtl/chips/palim_ds1287.sv -text -whitespace
+sim/ds1287_test.cpp -text -whitespace
+docs/ds1287.md -text -whitespace
+verification/ds1287-20261126.json -text -whitespace
+# Files whose sha256 is recorded in verification/mpu401-uart-20261211.json.
+rtl/chips/palim_mpu401_uart.sv -text -whitespace
+sim/mpu401_uart_test.cpp -text -whitespace
+docs/mpu401_uart.md -text -whitespace
+verification/mpu401-uart-20261211.json -text -whitespace

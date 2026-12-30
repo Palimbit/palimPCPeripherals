@@ -1,0 +1,120 @@
+{
+ "schema": "palimbit-additive-maintenance-v1",
+ "date": "2026-12-22",
+ "baseline_revision": "257bddb",
+ "applies_after": "verification/compact-devices-20261222.json",
+ "summary": "palim_at_dma with COMPACT=1 keeps the address and count words of both 8237A and the sixteen page registers in one block of 64 words with two ports (palim_ram_pair): three blocks fewer. COMPACT=0, the default, does not change. Simulation and synthesis only; no hardware test.",
+ "changes": {
+  "rtl/chips/palim_at_dma.sv": {
+   "before_sha256": "b4ca9d6d139aac24e58d9bfc72f6e64e5ea494326b26eac3f55214bb5e6f3aa2",
+   "after_sha256": "5ce438535bbc0925835b0b04bb94e0b742a0961cbcf8be01d0598ec007044e83",
+   "reason": "COMPACT=1: the words of both controllers and the page registers in one palim_ram_pair; a page access or the page of a transfer uses the port of a controller that needs no word in that clock."
+  },
+  "rtl/chips/palim_dma8237_compact.sv": {
+   "before_sha256": "cf75109c041e417732b83d8c4d6724ac9b64efcf8607ec9cfe7a7d8f0fa06ed7",
+   "after_sha256": "b6b14b78ab0586206d1793c40db09470b41ce216f6519d6971bdae85a5a5f906",
+   "reason": "The register words are outside (ram_*); ram_free and ram_lent."
+  },
+  "component.json": {
+   "before_sha256": "5ed9c60e0a260ece63f283483f2d9f5ad35485804e9dce5ebb8db747a86c159c",
+   "after_sha256": "c9f7cf3ed6d9dd2c5df2acaafc553122eb4d508f456017f81ed2c0b3bf7b1f5f",
+   "reason": "palim_ram_pair.sv in the lists that hold palim_dma8237_compact.sv."
+  },
+  "rtl/all.f": {
+   "before_sha256": "1125f5f405d89bdd3709200c5d814ff1b063b18ca2822494674daddcbd762976",
+   "after_sha256": "306261912f700831ec8320c4bc09132111e134e27e50927c3110e3611b56593c",
+   "reason": "The new file."
+  },
+  "docs/dma8237.md": {
+   "before_sha256": "abb58133e12d5373ef471aa542f37636e80818e551821f21af0aa7428bc1ff98",
+   "after_sha256": "bee20e8549c76443d433dae5e36943945d3325174514d7ff3f81b2eabd9a95fc",
+   "reason": "Describes the shared block."
+  },
+  "tools/rename_record.py": {
+   "before_sha256": "4a333fcec6c61cd55bd8067c59c659d936b70117fa9c73de5dadcae9b99ececd",
+   "after_sha256": "6227ad4d1c0996eb3eb8510c74f331e57c7cb6f74f4913bc878edb9edede78fe",
+   "reason": "Follows this manifest."
+  }
+ },
+ "added": {
+  "rtl/chips/palim_ram_pair.sv": "1b3703fef56a6a8badea7ecdfab1f717469357f7b7b31adb60e0ef19faf3a76d",
+  "sim/dma_pair_ram_tb.sv": "bbc990142c359fe4d5224e8ce8ef325d3a289f97769c5d84cf0236ae60c9cfe2"
+ },
+ "simulation": {
+  "tool": "Icarus Verilog 13",
+  "bench": "sim/dma_pair_ram_tb.sv",
+  "reference": "palim_at_dma, palim_dma8237_compact and palim_ls612 of revision 257bddb with their module names changed, given as REFERENCE",
+  "runs": [
+   {
+    "mode": "+free=0, clock by clock against the reference",
+    "clocks": 400000,
+    "seed": 1,
+    "transfers": 6966,
+    "page_accesses": 957
+   },
+   {
+    "mode": "+free=0, clock by clock against the reference",
+    "clocks": 400000,
+    "seed": 3,
+    "transfers": 6194,
+    "page_accesses": 1365
+   },
+   {
+    "mode": "+free=1, accesses at any time",
+    "clocks": 400000,
+    "seed": 6,
+    "transfers": 9124,
+    "page_accesses": 2445,
+    "with_a_controller_at_work": 1794
+   },
+   {
+    "mode": "+free=1, accesses at any time",
+    "clocks": 400000,
+    "seed": 7,
+    "transfers": 10156,
+    "page_accesses": 2029,
+    "with_a_controller_at_work": 1462
+   }
+  ],
+  "other_benches": [
+   {
+    "bench": "sim/dma_compact_tb.sv",
+    "rounds": 2000,
+    "seed": 1,
+    "transfers": 38123,
+    "terminal_counts": 2195,
+    "register_reads": 100000
+   }
+  ],
+  "negative_controls": {
+   "palim_at_dma.sv": "10 of 10 rejected",
+   "palim_dma8237_compact.sv": "5 of 8 rejected",
+   "not_rejected": [
+    "q_fresh without ram_lent: a word read while the port was lent is never used in the pair, because a transfer waits a further clock for its page and the controller reads its word again in that clock",
+    "q_fresh without the write of the clock: no step of the controller uses the word in the clock after it writes one",
+    "ram_free during RESPONSE: the response is taken a clock later and nothing else changes; the bench with accesses at any time does not compare clocks"
+   ]
+  },
+  "lint": "Verilator 5.050 --lint-only -Wall, every top of rtl/all.f: clean"
+ },
+ "synthesis": {
+  "tool": "Quartus Prime Lite 21.1, fit, seed 1",
+  "device": "Cyclone IV E EP4CE22F17C8",
+  "design": "the PC AT pair inside a complete machine",
+  "before": {
+   "logic_elements": 610,
+   "registers": 147,
+   "m9k": 4
+  },
+  "after": {
+   "logic_elements": 663,
+   "registers": 160,
+   "m9k": 1
+  },
+  "inference": "palim_ram_pair alone: true dual port 64x18, one M9K, 2 logic elements"
+ },
+ "not_verified": [
+  "hardware",
+  "timing of a board other than the one named under synthesis"
+ ]
+}

@@ -1,0 +1,2647 @@
+{
+  "schema": "palimbit-fpga-component-v1",
+  "name": "palimPCPeripherals",
+  "rtl": {
+    "native": [
+      "rtl/chips/palim_pic8259.sv",
+      "rtl/chips/palim_dma8237.sv",
+      "rtl/chips/palim_uart8250.sv",
+      "rtl/chips/palim_uart_clock48.sv",
+      "rtl/amstrad/palim_amstrad_xt_keyboard.sv",
+      "rtl/amstrad/palim_amstrad_xt_keyboard_rx.sv",
+      "rtl/amstrad/palim_amstrad_xt_mouse.sv"
+    ],
+    "all": [
+      "rtl/chips/palim_pic8259.sv",
+      "rtl/chips/palim_dma8237.sv",
+      "rtl/chips/palim_uart8250.sv",
+      "rtl/chips/palim_uart_clock48.sv",
+      "rtl/amstrad/palim_amstrad_xt_keyboard.sv",
+      "rtl/amstrad/palim_amstrad_xt_keyboard_rx.sv",
+      "rtl/amstrad/palim_amstrad_xt_mouse.sv",
+      "rtl/chips/palim_pit_channel.sv",
+      "rtl/chips/palim_pit8253.sv",
+      "rtl/chips/palim_rtc146818.sv",
+      "rtl/chips/palim_rtc_clock48.sv",
+      "rtl/chips/palim_fdc765_seek_delay.sv",
+      "rtl/chips/palim_fdc765.sv",
+      "rtl/chips/palim_wd37c65.sv",
+      "rtl/chips/palim_ls612.sv",
+      "rtl/chips/palim_dma8237_compact.sv",
+      "rtl/chips/palim_ram_pair.sv",
+      "rtl/chips/palim_at_dma.sv",
+      "rtl/chips/palim_pit8254_counter.sv",
+      "rtl/chips/palim_pit8254_compact.sv",
+      "rtl/chips/palim_pit8254.sv",
+      "rtl/chips/palim_ata_disk.sv",
+      "rtl/chips/palim_ne558.sv",
+      "rtl/chips/palim_game_adapter.sv",
+      "rtl/chips/palim_ns16450_xin.sv",
+      "rtl/chips/palim_ns16450.sv",
+      "rtl/chips/palim_printer_adapter.sv",
+      "rtl/chips/palim_vl16c451.sv",
+      "rtl/chips/palim_ds1287_compact.sv",
+      "rtl/chips/palim_ds1287.sv",
+      "rtl/chips/palim_mpu401_uart.sv",
+      "rtl/chips/palim_isa_mpu401.sv",
+      "rtl/chips/palim_at_pic_compact.sv",
+      "rtl/chips/palim_mcs51.sv",
+      "rtl/storage/palim_battery_rtc.sv",
+      "rtl/storage/palim_battery_media.sv",
+      "rtl/storage/palim_time_packet.sv"
+    ],
+    "optional_pit": [
+      "rtl/chips/palim_pit_channel.sv",
+      "rtl/chips/palim_pit8253.sv"
+    ],
+    "optional_rtc": [
+      "rtl/chips/palim_rtc146818.sv",
+      "rtl/chips/palim_rtc_clock48.sv"
+    ],
+    "fdc_math_candidate": [
+      "rtl/chips/palim_fdc765_seek_delay.sv"
+    ],
+    "optional_wd37c65": [
+      "rtl/chips/palim_wd37c65.sv"
+    ],
+    "optional_at_pic_compact": [
+      "rtl/chips/palim_at_pic_compact.sv"
+    ],
+    "optional_at_dma": [
+      "rtl/chips/palim_dma8237.sv",
+      "rtl/chips/palim_ls612.sv",
+      "rtl/chips/palim_dma8237_compact.sv",
+      "rtl/chips/palim_ram_pair.sv",
+      "rtl/chips/palim_at_dma.sv"
+    ],
+    "optional_pit8254": [
+      "rtl/chips/palim_pit8254_counter.sv",
+      "rtl/chips/palim_pit8254_compact.sv",
+      "rtl/chips/palim_pit8254.sv"
+    ],
+    "optional_ata_disk": [
+      "rtl/chips/palim_ata_disk.sv"
+    ],
+    "optional_game_adapter": [
+      "rtl/chips/palim_ne558.sv",
+      "rtl/chips/palim_game_adapter.sv"
+    ],
+    "optional_ns16450": [
+      "rtl/chips/palim_ns16450_xin.sv",
+      "rtl/chips/palim_ns16450.sv"
+    ],
+    "optional_printer_adapter": [
+      "rtl/chips/palim_printer_adapter.sv"
+    ],
+    "optional_vl16c451": [
+      "rtl/chips/palim_vl16c451.sv"
+    ],
+    "optional_ds1287": [
+      "rtl/chips/palim_ds1287_compact.sv",
+      "rtl/chips/palim_ds1287.sv"
+    ],
+    "optional_mpu401_uart": [
+      "rtl/chips/palim_mpu401_uart.sv"
+    ],
+    "optional_isa_mpu401": [
+      "rtl/chips/palim_mpu401_uart.sv",
+      "rtl/chips/palim_isa_mpu401.sv"
+    ],
+    "optional_mcs51": [
+      "rtl/chips/palim_mcs51.sv"
+    ],
+    "optional_battery_file": [
+      "rtl/storage/palim_battery_rtc.sv",
+      "rtl/storage/palim_battery_media.sv",
+      "rtl/storage/palim_time_packet.sv"
+    ]
+  },
+  "assets": [],
+  "test_support_rtl": [
+    "sim/pic_lab.sv",
+    "sim/uart_lab.sv",
+    "sim/keyboard_lab.sv",
+    "sim/mouse_lab.sv",
+    "sim/fixtures/pc1512_system_control.sv",
+    "sim/pit_lab.sv",
+    "sim/rtc_lab.sv",
+    "sim/rtc_profiles_lab.sv",
+    "sim/reference/pc1512_rtc146818.sv",
+    "sim/reference/pc1640_rtc146818.sv",
+    "sim/rtc_bcd_math_lab.sv",
+    "sim/reference/previous_shared_rtc.sv",
+    "sim/rtc_calendar_math_lab.sv",
+    "sim/reference/uart_area_previous.sv",
+    "sim/reference/uart_clock_area_previous.sv",
+    "sim/reference/pc1512_uart8250.sv",
+    "sim/reference/pc1512_uart_clock.sv",
+    "sim/uart_equivalence_lab.sv",
+    "sim/fdc_lab.sv",
+    "sim/reference/palim_fdc765_previous.sv",
+    "sim/fdc_equivalence_lab.sv",
+    "sim/reference/palim_fdc765_split_previous.sv",
+    "sim/reference/palim_wd37c65_fdc765_previous.sv",
+    "sim/reference/palim_wd37c65_previous.sv",
+    "sim/wd37c65_equivalence_lab.sv",
+    "sim/wd37c65_clock_lab.sv",
+    "sim/reference/palim_pic8259_previous.sv",
+    "sim/pic_equivalence_lab.sv",
+    "sim/pic_pair_lab.sv",
+    "sim/reference/palim_dma8237_previous.sv",
+    "sim/dma_equivalence_lab.sv",
+    "sim/wd37c65_differential_lab.sv",
+    "sim/ns16450_lab.sv",
+    "sim/battery_file_lab.sv"
+  ],
+  "tests": {
+    "pic": {
+      "top": "cpu_pic_lab",
+      "cpp": "sim/pic_test.cpp",
+      "parameters": {}
+    },
+    "dma": {
+      "top": "palim_dma8237",
+      "cpp": "sim/dma_test.cpp",
+      "parameters": {}
+    },
+    "uart": {
+      "top": "cpu_uart_lab",
+      "cpp": "sim/uart_test.cpp",
+      "parameters": {}
+    },
+    "keyboard": {
+      "top": "cpu_keyboard_lab",
+      "cpp": "sim/keyboard_test.cpp",
+      "parameters": {}
+    },
+    "keyboard-pc1640": {
+      "top": "cpu_keyboard_lab",
+      "cpp": "sim/keyboard_test.cpp",
+      "parameters": {
+        "REPEAT_DELAY_MS": 500
+      }
+    },
+    "mouse": {
+      "top": "cpu_mouse_lab",
+      "cpp": "sim/mouse_test.cpp",
+      "parameters": {}
+    },
+    "pit": {
+      "top": "cpu_pit_lab",
+      "cpp": "sim/pit_test.cpp",
+      "parameters": {}
+    },
+    "uart-clock": {
+      "top": "palim_uart_clock48",
+      "cpp": "sim/uart_clock_test.cpp",
+      "parameters": {}
+    },
+    "rtc": {
+      "top": "cpu_rtc_lab",
+      "cpp": "sim/rtc_test.cpp",
+      "parameters": {}
+    },
+    "rtc-1512-profile": {
+      "top": "rtc_profiles_lab",
+      "cpp": "sim/rtc_profiles_test.cpp",
+      "parameters": {
+        "PROFILE1512": 1
+      }
+    },
+    "rtc-1640-profile": {
+      "top": "rtc_profiles_lab",
+      "cpp": "sim/rtc_profiles_test.cpp",
+      "parameters": {
+        "PROFILE1512": 0
+      }
+    },
+    "fdc-seek-delay": {
+      "top": "palim_fdc765_seek_delay",
+      "cpp": "sim/fdc_seek_delay_test.cpp",
+      "parameters": {}
+    },
+    "rtc-bcd-raw": {
+      "top": "rtc_bcd_math_lab",
+      "cpp": "sim/rtc_bcd_math_test.cpp",
+      "parameters": {}
+    },
+    "rtc-raw-0": {
+      "top": "rtc_profiles_lab",
+      "cpp": "sim/rtc_raw_profiles_test.cpp",
+      "parameters": {
+        "PROFILE1512": 0
+      }
+    },
+    "rtc-raw-1": {
+      "top": "rtc_profiles_lab",
+      "cpp": "sim/rtc_raw_profiles_test.cpp",
+      "parameters": {
+        "PROFILE1512": 1
+      }
+    },
+    "rtc-calendar-cones": {
+      "top": "rtc_calendar_math_lab",
+      "cpp": "sim/rtc_calendar_math_test.cpp",
+      "parameters": {}
+    },
+    "uart-equivalence": {
+      "top": "uart_equivalence_lab",
+      "cpp": "sim/uart_equivalence_test.cpp",
+      "parameters": {}
+    },
+    "fdc": {
+      "top": "fdc_lab",
+      "cpp": "sim/fdc_test.cpp",
+      "parameters": {}
+    },
+    "fdc-datasheet": {
+      "top": "fdc_lab",
+      "cpp": "sim/fdc_datasheet_test.cpp",
+      "parameters": {
+        "ENABLE_B": 1
+      }
+    },
+    "fdc-datasheet-80": {
+      "top": "fdc_lab",
+      "cpp": "sim/fdc_datasheet_test.cpp",
+      "parameters": {
+        "ENABLE_B": 1,
+        "A_CYLINDERS": 80
+      }
+    },
+    "fdc-args": {
+      "top": "fdc_lab",
+      "cpp": "sim/fdc_args_test.cpp",
+      "parameters": {}
+    },
+    "fdc-ready": {
+      "top": "fdc_lab",
+      "cpp": "sim/fdc_ready_test.cpp",
+      "parameters": {}
+    },
+    "fdc-refused-seek": {
+      "top": "fdc_lab",
+      "cpp": "sim/fdc_refused_seek_test.cpp",
+      "parameters": {}
+    },
+    "fdc-refused-seek-b": {
+      "top": "fdc_lab",
+      "cpp": "sim/fdc_refused_seek_test.cpp",
+      "parameters": {
+        "ENABLE_B": 1
+      }
+    },
+    "fdc-eot": {
+      "top": "fdc_lab",
+      "cpp": "sim/fdc_eot_test.cpp",
+      "parameters": {}
+    },
+    "fdc-eot-b": {
+      "top": "fdc_lab",
+      "cpp": "sim/fdc_eot_test.cpp",
+      "parameters": {
+        "ENABLE_B": 1
+      }
+    },
+    "fdc-ten-sectors": {
+      "top": "fdc_lab",
+      "cpp": "sim/fdc_ten_sectors_test.cpp",
+      "parameters": {
+        "ENABLE_B": 1
+      }
+    },
+    "fdc-fast": {
+      "top": "fdc_lab",
+      "cpp": "sim/fdc_fast_test.cpp",
+      "parameters": {
+        "ENABLE_B": 1
+      }
+    },
+    "fdc-no-drive": {
+      "top": "fdc_lab",
+      "cpp": "sim/fdc_no_drive_test.cpp",
+      "parameters": {
+        "ENABLE_B": 1
+      }
+    },
+    "fdc-b-40-cylinders": {
+      "top": "fdc_lab",
+      "cpp": "sim/fdc_b40_test.cpp",
+      "parameters": {
+        "ENABLE_B": 1
+      }
+    },
+    "fdc-80-cylinders": {
+      "top": "fdc_lab",
+      "cpp": "sim/fdc_80_cylinders_test.cpp",
+      "parameters": {
+        "A_CYLINDERS": 80
+      }
+    },
+    "fdc-equivalence": {
+      "top": "fdc_equivalence_lab",
+      "cpp": "sim/fdc_equivalence_test.cpp",
+      "parameters": {}
+    },
+    "fdc-equivalence-b": {
+      "top": "fdc_equivalence_lab",
+      "cpp": "sim/fdc_equivalence_test.cpp",
+      "parameters": {
+        "ENABLE_B": 1
+      }
+    },
+    "fdc-equivalence-80": {
+      "top": "fdc_equivalence_lab",
+      "cpp": "sim/fdc_equivalence_test.cpp",
+      "parameters": {
+        "A_CYLINDERS": 80
+      }
+    },
+    "fdc-equivalence-b80": {
+      "top": "fdc_equivalence_lab",
+      "cpp": "sim/fdc_equivalence_test.cpp",
+      "parameters": {
+        "ENABLE_B": 1,
+        "A_CYLINDERS": 80
+      }
+    },
+    "wd37c65": {
+      "top": "palim_wd37c65",
+      "cpp": "sim/wd37c65_test.cpp",
+      "parameters": {
+        "MISSING_MARK_CLOCKS": 480000
+      }
+    },
+    "wd37c65-datasheet": {
+      "top": "palim_wd37c65",
+      "cpp": "sim/wd37c65_datasheet_test.cpp",
+      "parameters": {
+        "MISSING_MARK_CLOCKS": 480000
+      }
+    },
+    "fdc-equivalence-split": {
+      "top": "fdc_equivalence_lab",
+      "cpp": "sim/fdc_equivalence_test.cpp",
+      "parameters": {
+        "REFERENCE": 1
+      }
+    },
+    "fdc-equivalence-split-b": {
+      "top": "fdc_equivalence_lab",
+      "cpp": "sim/fdc_equivalence_test.cpp",
+      "parameters": {
+        "ENABLE_B": 1,
+        "REFERENCE": 1
+      }
+    },
+    "fdc-equivalence-split-80": {
+      "top": "fdc_equivalence_lab",
+      "cpp": "sim/fdc_equivalence_test.cpp",
+      "parameters": {
+        "A_CYLINDERS": 80,
+        "REFERENCE": 1
+      }
+    },
+    "fdc-equivalence-split-b80": {
+      "top": "fdc_equivalence_lab",
+      "cpp": "sim/fdc_equivalence_test.cpp",
+      "parameters": {
+        "ENABLE_B": 1,
+        "A_CYLINDERS": 80,
+        "REFERENCE": 1
+      }
+    },
+    "wd37c65-equivalence": {
+      "top": "wd37c65_equivalence_lab",
+      "cpp": "sim/wd37c65_equivalence_test.cpp",
+      "parameters": {
+        "OVERRIDE": 0
+      }
+    },
+    "wd37c65-equivalence-short": {
+      "top": "wd37c65_equivalence_lab",
+      "cpp": "sim/wd37c65_equivalence_test.cpp",
+      "parameters": {
+        "OVERRIDE": 1
+      }
+    },
+    "wd37c65-clock-48": {
+      "top": "wd37c65_clock_lab",
+      "cpp": "sim/wd37c65_clock_test.cpp",
+      "parameters": {
+        "CLOCK_HZ": 48000000
+      }
+    },
+    "wd37c65-clock-28": {
+      "top": "wd37c65_clock_lab",
+      "cpp": "sim/wd37c65_clock_test.cpp",
+      "parameters": {
+        "CLOCK_HZ": 28125000
+      }
+    },
+    "wd37c65-clock-50": {
+      "top": "wd37c65_clock_lab",
+      "cpp": "sim/wd37c65_clock_test.cpp",
+      "parameters": {
+        "CLOCK_HZ": 50000000
+      }
+    },
+    "wd37c65-clock-80": {
+      "top": "wd37c65_clock_lab",
+      "cpp": "sim/wd37c65_clock_test.cpp",
+      "parameters": {
+        "CLOCK_HZ": 80000000
+      }
+    },
+    "wd37c65-differential": {
+      "top": "wd37c65_differential_lab",
+      "cpp": "sim/wd37c65_differential_test.cpp",
+      "parameters": {
+        "CLOCK_HZ": 12000000
+      }
+    },
+    "pic-at-pair": {
+      "top": "pic_pair_lab",
+      "cpp": "sim/pic_pair_test.cpp",
+      "parameters": {}
+    },
+    "at-pic-compact-poll": {
+      "top": "palim_at_pic_compact",
+      "cpp": "sim/at_pic_compact_poll_test.cpp",
+      "parameters": {}
+    },
+    "pic-equivalence": {
+      "top": "pic_equivalence_lab",
+      "cpp": "sim/pic_equivalence_test.cpp",
+      "parameters": {
+        "MODE": 0
+      }
+    },
+    "pic-equivalence-cascade-single": {
+      "top": "pic_equivalence_lab",
+      "cpp": "sim/pic_equivalence_test.cpp",
+      "parameters": {
+        "MODE": 1
+      }
+    },
+    "dma-equivalence": {
+      "top": "dma_equivalence_lab",
+      "cpp": "sim/dma_equivalence_test.cpp",
+      "parameters": {
+        "MODE": 0
+      }
+    },
+    "dma-equivalence-plain": {
+      "top": "dma_equivalence_lab",
+      "cpp": "sim/dma_equivalence_test.cpp",
+      "parameters": {
+        "MODE": 1
+      }
+    },
+    "dma-at-pair": {
+      "top": "palim_at_dma",
+      "cpp": "sim/dma_at_pair_test.cpp",
+      "parameters": {}
+    },
+    "dma-plain": {
+      "top": "palim_dma8237_core",
+      "cpp": "sim/dma_plain_test.cpp",
+      "parameters": {
+        "PLAIN": 1
+      }
+    },
+    "pit8254": {
+      "top": "palim_pit8254",
+      "cpp": "sim/pit8254_test.cpp",
+      "parameters": {}
+    },
+    "pit8254-at": {
+      "top": "palim_pit8254",
+      "cpp": "sim/pit8254_at_test.cpp",
+      "parameters": {}
+    },
+    "ata-disk": {
+      "top": "palim_ata_disk",
+      "cpp": "sim/ata_disk_test.cpp",
+      "parameters": {
+        "CLOCK_HZ": 8000000,
+        "POWER_ON_US": 3,
+        "RESET_US": 2,
+        "BUSY_CLOCKS": 4,
+        "POWER_DOWN_UNIT_US": 10
+      }
+    },
+    "ata-disk-timing": {
+      "top": "palim_ata_disk",
+      "cpp": "sim/ata_disk_timing_test.cpp",
+      "parameters": {
+        "CLOCK_HZ": 8000000
+      }
+    },
+    "ne558": {
+      "top": "palim_ne558",
+      "cpp": "sim/ne558_test.cpp",
+      "parameters": {
+        "TICK_HZ": 48000000,
+        "CAP_PF": 10000,
+        "TIME_CONSTANT_PERMILLE": 1000
+      }
+    },
+    "game-adapter": {
+      "top": "palim_game_adapter",
+      "cpp": "sim/game_adapter_test.cpp",
+      "parameters": {}
+    },
+    "ns16450": {
+      "top": "ns16450_lab",
+      "cpp": "sim/ns16450_test.cpp",
+      "parameters": {
+        "CLOCK_HZ": 80000000
+      }
+    },
+    "ns16450-48": {
+      "top": "ns16450_lab",
+      "cpp": "sim/ns16450_test.cpp",
+      "parameters": {
+        "CLOCK_HZ": 48000000
+      }
+    },
+    "printer-adapter": {
+      "top": "palim_printer_adapter",
+      "cpp": "sim/printer_adapter_test.cpp",
+      "parameters": {}
+    },
+    "vl16c451": {
+      "top": "palim_vl16c451",
+      "cpp": "sim/vl16c451_test.cpp",
+      "parameters": {}
+    },
+    "ds1287": {
+      "top": "palim_ds1287",
+      "cpp": "sim/ds1287_test.cpp",
+      "parameters": {}
+    },
+    "mpu401-uart": {
+      "top": "palim_mpu401_uart",
+      "cpp": "sim/mpu401_uart_test.cpp",
+      "parameters": {}
+    },
+    "battery-file": {
+      "top": "battery_file_lab",
+      "cpp": "sim/battery_file_test.cpp",
+      "headers": [
+        "sim/battery_file_board.hpp"
+      ],
+      "parameters": {}
+    },
+    "battery-time": {
+      "top": "battery_file_lab",
+      "cpp": "sim/battery_time_test.cpp",
+      "headers": [
+        "sim/battery_file_board.hpp"
+      ],
+      "parameters": {
+        "PLACE": 3,
+        "BOARD_TIME": 1
+      }
+    },
+    "battery-time-century": {
+      "top": "battery_file_lab",
+      "cpp": "sim/battery_time_test.cpp",
+      "headers": [
+        "sim/battery_file_board.hpp"
+      ],
+      "parameters": {
+        "PLACE": 3,
+        "STAMP": "64'h2ffc00",
+        "BOARD_TIME": 1,
+        "CENTURY": 1
+      }
+    }
+  },
+  "negative_controls": {
+    "pic-EOI": {
+      "suite": "pic",
+      "path": "rtl/chips/palim_pic8259.sv",
+      "old": "isr[eoi_level[2:0]]<=0",
+      "new": "isr[eoi_level[2:0]]<=1",
+      "expected": "non-specific EOI clears service"
+    },
+    "pic-poll-freeze": {
+      "suite": "pic",
+      "path": "rtl/chips/palim_pic8259.sv",
+      "old": "poll_found ? {1'b1,4'b0,poll_winner}",
+      "new": "found ? {1'b1,4'b0,winner}",
+      "expected": "poll result frozen at the OCW3 write"
+    },
+    "dma-count": {
+      "suite": "dma",
+      "path": "rtl/chips/palim_dma8237.sv",
+      "old": "count[channel]<=count[channel]-1'b1;",
+      "new": "count[channel]<=count[channel]-2'd2;",
+      "expected": "count advances once"
+    },
+    "uart-overrun": {
+      "suite": "uart",
+      "path": "rtl/chips/palim_uart8250.sv",
+      "old": "rbr<=rx_data;dr<=1;",
+      "new": "if(!dr)rbr<=rx_data;dr<=1;",
+      "expected": "overrun destroys previous RBR"
+    },
+    "keyboard-order": {
+      "suite": "keyboard",
+      "path": "rtl/amstrad/palim_amstrad_xt_keyboard.sv",
+      "old": "fifo[rdptr][7]",
+      "new": "fifo[rdptr][0]",
+      "expected": "host make serialized"
+    },
+    "keyboard-repeat-delay": {
+      "suite": "keyboard-pc1640",
+      "path": "rtl/amstrad/palim_amstrad_xt_keyboard.sv",
+      "old": "repeat_us<=REPEAT_DELAY_US",
+      "new": "repeat_us<=20'd999999",
+      "expected": "received key IRQ and ACK"
+    },
+    "mouse-clear": {
+      "suite": "mouse",
+      "path": "rtl/amstrad/palim_amstrad_xt_mouse.sv",
+      "old": "accept && write && address==0",
+      "new": "accept && address==0",
+      "expected": "read preserves count"
+    },
+    "pit-latch": {
+      "suite": "pit",
+      "path": "rtl/chips/palim_pit_channel.sv",
+      "old": "if(!latched)begin latch_value<=count;",
+      "new": "if(1)begin latch_value<=count;",
+      "expected": "latch second byte"
+    },
+    "pit-gate": {
+      "suite": "pit",
+      "path": "rtl/chips/palim_pit_channel.sv",
+      "old": "|| gate_sample))begin",
+      "new": "|| 1'b1))begin",
+      "expected": "gate stops count"
+    },
+    "uart-clock-ratio": {
+      "suite": "uart-clock",
+      "path": "rtl/chips/palim_uart_clock48.sv",
+      "old": "10'd24",
+      "new": "10'd25",
+      "expected": "UART oscillator ratio"
+    },
+    "rtc-C-clear": {
+      "suite": "rtc",
+      "path": "rtl/chips/palim_rtc146818.sv",
+      "old": "(clear_flags ? 3'b0:flags)|events",
+      "new": "flags|events",
+      "expected": "accepted C read clears"
+    },
+    "rtc-NVR-address": {
+      "suite": "rtc",
+      "path": "rtl/chips/palim_rtc146818.sv",
+      "old": "nv_q<=nvram[index]",
+      "new": "nv_q<=nvram[index ^ 6'd1]",
+      "expected": "all50 NVR bytes all256 values"
+    },
+    "rtc-seed-policy": {
+      "suite": "rtc-1512-profile",
+      "path": "rtl/chips/palim_rtc146818.sv",
+      "old": "if(!seed_preserve_calendar)autumn_done<=0;",
+      "new": "autumn_done<=0;",
+      "expected": "RTC profile cycle equivalence"
+    },
+    "fdc-seek-factor": {
+      "suite": "fdc-seek-delay",
+      "path": "rtl/chips/palim_fdc765_seek_delay.sv",
+      "old": "steps*7'd125",
+      "new": "steps*7'd124",
+      "expected": "FDC seek arithmetic mismatch"
+    },
+    "rtc-bcd-raw": {
+      "suite": "rtc-bcd-raw",
+      "path": "rtl/chips/palim_rtc146818.sv",
+      "old": "if(raw[7:4]>=4'd9)",
+      "new": "if(raw[7:4]>=4'd8)",
+      "expected": "BCD raw arithmetic mismatch"
+    },
+    "rtc-calendar-alias": {
+      "suite": "rtc-calendar-cones",
+      "path": "rtl/chips/palim_rtc146818.sv",
+      "old": "ram[8]==8'h0c",
+      "new": "ram[8]==8'hfe",
+      "expected": "RTC calendar cone mismatch"
+    },
+    "uart-parity-prefix": {
+      "suite": "uart",
+      "path": "rtl/chips/palim_uart8250.sv",
+      "old": "^v[4:0]",
+      "new": "^v[3:0]",
+      "expected": "external receive formats"
+    },
+    "fdc-ten-sectors": {
+      "suite": "fdc-ten-sectors",
+      "path": "rtl/chips/palim_fdc765.sv",
+      "old": "unit_10spt ? 8'd10:8'd9",
+      "new": "unit_10spt ? 8'd9:8'd9",
+      "expected": "unexpected FDC result before data"
+    },
+    "fdc-ready-attention": {
+      "suite": "fdc-ready",
+      "path": "rtl/chips/palim_fdc765.sv",
+      "old": "ready_sample[0] ? 8'hc0:8'hc8",
+      "new": "ready_sample[0] ? 8'hc8:8'hc0",
+      "expected": "READY lost"
+    },
+    "fdc-refused-seek-shared": {
+      "suite": "fdc-refused-seek",
+      "path": "rtl/chips/palim_fdc765.sv",
+      "old": "refused_head[args[0][1:0]]<=args[0][2];irq_pending<=1;",
+      "new": "refused_head[args[0][1:0]]<=args[0][2];irq_pending<=1;seek_pending<=0;",
+      "expected": "both units show a pending seek"
+    },
+    "fdc-eot-refused": {
+      "suite": "fdc-eot",
+      "path": "rtl/chips/palim_fdc765.sv",
+      "old": "(op==2 && args[5]<args[3])",
+      "new": "args[5]<args[3]",
+      "expected": "R 1 EOT 0 STP 255 SPT 9 TC after 9: transfer ended after 0 bytes"
+    },
+    "fdc-eot-passed": {
+      "suite": "fdc-eot",
+      "path": "rtl/chips/palim_fdc765.sv",
+      "old": "if(!last_sector)begin",
+      "new": "if(!last_sector && sector<eot)begin",
+      "expected": "R 1 EOT 0 STP 255 SPT 9 TC after 9: transfer ended after 512 bytes"
+    },
+    "fdc-eot-result-id": {
+      "suite": "fdc-eot",
+      "path": "rtl/chips/palim_fdc765.sv",
+      "old": "if(sector!=eot)result7(",
+      "new": "if(sector<eot)result7(",
+      "expected": "TC after 9: result 0 0 0 1 0 1 2"
+    },
+    "fdc-eot-scan-step": {
+      "suite": "fdc-eot",
+      "path": "rtl/chips/palim_fdc765.sv",
+      "old": "wire last_sector=sector==eot || (scanning && scan_step_two && sector+8'd1==eot);",
+      "new": "wire last_sector=sector==eot;",
+      "expected": "STP 2"
+    },
+    "fdc-eot-read-track": {
+      "suite": "fdc-eot",
+      "path": "rtl/chips/palim_fdc765.sv",
+      "old": " || (op==2 && args[5]<args[3]))",
+      "new": ")",
+      "expected": "READ A TRACK: no data"
+    },
+    "fdc-80-cylinders": {
+      "suite": "fdc-80-cylinders",
+      "path": "rtl/chips/palim_fdc765.sv",
+      "old": "(op==15 && args[1]>A_LAST_CYLINDER)",
+      "new": "(op==15 && args[1]>39)",
+      "expected": "80-cylinder seek"
+    },
+    "fdc-equivalence-tie-off": {
+      "suite": "fdc-equivalence",
+      "path": "rtl/chips/palim_fdc765.sv",
+      "old": ".timebase(6'd47)",
+      "new": ".timebase(6'd46)",
+      "expected": "FDC cycle equivalence"
+    },
+    "wd37c65-recalibrate-steps": {
+      "suite": "wd37c65",
+      "path": "rtl/chips/palim_wd37c65.sv",
+      "old": "else if(steps[su]==7'd77)",
+      "new": "else if(steps[su]==7'd80)",
+      "expected": "recalibrate ST0 112"
+    },
+    "wd37c65-disk-change-polarity": {
+      "suite": "wd37c65",
+      "path": "rtl/chips/palim_wd37c65.sv",
+      "old": "io_rdata<={dchg_enable && dchg_low,7'b0}",
+      "new": "io_rdata<={dchg_enable && !dchg_low,7'b0}",
+      "expected": "changed: bit 7 high"
+    },
+    "wd37c65-rate": {
+      "suite": "wd37c65",
+      "path": "rtl/chips/palim_wd37c65.sv",
+      "old": "rate500 ? STEP500",
+      "new": "rate500 ? STEP250",
+      "expected": "500 kbit/s byte slot"
+    },
+    "wd37c65-dmaen": {
+      "suite": "wd37c65",
+      "path": "rtl/chips/palim_wd37c65.sv",
+      "old": "((mode_r==SPECIAL || mode_r==AT) && dmaen)",
+      "new": "(mode_r==SPECIAL || mode_r==AT)",
+      "expected": "withheld without DMAEN"
+    },
+    "fdc-scan-first-difference": {
+      "suite": "fdc-datasheet",
+      "path": "rtl/chips/palim_fdc765.sv",
+      "old": "scan_relation<=scan_relation | {buffer",
+      "new": "scan_relation<=scan_relation!=0 ? scan_relation:{buffer",
+      "expected": "scan: ST2"
+    },
+    "fdc-scan-disk-mask": {
+      "suite": "fdc-datasheet",
+      "path": "rtl/chips/palim_fdc765.sv",
+      "old": "scan_masked=buffer==8'hff || ",
+      "new": "scan_masked=",
+      "expected": "scan: ST2"
+    },
+    "fdc-side-from-h": {
+      "suite": "fdc-datasheet",
+      "path": "rtl/chips/palim_fdc765.sv",
+      "old": "args[2]!={7'b0,args[0][2]} ||",
+      "new": "args[2]>1 ||",
+      "expected": "no data for H 1"
+    },
+    "fdc-format-h": {
+      "suite": "fdc-datasheet",
+      "path": "rtl/chips/palim_fdc765.sv",
+      "old": "=={7'b0,head[0]};",
+      "new": "<=1;",
+      "expected": "FORMAT never writes the other side"
+    },
+    "fdc-busy-until-sense": {
+      "suite": "fdc-datasheet",
+      "path": "rtl/chips/palim_fdc765.sv",
+      "old": "{2'b0,seek_active_b || seek_pending_b,seek_active || seek_pending};",
+      "new": "{2'b0,seek_active_b,seek_active};",
+      "expected": "busy until SENSE INTERRUPT STATUS"
+    },
+    "fdc-recalibrate-77": {
+      "suite": "fdc-datasheet",
+      "path": "rtl/chips/palim_fdc765.sv",
+      "old": "ENABLE_B!=0 ? 77:0",
+      "new": "ENABLE_B!=0 ? 0:0",
+      "expected": "recalibrate drive 1 from 78"
+    },
+    "fdc-fast-byte-time": {
+      "suite": "fdc-fast",
+      "path": "rtl/chips/palim_fdc765.sv",
+      "old": "wire byte_due=byte_timer==0 || fast;",
+      "new": "wire byte_due=byte_timer==0;",
+      "expected": "fast at least 4 times quicker: read 3 sectors"
+    },
+    "fdc-fast-step-time": {
+      "suite": "fdc-fast",
+      "path": "rtl/chips/palim_fdc765.sv",
+      "old": "else if(!seek_load && seek_delay!=0 && !fast)seek_delay<=",
+      "new": "else if(!seek_load && seek_delay!=0)seek_delay<=",
+      "expected": "fast: motion_active ends within a controller microsecond"
+    },
+    "fdc-no-drive-wrapper": {
+      "suite": "fdc-no-drive",
+      "path": "rtl/chips/palim_fdc765.sv",
+      "old": ".ext_no_track0(no_drive)",
+      "new": ".ext_no_track0(2'b0)",
+      "expected": "absent B: RECALIBRATE ST0 71h"
+    },
+    "fdc-no-drive-geometry-gate": {
+      "suite": "fdc-no-drive",
+      "path": "rtl/chips/palim_fdc765.sv",
+      "old": "wire unit_no_track0=active_unit==1 ? ext_no_track0[1]:ext_no_track0[0];",
+      "new": "wire unit_no_track0=ext_geometry && (active_unit==1 ? ext_no_track0[1]:ext_no_track0[0]);",
+      "expected": "absent B: RECALIBRATE ST0 71h"
+    },
+    "fdc-no-drive-77-steps": {
+      "suite": "fdc-no-drive",
+      "path": "rtl/chips/palim_fdc765.sv",
+      "old": "8'(RECAL_STEPS):8'd77;",
+      "new": "8'd255:8'd255;",
+      "expected": "absent B RECALIBRATE: 77 step times"
+    },
+    "fdc-b-40-cylinders-limit": {
+      "suite": "fdc-b-40-cylinders",
+      "path": "rtl/chips/palim_fdc765.sv",
+      "old": "b_40_cylinders ? 8'd39:8'd79;",
+      "new": "b_40_cylinders ? 8'd79:8'd79;",
+      "expected": "SEEK B to 40"
+    },
+    "fdc-equivalence-timer-tick": {
+      "suite": "fdc-equivalence-split",
+      "path": "rtl/chips/palim_fdc765.sv",
+      "old": ".timer_tick(1'b1)",
+      "new": ".timer_tick(1'b0)",
+      "expected": "FDC cycle equivalence"
+    },
+    "wd37c65-equivalence-timebase": {
+      "suite": "wd37c65-equivalence",
+      "path": "sim/reference/palim_wd37c65_fdc765_previous.sv",
+      "old": "6'(CLOCK_HZ/1_200_000-1)",
+      "new": "6'(CLOCK_HZ/1_200_000-2)",
+      "expected": "WD37C65 cycle equivalence"
+    },
+    "wd37c65-equivalence-missing-default": {
+      "suite": "wd37c65-equivalence",
+      "path": "sim/reference/palim_wd37c65_fdc765_previous.sv",
+      "old": "64'd2+64'd2)/64'd5",
+      "new": "64'd2+64'd2)/64'd6",
+      "expected": "WD37C65 cycle equivalence"
+    },
+    "wd37c65-clock-300": {
+      "suite": "wd37c65-clock-28",
+      "path": "rtl/chips/palim_wd37c65.sv",
+      "old": "STEP300=PB'(2_400_000/G)",
+      "new": "STEP300=PB'(2_000_000/G)",
+      "expected": "300 kbit/s: controller microseconds"
+    },
+    "wd37c65-clock-byte-slot": {
+      "suite": "wd37c65-clock-50",
+      "path": "rtl/chips/palim_wd37c65.sv",
+      "old": "wire due=mclk && bt>=7'd63;",
+      "new": "wire due=mclk && bt>=7'd62;",
+      "expected": "500 kbit/s byte time"
+    },
+    "wd37c65-clock-missing": {
+      "suite": "wd37c65-clock-28",
+      "path": "rtl/chips/palim_wd37c65.sv",
+      "old": "64'd2+64'd2)/64'd5",
+      "new": "64'd2+64'd2)/64'd4",
+      "expected": "missing address mark time"
+    },
+    "wd37c65-clock-media-timeout": {
+      "suite": "wd37c65-clock-50",
+      "path": "rtl/chips/palim_wd37c65.sv",
+      "old": "64'd24_000_000)/64'd48_000_000",
+      "new": "64'd24_000_000)/64'd28_125_000",
+      "expected": "backend timeout"
+    },
+    "pic-cascade-cas-compare": {
+      "suite": "pic-at-pair",
+      "path": "rtl/chips/palim_pic8259.sv",
+      "old": "wire addressed=cas_in==icw3[2:0];",
+      "new": "wire addressed=cas_in==icw3[3:1];",
+      "expected": "slave vector for IRQ8"
+    },
+    "pic-cascade-cas-value": {
+      "suite": "pic-at-pair",
+      "path": "rtl/chips/palim_pic8259.sv",
+      "old": "begin cas_out<=winner;cas_drive<=1;end",
+      "new": "begin cas_out<=3'd0;cas_drive<=1;end",
+      "expected": "slave vector for IRQ8"
+    },
+    "pic-cascade-master-silent": {
+      "suite": "pic-at-pair",
+      "path": "rtl/chips/palim_pic8259.sv",
+      "old": "(slave ? addressed:!cas_drive)",
+      "new": "(slave ? addressed:1'b1)",
+      "expected": "two vector drivers for IRQ8"
+    },
+    "pic-cascade-icw3-step": {
+      "suite": "pic-at-pair",
+      "path": "rtl/chips/palim_pic8259.sv",
+      "old": "init_state<=cascade_mode ? 3'd3:3'd2;",
+      "new": "init_state<=3'd2;",
+      "expected": "IBM AT initialization"
+    },
+    "pic-cascade-slave-isr": {
+      "suite": "pic-at-pair",
+      "path": "rtl/chips/palim_pic8259.sv",
+      "old": "if(found && !slave)begin",
+      "new": "if(found)begin",
+      "expected": "unaddressed slave keeps its request"
+    },
+    "pic-cascade-sfnm": {
+      "suite": "pic-at-pair",
+      "path": "rtl/chips/palim_pic8259.sv",
+      "old": "if(service_mask[j] && !fully_nested[j])blocked=1;",
+      "new": "if(service_mask[j])blocked=1;",
+      "expected": "SFNM: higher slave level"
+    },
+    "pic-equivalence-sngl": {
+      "suite": "pic-equivalence",
+      "path": "rtl/chips/palim_pic8259.sv",
+      "old": "init_state<=wdata[0] && (wdata[1] || CASCADE!=0)",
+      "new": "init_state<=wdata[0] && (wdata[1] || CASCADE==0)",
+      "expected": "PIC cycle equivalence"
+    },
+    "pic-equivalence-sngl-error": {
+      "suite": "pic-equivalence",
+      "path": "rtl/chips/palim_pic8259.sv",
+      "old": "(!wdata[1] && CASCADE==0) || !wdata[0]",
+      "new": "!wdata[0]",
+      "expected": "PIC cycle equivalence"
+    },
+    "pic-equivalence-drive-phase": {
+      "suite": "pic-equivalence",
+      "path": "rtl/chips/palim_pic8259.sv",
+      "old": "wire drive=ack_phase==1 &&",
+      "new": "wire drive=ack_phase!=0 &&",
+      "expected": "PIC cycle equivalence"
+    },
+    "pic-equivalence-sp-strap": {
+      "suite": "pic-equivalence-cascade-single",
+      "path": "rtl/chips/palim_pic8259.sv",
+      "old": "wire slave=cascade_mode && !(buffered ? buffer_master:sp);",
+      "new": "wire slave=!(buffered ? buffer_master:sp);",
+      "expected": "PIC cycle equivalence"
+    },
+    "pic-cascade-slave-rotate": {
+      "suite": "pic-at-pair",
+      "path": "rtl/chips/palim_pic8259.sv",
+      "old": "if(slave && !addressed)selected_valid<=0;",
+      "new": "if(slave && !addressed)begin end",
+      "expected": "unaddressed slave does not rotate on AEOI"
+    },
+    "at-pic-compact-poll-at-read": {
+      "suite": "at-pic-compact-poll",
+      "path": "rtl/chips/palim_at_pic_compact.sv",
+      "old": "data<={poll_found[u],4'b0,poll_winner[u] & {3{poll_found[u]}}};",
+      "new": "data<={found[u],4'b0,winner[u] & {3{found[u]}}};",
+      "expected": "poll result frozen at the OCW3 write"
+    },
+    "at-pic-compact-poll-isr": {
+      "suite": "at-pic-compact-poll",
+      "path": "rtl/chips/palim_at_pic_compact.sv",
+      "old": "polled && poll_found[u] && level==poll_winner[u];",
+      "new": "polled && found[u] && level==winner[u];",
+      "expected": "ISR of the frozen level"
+    },
+    "dma-equivalence-page-bits": {
+      "suite": "dma-equivalence",
+      "path": "rtl/chips/palim_dma8237.sv",
+      "old": "wire [3:0] selected_page=PLAIN!=0 ? 4'd0 :",
+      "new": "wire [3:0] selected_page=PLAIN==0 ? 4'd0 :",
+      "expected": "DMA cycle equivalence"
+    },
+    "dma-equivalence-page-decode": {
+      "suite": "dma-equivalence",
+      "path": "rtl/chips/palim_dma8237.sv",
+      "old": "else if(io_write && PLAIN==0)case",
+      "new": "else if(io_write && PLAIN!=0)case",
+      "expected": "DMA cycle equivalence"
+    },
+    "dma-equivalence-withdraw": {
+      "suite": "dma-equivalence",
+      "path": "rtl/chips/palim_dma8237.sv",
+      "old": "else if(PLAIN!=0 && !pending)begin",
+      "new": "else if(!pending)begin",
+      "expected": "DMA cycle equivalence"
+    },
+    "dma-cascade-type": {
+      "suite": "dma",
+      "path": "rtl/chips/palim_dma8237.sv",
+      "old": "&& mode[selected][7:6]!=3)",
+      "new": "&& 1'b1)",
+      "expected": "cascade grant without own byte"
+    },
+    "dma-equivalence-plain-page-bits": {
+      "suite": "dma-equivalence-plain",
+      "path": "rtl/chips/palim_dma8237.sv",
+      "old": "wire [3:0] selected_page=PLAIN!=0 ? 4'd0 :",
+      "new": "wire [3:0] selected_page=PLAIN!=0 ? 4'd1 :",
+      "expected": "DMA cycle equivalence"
+    },
+    "dma-plain-withdraw": {
+      "suite": "dma-plain",
+      "path": "rtl/chips/palim_dma8237.sv",
+      "old": "else if(PLAIN!=0 && !pending)begin",
+      "new": "else if(PLAIN!=0 && 1'b0)begin",
+      "expected": "withdrawn DREQ drops HRQ without a transfer"
+    },
+    "dma-plain-rotate": {
+      "suite": "dma-plain",
+      "path": "rtl/chips/palim_dma8237.sv",
+      "old": "if(command[4] && !withdrawn)priority_base",
+      "new": "if(command[4])priority_base",
+      "expected": "withdrawn request does not rotate priority"
+    },
+    "dma-plain-cascade-type": {
+      "suite": "dma-plain",
+      "path": "rtl/chips/palim_dma8237.sv",
+      "old": "&& mode[selected][7:6]!=3)",
+      "new": "&& 1'b1)",
+      "expected": "cascade mode ignores the transfer type bits"
+    },
+    "dma-plain-page-decode": {
+      "suite": "dma-plain",
+      "path": "rtl/chips/palim_dma8237.sv",
+      "old": "else if(io_write && PLAIN==0)case",
+      "new": "else if(io_write)case",
+      "expected": "slave error ownership"
+    },
+    "at-dma-word-address": {
+      "suite": "dma-at-pair",
+      "path": "rtl/chips/palim_at_dma.sv",
+      "old": "{page[7:1],offset,1'b0}",
+      "new": "{page[7:0],offset}",
+      "expected": "128 KiB word block"
+    },
+    "at-dma-page-map": {
+      "suite": "dma-at-pair",
+      "path": "rtl/chips/palim_at_dma.sv",
+      "old": "ch==1 ? 3'd3 : ch==2 ? 3'd1",
+      "new": "ch==1 ? 3'd3 : ch==2 ? 3'd2",
+      "expected": "channel 2 byte address and page"
+    },
+    "at-dma-cascade-hlda": {
+      "suite": "dma-at-pair",
+      "path": "rtl/chips/palim_at_dma.sv",
+      "old": ".grant(!c2_dack_n[0])",
+      "new": ".grant(grant)",
+      "expected": "AT priority order"
+    },
+    "at-dma-controller2-a1": {
+      "suite": "dma-at-pair",
+      "path": "rtl/chips/palim_at_dma.sv",
+      "old": ".io_address({6'd0,io_address[4:1]})",
+      "new": ".io_address({6'd0,io_address[3:0]})",
+      "expected": "POST"
+    },
+    "at-dma-ls612-index": {
+      "suite": "dma-at-pair",
+      "path": "rtl/chips/palim_ls612.sv",
+      "old": "registers[io_address]<=io_wdata",
+      "new": "registers[io_address^4'd1]<=io_wdata",
+      "expected": "POST: page register write/read"
+    },
+    "at-dma-terminal-count": {
+      "suite": "dma-at-pair",
+      "path": "rtl/chips/palim_at_dma.sv",
+      "old": "assign tc_pulse=c1_tc || c2_tc;",
+      "new": "assign tc_pulse=c2_tc;",
+      "expected": "five transfers, one terminal count"
+    },
+    "pit8254-mode3-odd": {
+      "suite": "pit8254",
+      "path": "rtl/chips/palim_pit8254_counter.sv",
+      "old": "if(odd && out)begin ce<=0;odd_extra<=1;end",
+      "new": "if(1'b0)begin ce<=0;odd_extra<=1;end",
+      "expected": "Figure 18 middle (odd count)"
+    },
+    "pit8254-null-count": {
+      "suite": "pit8254",
+      "path": "rtl/chips/palim_pit8254_counter.sv",
+      "old": "null_count<=1;written<=1;",
+      "new": "written<=1;",
+      "expected": "Figure 12 note 2"
+    },
+    "pit8254-status-first": {
+      "suite": "pit8254",
+      "path": "rtl/chips/palim_pit8254_counter.sv",
+      "old": "assign rdata=sl_valid ? sl :",
+      "new": "assign rdata=1'b0 ? sl :",
+      "expected": "Figure 13: counter 0 status"
+    },
+    "pit8254-latch-once": {
+      "suite": "pit8254",
+      "path": "rtl/chips/palim_pit8254_counter.sv",
+      "old": "if(latch_count && !ol_valid)",
+      "new": "if(latch_count)",
+      "expected": "latched LSB"
+    },
+    "pit8254-mode2-reload": {
+      "suite": "pit8254",
+      "path": "rtl/chips/palim_pit8254_counter.sv",
+      "old": "if(ce==16'd1)begin ce<=cr;null_count<=0;out<=1;end",
+      "new": "if(ce==16'd0)begin ce<=cr;null_count<=0;out<=1;end",
+      "expected": "Figure 17 top"
+    },
+    "pit8254-count-at-first-load": {
+      "suite": "pit8254",
+      "path": "rtl/chips/palim_pit8254_counter.sv",
+      "old": "if(!loaded && !(tick && load_pending))",
+      "new": "if(!loaded)",
+      "expected": "new count waits for the end of the period"
+    },
+    "pit8254-trigger-flip-flop": {
+      "suite": "pit8254",
+      "path": "rtl/chips/palim_pit8254_counter.sv",
+      "old": "wire trig_now=trigger || (gate && !gate_q);",
+      "new": "wire trig_now=gate && !gate_q;",
+      "expected": "Figure 16 top"
+    },
+    "pit8254-mode4-one-strobe": {
+      "suite": "pit8254",
+      "path": "rtl/chips/palim_pit8254_counter.sv",
+      "old": "ce<=next1;if(next1==0 && strobe_armed)begin out<=0;strobe_armed<=0;end",
+      "new": "ce<=next1;if(next1==0)begin out<=0;strobe_armed<=0;end",
+      "expected": "no second strobe after the counter wraps"
+    },
+    "pit8254-bcd-borrow": {
+      "suite": "pit8254",
+      "path": "rtl/chips/palim_pit8254_counter.sv",
+      "old": "q[3:0]=borrow ? d0[3:0]+4'd10:d0[3:0];",
+      "new": "q[3:0]=borrow ? d0[3:0]+4'd6:d0[3:0];",
+      "expected": "BCD mode 3 counts down by two"
+    },
+    "pit8254-mode0-first-byte": {
+      "suite": "pit8254",
+      "path": "rtl/chips/palim_pit8254_counter.sv",
+      "old": "if(mode==3'd0)begin holding<=1;load_pending<=0;out<=0;end",
+      "new": "if(1'b0)begin holding<=1;load_pending<=0;out<=0;end",
+      "expected": "first byte sets OUT low at once"
+    },
+    "pit8254-control-out": {
+      "suite": "pit8254",
+      "path": "rtl/chips/palim_pit8254_counter.sv",
+      "old": "out<=data[3:1]!=3'd0;",
+      "new": "out<=1'b1;",
+      "expected": "Figure 15: OUT low after the control word"
+    },
+    "pit8254-readback-select": {
+      "suite": "pit8254-at",
+      "path": "rtl/chips/palim_pit8254.sv",
+      "old": ".latch_status(readback && !wdata[4] && wdata[c+1])",
+      "new": ".latch_status(readback && !wdata[4] && wdata[c])",
+      "expected": "read-back status of the three AT counters"
+    },
+    "pit8254-unlatch": {
+      "suite": "pit8254",
+      "path": "rtl/chips/palim_pit8254_counter.sv",
+      "old": "if(ol_valid && (rw!=2'd3 || read_msb))ol_valid<=0;",
+      "new": "if(ol_valid && rw!=2'd3)ol_valid<=0;",
+      "expected": "unlatched: reads follow CE again"
+    },
+    "pit8254-gate-out-high": {
+      "suite": "pit8254-at",
+      "path": "rtl/chips/palim_pit8254_counter.sv",
+      "old": "if((mode==3'd2 || mode==3'd3) && !gate)out<=1;",
+      "new": "if(mode==3'd2 && !gate)out<=1;",
+      "expected": "GATE 2 low: OUT 2 high at once"
+    },
+    "pit8254-at-gate": {
+      "suite": "pit8254-at",
+      "path": "rtl/chips/palim_pit8254.sv",
+      "old": ".gate(gate[c])",
+      "new": ".gate(1'b1)",
+      "expected": "GATE 2 low: OUT 2 high at once"
+    },
+    "pit8254-mode-alias": {
+      "suite": "pit8254",
+      "path": "rtl/chips/palim_pit8254_counter.sv",
+      "old": "wire [2:0] mode=ctrl[2] ? {1'b0,ctrl[2:1]}:ctrl[3:1];",
+      "new": "wire [2:0] mode=ctrl[3:1];",
+      "expected": "mode 6 is mode 2"
+    },
+    "pit8254-load-no-decrement": {
+      "suite": "pit8254-at",
+      "path": "rtl/chips/palim_pit8254_counter.sv",
+      "old": "if(load_pending)begin ce<=cr;load_pending<=0;null_count<=0;loaded<=1;end",
+      "new": "if(load_pending)begin ce<=cr-16'd1;load_pending<=0;null_count<=0;loaded<=1;end",
+      "expected": "IRQ 0 after N+1 CLK pulses"
+    },
+    "pit8254-periodic-reload": {
+      "suite": "pit8254",
+      "path": "rtl/chips/palim_pit8254_counter.sv",
+      "old": "3'd2,3'd3:if(!loaded && !(tick && load_pending))load_pending<=1;",
+      "new": "3'd2,3'd3:load_pending<=1;",
+      "expected": "Figure 17 bottom, new count at the end of the period"
+    },
+    "pit8254-mode0-gate": {
+      "suite": "pit8254",
+      "path": "rtl/chips/palim_pit8254_counter.sv",
+      "old": "else if(loaded && !holding && gate)begin",
+      "new": "else if(loaded && !holding)begin",
+      "expected": "Figure 15 middle, GATE low"
+    },
+    "ata-status-ack": {
+      "suite": "ata-disk",
+      "path": "rtl/chips/palim_ata_disk.sv",
+      "old": "if(status_read)begin pending<=0;dwf<=0;end",
+      "new": "if(status_read)begin dwf<=0;end",
+      "expected": "no INTRQ"
+    },
+    "ata-nien": {
+      "suite": "ata-disk",
+      "path": "rtl/chips/palim_ata_disk.sv",
+      "old": "assign intrq_enable=sel0 && !nien;",
+      "new": "assign intrq_enable=sel0;",
+      "expected": "nIEN=1 floats INTRQ"
+    },
+    "ata-first-write-irq": {
+      "suite": "ata-disk",
+      "path": "rtl/chips/palim_ata_disk.sv",
+      "old": "words_end<={blk_n,8'd0};end_after<=0;state<=S_DRQ_OUT;end",
+      "new": "words_end<={blk_n,8'd0};end_after<=0;pending<=1;state<=S_DRQ_OUT;end",
+      "expected": "no INTRQ before the first write block"
+    },
+    "ata-lba": {
+      "suite": "ata-disk",
+      "path": "rtl/chips/palim_ata_disk.sv",
+      "old": "+(fmt ? 28'd0:28'(sn)-28'd1);",
+      "new": "+(fmt ? 28'd0:28'(sn));",
+      "expected": "LBA of sector"
+    },
+    "ata-head-wrap": {
+      "suite": "ata-disk",
+      "path": "rtl/chips/palim_ata_disk.sv",
+      "old": "if({1'b0,head}>=cur_h-5'd1)",
+      "new": "if({1'b0,head}>=cur_h)",
+      "expected": "head and cylinder wrap"
+    },
+    "ata-count-zero": {
+      "suite": "ata-disk",
+      "path": "rtl/chips/palim_ata_disk.sv",
+      "old": "left<=sc==8'd0 ? 9'd256:{1'b0,sc};",
+      "new": "left<={1'b0,sc};",
+      "expected": "READ count 0"
+    },
+    "ata-multiple-block": {
+      "suite": "ata-disk",
+      "path": "rtl/chips/palim_ata_disk.sv",
+      "old": "wire [4:0] bsize=multi ? mult:5'd1;",
+      "new": "wire [4:0] bsize=5'd1;",
+      "expected": "READ MULTIPLE"
+    },
+    "ata-setmult-disable": {
+      "suite": "ata-disk",
+      "path": "rtl/chips/palim_ata_disk.sv",
+      "old": "end else begin mult<=5'd0;finish(E_ABRT);end",
+      "new": "end else begin finish(E_ABRT);end",
+      "expected": "unsupported block count disables multiple mode"
+    },
+    "ata-reset-translation": {
+      "suite": "ata-disk",
+      "path": "rtl/chips/palim_ata_disk.sv",
+      "old": "cur_c<=DEF_CYLS;mult<=5'd0;",
+      "new": "mult<=5'd0;",
+      "expected": "SRST restores the default translation"
+    },
+    "ata-drive1-status": {
+      "suite": "ata-disk",
+      "path": "rtl/chips/palim_ata_disk.sv",
+      "old": "else if(address==3'd7)rvalue=16'd0;",
+      "new": "else if(address==3'd7)rvalue={8'd0,status};",
+      "expected": "Drive 1 status 00h"
+    },
+    "ata-bsy-shadow": {
+      "suite": "ata-disk",
+      "path": "rtl/chips/palim_ata_disk.sv",
+      "old": "end else if(bsy)rvalue={8'd0,status};",
+      "new": "end else if(1'b0)rvalue={8'd0,status};",
+      "expected": "BSY: task file reads return status"
+    },
+    "ata-unc-sector": {
+      "suite": "ata-disk",
+      "path": "rtl/chips/palim_ata_disk.sv",
+      "old": "words_end<=sec_done_error==2'd3 ? {blk_k,8'd0}:{blk_k+5'd1,8'd0};",
+      "new": "words_end<={blk_k,8'd0};",
+      "expected": "UNC"
+    },
+    "ata-diag-code": {
+      "suite": "ata-disk",
+      "path": "rtl/chips/palim_ata_disk.sv",
+      "old": "dh<=8'h00;finish(8'd0);err_r<=8'h01;",
+      "new": "dh<=8'h00;finish(8'd0);err_r<=8'h00;",
+      "expected": "diagnostic without ready"
+    },
+    "ata-srst-intrq": {
+      "suite": "ata-disk",
+      "path": "rtl/chips/palim_ata_disk.sv",
+      "old": "begin state<=S_RESET;count<=0;pending<=0;end",
+      "new": "begin state<=S_RESET;count<=0;end",
+      "expected": "SRST negates INTRQ"
+    },
+    "ata-write-fault": {
+      "suite": "ata-disk",
+      "path": "rtl/chips/palim_ata_disk.sv",
+      "old": "if(sec_done_error==2'd1)begin dwf<=1;finish(E_ABRT);end",
+      "new": "if(sec_done_error==2'd1)begin finish(E_ABRT);end",
+      "expected": "write fault: DWF"
+    },
+    "ata-verify-drq": {
+      "suite": "ata-disk",
+      "path": "rtl/chips/palim_ata_disk.sv",
+      "old": "if(op==OP_VERIFY)begin if(last)finish(8'd0);else state<=S_SECTOR;end",
+      "new": "if(1'b0)begin if(last)finish(8'd0);else state<=S_SECTOR;end",
+      "expected": "READ VERIFY"
+    },
+    "ata-cylinder-bound": {
+      "suite": "ata-disk",
+      "path": "rtl/chips/palim_ata_disk.sv",
+      "old": "sn<=cur_s && {1'b0,head}<cur_h && 18'(cyl)<cur_c;",
+      "new": "sn<=cur_s && {1'b0,head}<cur_h;",
+      "expected": "cylinder beyond the translation"
+    },
+    "ata-identify-config": {
+      "suite": "ata-disk",
+      "path": "rtl/chips/palim_ata_disk.sv",
+      "old": "8'd0:ident=16'h0c5a;",
+      "new": "8'd0:ident=16'h0c5b;",
+      "expected": "IDENTIFY word 0"
+    },
+    "ata-init-heads": {
+      "suite": "ata-disk",
+      "path": "rtl/chips/palim_ata_disk.sv",
+      "old": "cur_s<=sc;cur_h<={1'b0,head}+5'd1;",
+      "new": "cur_s<=sc;cur_h<={1'b0,head};",
+      "expected": "16 x 63 translation"
+    },
+    "ata-check-power": {
+      "suite": "ata-disk",
+      "path": "rtl/chips/palim_ata_disk.sv",
+      "old": "3'd5:sc<=standby ? 8'h00:8'hff;",
+      "new": "3'd5:sc<=8'hff;",
+      "expected": "CHECK POWER MODE"
+    },
+    "ata-drv-command": {
+      "suite": "ata-disk",
+      "path": "rtl/chips/palim_ata_disk.sv",
+      "old": "(sel0 || wdata[7:0]==8'h90);",
+      "new": "(1'b1 || wdata[7:0]==8'h90);",
+      "expected": "command with DRV=1"
+    },
+    "ata-iocs16": {
+      "suite": "ata-disk",
+      "path": "rtl/chips/palim_ata_disk.sv",
+      "old": "assign iocs16=cmd_sel && address==3'd0 && sel0 && drq;",
+      "new": "assign iocs16=cmd_sel && address==3'd0 && sel0;",
+      "expected": "IOCS16"
+    },
+    "ata-power-on-time": {
+      "suite": "ata-disk-timing",
+      "path": "rtl/chips/palim_ata_disk.sv",
+      "old": "localparam [31:0] POWER_ON_CLOCKS=32'(POWER_ON_US*CLOCKS_PER_US);",
+      "new": "localparam [31:0] POWER_ON_CLOCKS=32'(POWER_ON_US*CLOCKS_PER_US/2);",
+      "expected": "power on: BSY for 4 s"
+    },
+    "ata-index-period": {
+      "suite": "ata-disk-timing",
+      "path": "rtl/chips/palim_ata_disk.sv",
+      "old": "localparam [31:0] INDEX_PERIOD=32'((CLOCK_HZ/170)*3);",
+      "new": "localparam [31:0] INDEX_PERIOD=32'((CLOCK_HZ/180)*3);",
+      "expected": "index period"
+    },
+    "wd37c65-clock-modulus": {
+      "suite": "wd37c65-clock-28",
+      "path": "rtl/chips/palim_wd37c65.sv",
+      "old": "localparam integer MODULUS=CLOCK_HZ/G,",
+      "new": "localparam integer MODULUS=CLOCK_HZ/G+1,",
+      "expected": "controller microseconds in 10 ms"
+    },
+    "wd37c65-clock-overrun": {
+      "suite": "wd37c65-clock-28",
+      "path": "rtl/chips/palim_wd37c65.sv",
+      "old": "bt==7'd51 && !serve",
+      "new": "bt==7'd63 && !serve",
+      "expected": "overrun after 52 MCLK"
+    },
+    "wd37c65-clock-poll": {
+      "suite": "wd37c65-clock-80",
+      "path": "rtl/chips/palim_wd37c65.sv",
+      "old": "poll_count==12'd4095 && mclk",
+      "new": "poll_count==12'd2047 && mclk",
+      "expected": "reset interrupt"
+    },
+    "wd37c65-clock-srt-unit": {
+      "suite": "wd37c65-clock-80",
+      "path": "rtl/chips/palim_wd37c65.sv",
+      "old": "ms_count==12'd3999",
+      "new": "ms_count==12'd1999",
+      "expected": "SRT D step rate"
+    },
+    "wd37c65-sis-required": {
+      "suite": "wd37c65-datasheet",
+      "path": "rtl/chips/palim_wd37c65.sv",
+      "old": "(dcls!=C_SIS && att!=0) ||",
+      "new": "1'b0 ||",
+      "expected": "SENSE INTERRUPT STATUS required after a seek interrupt"
+    },
+    "wd37c65-busy-until-sis": {
+      "suite": "wd37c65-datasheet",
+      "path": "rtl/chips/palim_wd37c65.sv",
+      "old": "begin stepping[e]<=0;att[e]<=1;",
+      "new": "begin stepping[e]<=0;busy[e]<=0;att[e]<=1;",
+      "expected": "D0B set"
+    },
+    "wd37c65-table28-mt": {
+      "suite": "wd37c65-datasheet",
+      "path": "rtl/chips/palim_wd37c65.sv",
+      "old": "else if(!chs)result7({code,3'b000,chs,cu},s1,s2,ic,{ih[7:1],!ih[0]},8'd1,in_);",
+      "new": "else if(!chs)result7({code,3'b000,chs,cu},s1,s2,ic,ih,8'd1,in_);",
+      "expected": "H complemented"
+    },
+    "wd37c65-scan-mask": {
+      "suite": "wd37c65-datasheet",
+      "path": "rtl/chips/palim_wd37c65.sv",
+      "old": "buffer!=8'hff && host_byte!=8'hff",
+      "new": "1'b1",
+      "expected": "SCAN EQUAL hit"
+    },
+    "wd37c65-stepping-invalid": {
+      "suite": "wd37c65-datasheet",
+      "path": "rtl/chips/palim_wd37c65.sv",
+      "old": "(stepping!=0 && dcls!=C_SEEK",
+      "new": "(1'b0 && dcls!=C_SEEK",
+      "expected": "while stepping is invalid"
+    },
+    "wd37c65-decode-fixed-bits": {
+      "suite": "wd37c65-datasheet",
+      "path": "rtl/chips/palim_wd37c65.sv",
+      "old": "b[5:0]==6'b000101",
+      "new": "b[4:0]==5'b00101",
+      "expected": "invalid 37"
+    },
+    "wd37c65-at-pio-tc": {
+      "suite": "wd37c65-datasheet",
+      "path": "rtl/chips/palim_wd37c65.sv",
+      "old": "(nd ? mode_r!=AT:",
+      "new": "(nd ? 1'b1:",
+      "expected": "PC AT non-DMA: TC ignored"
+    },
+    "wd37c65-pcn-kept": {
+      "suite": "wd37c65-datasheet",
+      "path": "rtl/chips/palim_wd37c65.sv",
+      "old": "tc_seen<=0;mlive<=0;poll_wait<=1;poll_count<=0;",
+      "new": "tc_seen<=0;mlive<=0;poll_wait<=1;poll_count<=0;pcn[0]<=0;",
+      "expected": "reset cause keeps PCN"
+    },
+    "wd37c65-write-zero-fill": {
+      "suite": "wd37c65-datasheet",
+      "path": "rtl/chips/palim_wd37c65.sv",
+      "old": "fill<=8'h00;st<=S_WREQ",
+      "new": "fill<=8'h55;st<=S_WREQ",
+      "expected": "zero fill after TC"
+    },
+    "wd37c65-read-track-index": {
+      "suite": "wd37c65-datasheet",
+      "path": "rtl/chips/palim_wd37c65.sv",
+      "old": "fidx<=0;off<=0;ps<=8'd1;count<=0;",
+      "new": "fidx<=0;off<=0;ps<=p[3];count<=0;",
+      "expected": "read track: sector data"
+    },
+    "wd37c65-special-mode": {
+      "suite": "wd37c65-datasheet",
+      "path": "rtl/chips/palim_wd37c65.sv",
+      "old": "mode_r<=oper[7] ? SPECIAL:AT",
+      "new": "mode_r<=oper[7] ? AT:SPECIAL",
+      "expected": "Special mode"
+    },
+    "wd37c65-differential-unexplained": {
+      "suite": "wd37c65-differential",
+      "path": "rtl/chips/palim_wd37c65.sv",
+      "old": "dma_rdata<=host_in ? 8'h00:buffer;",
+      "new": "dma_rdata<=host_in ? 8'h00:buffer^8'h01;",
+      "expected": "unexplained difference"
+    },
+    "ne558-retrigger": {
+      "suite": "ne558",
+      "path": "rtl/chips/palim_ne558.sv",
+      "old": "armed && !trigger[n] && (!q || ending)",
+      "new": "armed && !trigger[n]",
+      "expected": "retrigger while timing does not extend the period"
+    },
+    "ne558-trigger-edge": {
+      "suite": "ne558",
+      "path": "rtl/chips/palim_ne558.sv",
+      "old": "armed<=reset_pin && trigger[n];",
+      "new": "armed<=reset_pin;",
+      "expected": "held trigger"
+    },
+    "ne558-reset-pin": {
+      "suite": "ne558",
+      "path": "rtl/chips/palim_ne558.sv",
+      "old": "if(!reset_pin)begin q<=1'b0;",
+      "new": "if(1'b0)begin q<=1'b0;",
+      "expected": "RESET low: output low at once"
+    },
+    "ne558-open": {
+      "suite": "ne558",
+      "path": "rtl/chips/palim_ne558.sv",
+      "old": "wire running=q && tick && !timing_open[n];",
+      "new": "wire running=q && tick;",
+      "expected": "open: output stays off"
+    },
+    "ne558-time-constant": {
+      "suite": "ne558",
+      "path": "rtl/chips/palim_ne558.sv",
+      "old": "localparam [39:0] STEP=STEP64[39:0];",
+      "new": "localparam [39:0] STEP=40'(STEP64*64'd10/64'd11);",
+      "expected": "t = RC"
+    },
+    "ne558-tick": {
+      "suite": "ne558",
+      "path": "rtl/chips/palim_ne558.sv",
+      "old": "wire running=q && tick && !timing_open[n];",
+      "new": "wire running=q && !timing_open[n];",
+      "expected": "no tick: no time"
+    },
+    "game-adapter-series": {
+      "suite": "game-adapter",
+      "path": "rtl/chips/palim_game_adapter.sv",
+      "old": "+18'(SERIES_OHMS)",
+      "new": "+18'd0",
+      "expected": "one-shot ticks for r=0"
+    },
+    "game-adapter-formula": {
+      "suite": "game-adapter",
+      "path": "rtl/chips/palim_game_adapter.sv",
+      "old": "parameter integer TIME_CONSTANT_PERMILLE=1100)(",
+      "new": "parameter integer TIME_CONSTANT_PERMILLE=1000)(",
+      "expected": "one-shot ticks for r="
+    },
+    "game-adapter-button-polarity": {
+      "suite": "game-adapter",
+      "path": "rtl/chips/palim_game_adapter.sv",
+      "old": "wire [7:0] port={~button,oneshot};",
+      "new": "wire [7:0] port={button,oneshot};",
+      "expected": "idle: switches open read 1"
+    },
+    "game-adapter-read-fires": {
+      "suite": "game-adapter",
+      "path": "rtl/chips/palim_game_adapter.sv",
+      "old": "wire fire=accept && write;",
+      "new": "wire fire=accept;",
+      "expected": "idle one-shots"
+    },
+    "game-adapter-axis-order": {
+      "suite": "game-adapter",
+      "path": "rtl/chips/palim_game_adapter.sv",
+      "old": "wire [7:0] port={~button,oneshot};",
+      "new": "wire [7:0] port={~button,oneshot[0],oneshot[1],oneshot[2],oneshot[3]};",
+      "expected": "bits fall in the order of their resistances"
+    },
+    "game-adapter-button-order": {
+      "suite": "game-adapter",
+      "path": "rtl/chips/palim_game_adapter.sv",
+      "old": "wire [7:0] port={~button,oneshot};",
+      "new": "wire [7:0] port={~button[0],~button[1],~button[2],~button[3],oneshot};",
+      "expected": "switches 1"
+    },
+    "ns16450-iir-priority": {
+      "suite": "ns16450",
+      "path": "rtl/chips/palim_ns16450.sv",
+      "old": "iir=rls_int ? 8'h06 : rda_int ? 8'h04",
+      "new": "iir=rda_int ? 8'h04 : rls_int ? 8'h06",
+      "expected": "IIR: receiver line status first"
+    },
+    "ns16450-thre-iir-clear": {
+      "suite": "ns16450",
+      "path": "rtl/chips/palim_ns16450.sv",
+      "old": "(rd_iir && iir==8'h02)",
+      "new": "rd_iir",
+      "expected": "not reset by IIR reads of other sources"
+    },
+    "ns16450-thre-enable": {
+      "suite": "ns16450",
+      "path": "rtl/chips/palim_ns16450.sv",
+      "old": "wire thre_cond=thre && ier[1];",
+      "new": "wire thre_cond=thre;",
+      "expected": "IIR: THRE third"
+    },
+    "ns16450-lsr-dr": {
+      "suite": "ns16450",
+      "path": "rtl/chips/palim_ns16450.sv",
+      "old": "if(rd_lsr)begin oe<=0;pe<=0;fe<=0;bi<=0;end",
+      "new": "if(rd_lsr)begin oe<=0;pe<=0;fe<=0;bi<=0;dr<=0;end",
+      "expected": "reading LSR resets OE, not DR"
+    },
+    "ns16450-overrun": {
+      "suite": "ns16450",
+      "path": "rtl/chips/palim_ns16450.sv",
+      "old": "rbr<=rx_char;dr<=1;",
+      "new": "if(!dr)rbr<=rx_char;dr<=1;",
+      "expected": "OE: the next character destroys the previous one"
+    },
+    "ns16450-stick-parity": {
+      "suite": "ns16450",
+      "path": "rtl/chips/palim_ns16450.sv",
+      "old": "wire tx_parity=stick ? !eps",
+      "new": "wire tx_parity=stick ? eps",
+      "expected": "TX format"
+    },
+    "ns16450-rx-parity": {
+      "suite": "ns16450",
+      "path": "rtl/chips/palim_ns16450.sv",
+      "old": "rx_pe<=pen && rx_parity!=rx_expect;",
+      "new": "rx_pe<=pen && rx_parity==rx_expect;",
+      "expected": "no error"
+    },
+    "ns16450-stop-1.5": {
+      "suite": "ns16450",
+      "path": "rtl/chips/palim_ns16450.sv",
+      "old": "(wls==2'd0 ? 5'd23 : 5'd31)",
+      "new": "(wls==2'd0 ? 5'd31 : 5'd31)",
+      "expected": "TEMT"
+    },
+    "ns16450-sample-point": {
+      "suite": "ns16450",
+      "path": "rtl/chips/palim_ns16450.sv",
+      "old": "RX_START: if(rx_count==4'd7)",
+      "new": "RX_START: if(rx_count==4'd6)",
+      "expected": "DR"
+    },
+    "ns16450-false-start": {
+      "suite": "ns16450",
+      "path": "rtl/chips/palim_ns16450.sv",
+      "old": "if(rx_in)rx_state<=RX_IDLE;   // false start",
+      "new": "if(1'b0)rx_state<=RX_IDLE;   // false start",
+      "expected": "no start bit"
+    },
+    "ns16450-break-mark": {
+      "suite": "ns16450",
+      "path": "rtl/chips/palim_ns16450.sv",
+      "old": "else if(rx_count==4'd7)begin rx_state<=RX_IDLE",
+      "new": "else if(rx_count==4'd0)begin rx_state<=RX_IDLE",
+      "expected": "after break 8N1"
+    },
+    "ns16450-break-detect": {
+      "suite": "ns16450",
+      "path": "rtl/chips/palim_ns16450.sv",
+      "old": "rx_bi<=rx_zero && !rx_in;",
+      "new": "rx_bi<=!rx_in;",
+      "expected": "FE: LSR"
+    },
+    "ns16450-fe-resync": {
+      "suite": "ns16450",
+      "path": "rtl/chips/palim_ns16450.sv",
+      "old": "rx_zero<=1;end   // resynchronize",
+      "new": "rx_zero<=1;rx_state<=RX_IDLE;end   // resynchronize",
+      "expected": "resynchronize"
+    },
+    "ns16450-loop-msr": {
+      "suite": "ns16450",
+      "path": "rtl/chips/palim_ns16450.sv",
+      "old": "{mcr[3],mcr[2],mcr[0],mcr[1]}",
+      "new": "{mcr[3],mcr[2],mcr[1],mcr[0]}",
+      "expected": "loop: MSR from MCR"
+    },
+    "ns16450-teri-edge": {
+      "suite": "ns16450",
+      "path": "rtl/chips/palim_ns16450.sv",
+      "old": "lines_q[2] && !lines[2]",
+      "new": "!lines_q[2] && lines[2]",
+      "expected": "TERI"
+    },
+    "ns16450-msr-read": {
+      "suite": "ns16450",
+      "path": "rtl/chips/palim_ns16450.sv",
+      "old": "delta<=(rd_msr ? 4'd0 : delta) | change;",
+      "new": "delta<=delta | change;",
+      "expected": "MSR writes are ignored"
+    },
+    "ns16450-divisor-load": {
+      "suite": "ns16450",
+      "path": "rtl/chips/palim_ns16450.sv",
+      "old": "else if(wr_dll)bcount<={dlm,wdata};",
+      "new": "else if(1'b0)bcount<={dlm,wdata};",
+      "expected": "counter loaded at once"
+    },
+    "ns16450-mr-divisor": {
+      "suite": "ns16450",
+      "path": "rtl/chips/palim_ns16450.sv",
+      "old": "ier<=0;lcr<=0;mcr<=0;scr<=0;",
+      "new": "ier<=0;lcr<=0;mcr<=0;scr<=0;dll<=0;",
+      "expected": "MR keeps the divisor latches"
+    },
+    "ns16450-out2-loop": {
+      "suite": "ns16450",
+      "path": "rtl/chips/palim_ns16450.sv",
+      "old": "assign out2_n=loop || !mcr[3];",
+      "new": "assign out2_n=!mcr[3];",
+      "expected": "loop: MODEM outputs and SOUT inactive"
+    },
+    "ns16450-tsi": {
+      "suite": "ns16450",
+      "path": "rtl/chips/palim_ns16450.sv",
+      "old": "TX_WAIT: if(tx_count==5'd15)",
+      "new": "TX_WAIT: if(tx_count==5'd14)",
+      "expected": "tSI"
+    },
+    "ns16450-tsti": {
+      "suite": "ns16450",
+      "path": "rtl/chips/palim_ns16450.sv",
+      "old": "if(tx_load && tx_count==5'd7)",
+      "new": "if(tx_load && tx_count==5'd0)",
+      "expected": "tSTI"
+    },
+    "ns16450-break-sout": {
+      "suite": "ns16450",
+      "path": "rtl/chips/palim_ns16450.sv",
+      "old": "assign sout=loop || (!brk && tx_line);",
+      "new": "assign sout=loop || tx_line;",
+      "expected": "break: SOUT spacing"
+    },
+    "ns16450-xin-ratio": {
+      "suite": "ns16450",
+      "path": "rtl/chips/palim_ns16450_xin.sv",
+      "old": "wire [W-1:0] next=phase+W'(STEP);",
+      "new": "wire [W-1:0] next=phase+W'(STEP+1);",
+      "expected": "XIN"
+    },
+    "printer-adapter-strobe-polarity": {
+      "suite": "printer-adapter",
+      "path": "rtl/chips/palim_printer_adapter.sv",
+      "old": "assign strobe_n=!control[0] && !ctrl_ext_low[0];",
+      "new": "assign strobe_n=control[0] && !ctrl_ext_low[0];",
+      "expected": "reset: pin 1 (-STROBE) high"
+    },
+    "printer-adapter-init-polarity": {
+      "suite": "printer-adapter",
+      "path": "rtl/chips/palim_printer_adapter.sv",
+      "old": "assign init_n=control[2] && !ctrl_ext_low[2];",
+      "new": "assign init_n=!control[2] && !ctrl_ext_low[2];",
+      "expected": "reset: pin 16 (-INIT) low"
+    },
+    "printer-adapter-reset-control": {
+      "suite": "printer-adapter",
+      "path": "rtl/chips/palim_printer_adapter.sv",
+      "old": "if(reset)control<=5'd0;",
+      "new": "if(1'b0)control<=5'd0;",
+      "expected": "reset: pin 1 (-STROBE) high"
+    },
+    "printer-adapter-reset-data": {
+      "suite": "printer-adapter",
+      "path": "rtl/chips/palim_printer_adapter.sv",
+      "old": "if(reset)control<=5'd0;",
+      "new": "if(reset)begin control<=5'd0;data_latch<=8'h00;end",
+      "expected": "RESET does not clear the data latch"
+    },
+    "printer-adapter-init-readback": {
+      "suite": "printer-adapter",
+      "path": "rtl/chips/palim_printer_adapter.sv",
+      "old": "!slctin_n,init_n,!autofd_n,!strobe_n}",
+      "new": "!slctin_n,!init_n,!autofd_n,!strobe_n}",
+      "expected": "reset: control reads E0h"
+    },
+    "printer-adapter-control-float": {
+      "suite": "printer-adapter",
+      "path": "rtl/chips/palim_printer_adapter.sv",
+      "old": "{3'b111,control[4],",
+      "new": "{3'b000,control[4],",
+      "expected": "reset: control reads E0h"
+    },
+    "printer-adapter-readback-latch": {
+      "suite": "printer-adapter",
+      "path": "rtl/chips/palim_printer_adapter.sv",
+      "old": "!slctin_n,init_n,!autofd_n,!strobe_n}",
+      "new": "control[3:0]}",
+      "expected": "open collector: read of address 2 gives the pins"
+    },
+    "printer-adapter-data-ext": {
+      "suite": "printer-adapter",
+      "path": "rtl/chips/palim_printer_adapter.sv",
+      "old": "wire [7:0] port_data=data_latch | data_ext;",
+      "new": "wire [7:0] port_data=data_latch;",
+      "expected": "external data ORed"
+    },
+    "printer-adapter-write-decode": {
+      "suite": "printer-adapter",
+      "path": "rtl/chips/palim_printer_adapter.sv",
+      "old": "if(wr && address==2'd0)data_latch<=wdata;",
+      "new": "if(wr && !address[1])data_latch<=wdata;",
+      "expected": "write of address 1 does not load the data latch"
+    },
+    "printer-adapter-irq-bit": {
+      "suite": "printer-adapter",
+      "path": "rtl/chips/palim_printer_adapter.sv",
+      "old": "assign irq_enable=control[4];",
+      "new": "assign irq_enable=control[3];",
+      "expected": "IRQ enable bit"
+    },
+    "printer-adapter-busy-polarity": {
+      "suite": "printer-adapter",
+      "path": "rtl/chips/palim_printer_adapter.sv",
+      "old": "{!busy,ack_n,pe,slct,error_n,3'b111}",
+      "new": "{busy,ack_n,pe,slct,error_n,3'b111}",
+      "expected": "status bit 7 is pin 11"
+    },
+    "printer-adapter-status-order": {
+      "suite": "printer-adapter",
+      "path": "rtl/chips/palim_printer_adapter.sv",
+      "old": "{!busy,ack_n,pe,slct,error_n,3'b111}",
+      "new": "{!busy,pe,ack_n,slct,error_n,3'b111}",
+      "expected": "status bit 6 is pin 10"
+    },
+    "printer-adapter-status-float": {
+      "suite": "printer-adapter",
+      "path": "rtl/chips/palim_printer_adapter.sv",
+      "old": "{!busy,ack_n,pe,slct,error_n,3'b111}",
+      "new": "{!busy,ack_n,pe,slct,error_n,3'b000}",
+      "expected": "status bits 2-0 read 1"
+    },
+    "printer-adapter-irq-gate": {
+      "suite": "printer-adapter",
+      "path": "rtl/chips/palim_printer_adapter.sv",
+      "old": "assign irq=irq_enable && ack_n;",
+      "new": "assign irq=ack_n;",
+      "expected": "reset: IRQ 7 not driven"
+    },
+    "printer-adapter-irq-polarity": {
+      "suite": "printer-adapter",
+      "path": "rtl/chips/palim_printer_adapter.sv",
+      "old": "assign irq=irq_enable && ack_n;",
+      "new": "assign irq=irq_enable && !ack_n;",
+      "expected": "IRQ 7 follows pin 10: high while -ACK is high"
+    },
+    "printer-adapter-read-3": {
+      "suite": "printer-adapter",
+      "path": "rtl/chips/palim_printer_adapter.sv",
+      "old": "default:rdata<=8'hff;",
+      "new": "default:rdata<=port_control;",
+      "expected": "read of address 3"
+    },
+    "printer-adapter-a1-alias": {
+      "suite": "printer-adapter",
+      "path": "rtl/chips/palim_printer_adapter.sv",
+      "old": "else if(wr && address==2'd2)control<=wdata[4:0];",
+      "new": "else if(wr && address[1])control<=wdata[4:0];",
+      "expected": "write of address 3 does not load the control latch"
+    },
+    "vl16c451-isr-priority": {
+      "suite": "vl16c451",
+      "path": "rtl/chips/palim_vl16c451.sv",
+      "old": "isr=ls_int ? 8'h06 : rx_int ? 8'h04",
+      "new": "isr=rx_int ? 8'h04 : ls_int ? 8'h06",
+      "expected": "ISR: line status first"
+    },
+    "vl16c451-thre-isr-clear": {
+      "suite": "vl16c451",
+      "path": "rtl/chips/palim_vl16c451.sv",
+      "old": "(rd_isr && isr==8'h02)",
+      "new": "rd_isr",
+      "expected": "ISR: transmitter holding register empty third"
+    },
+    "vl16c451-thre-enable": {
+      "suite": "vl16c451",
+      "path": "rtl/chips/palim_vl16c451.sv",
+      "old": "wire thre_cond=thre && ier[1];",
+      "new": "wire thre_cond=thre;",
+      "expected": "ISR: transmitter holding register empty third"
+    },
+    "vl16c451-ints-enable": {
+      "suite": "vl16c451",
+      "path": "rtl/chips/palim_vl16c451.sv",
+      "old": "assign ints_oe=mcr[3];",
+      "new": "assign ints_oe=1'b1;",
+      "expected": "INTS three state"
+    },
+    "vl16c451-lsr-dr": {
+      "suite": "vl16c451",
+      "path": "rtl/chips/palim_vl16c451.sv",
+      "old": "if(rd_lsr)begin oe<=0;perr<=0;fe<=0;bi<=0;end",
+      "new": "if(rd_lsr)begin oe<=0;perr<=0;fe<=0;bi<=0;dr<=0;end",
+      "expected": "PE: reading LSR resets it"
+    },
+    "vl16c451-overrun": {
+      "suite": "vl16c451",
+      "path": "rtl/chips/palim_vl16c451.sv",
+      "old": "rhr<=rx_char;dr<=1;",
+      "new": "if(!dr)rhr<=rx_char;dr<=1;",
+      "expected": "OE: the next character replaces the unread one"
+    },
+    "vl16c451-forced-parity": {
+      "suite": "vl16c451",
+      "path": "rtl/chips/palim_vl16c451.sv",
+      "old": "wire tx_parity=force_par ? !eps",
+      "new": "wire tx_parity=force_par ? eps",
+      "expected": "TX format"
+    },
+    "vl16c451-rx-parity": {
+      "suite": "vl16c451",
+      "path": "rtl/chips/palim_vl16c451.sv",
+      "old": "rx_pe<=pen && rx_par!=rx_expect;",
+      "new": "rx_pe<=pen && rx_par==rx_expect;",
+      "expected": "no error"
+    },
+    "vl16c451-stop-1.5": {
+      "suite": "vl16c451",
+      "path": "rtl/chips/palim_vl16c451.sv",
+      "old": "(wls==2'd0 ? 5'd23 : 5'd31)",
+      "new": "(wls==2'd0 ? 5'd31 : 5'd31)",
+      "expected": "TX format 5N1.5"
+    },
+    "vl16c451-start-sample": {
+      "suite": "vl16c451",
+      "path": "rtl/chips/palim_vl16c451.sv",
+      "old": "RX_START: if(rx_count==4'd6)",
+      "new": "RX_START: if(rx_count==4'd5)",
+      "expected": "DR"
+    },
+    "vl16c451-start-check": {
+      "suite": "vl16c451",
+      "path": "rtl/chips/palim_vl16c451.sv",
+      "old": "if(rx_in)rx_state<=RX_IDLE;   // not a start bit",
+      "new": "if(1'b0)rx_state<=RX_IDLE;   // not a start bit",
+      "expected": "7 cycles low is not a start bit"
+    },
+    "vl16c451-start-edge": {
+      "suite": "vl16c451",
+      "path": "rtl/chips/palim_vl16c451.sv",
+      "old": "RX_IDLE: if(rx_prev && !rx_in)",
+      "new": "RX_IDLE: if(!rx_in)",
+      "expected": "after FE"
+    },
+    "vl16c451-break-detect": {
+      "suite": "vl16c451",
+      "path": "rtl/chips/palim_vl16c451.sv",
+      "old": "rx_bi<=rx_zero && !rx_in;",
+      "new": "rx_bi<=!rx_in;",
+      "expected": "FE: LSR"
+    },
+    "vl16c451-loop-msr": {
+      "suite": "vl16c451",
+      "path": "rtl/chips/palim_vl16c451.sv",
+      "old": "{mcr[3],mcr[2],mcr[0],mcr[1]}",
+      "new": "{mcr[3],mcr[2],mcr[1],mcr[0]}",
+      "expected": "loop-back: MSR from MCR"
+    },
+    "vl16c451-ri-edge": {
+      "suite": "vl16c451",
+      "path": "rtl/chips/palim_vl16c451.sv",
+      "old": "lines_q[2] && !lines[2]",
+      "new": "!lines_q[2] && lines[2]",
+      "expected": "RI~"
+    },
+    "vl16c451-msr-read": {
+      "suite": "vl16c451",
+      "path": "rtl/chips/palim_vl16c451.sv",
+      "old": "delta<=(rd_msr ? 4'd0 : delta) | change;",
+      "new": "delta<=delta | change;",
+      "expected": "MSR"
+    },
+    "vl16c451-divisor-load-msb": {
+      "suite": "vl16c451",
+      "path": "rtl/chips/palim_vl16c451.sv",
+      "old": "else if(wr_dlm)bcount<={wd,dll};",
+      "new": "else if(1'b0)bcount<={wd,dll};",
+      "expected": "counter loaded at once by the MSB latch"
+    },
+    "vl16c451-divisor-load-lsb": {
+      "suite": "vl16c451",
+      "path": "rtl/chips/palim_vl16c451.sv",
+      "old": "if(wr_dll)bcount<={dlm,wd};",
+      "new": "if(1'b0)bcount<={dlm,wd};",
+      "expected": "counter loaded at once by the LSB latch"
+    },
+    "vl16c451-divisor-zero": {
+      "suite": "vl16c451",
+      "path": "rtl/chips/palim_vl16c451.sv",
+      "old": "else if(xtal1_tick && {dlm,dll}!=16'd0)begin",
+      "new": "else if(xtal1_tick)begin",
+      "expected": "divisor 0"
+    },
+    "vl16c451-reset-divisor": {
+      "suite": "vl16c451",
+      "path": "rtl/chips/palim_vl16c451.sv",
+      "old": "ier<=0;lcr<=0;mcr<=0;",
+      "new": "ier<=0;lcr<=0;mcr<=0;dll<=0;",
+      "expected": "reset keeps the divisor latches"
+    },
+    "vl16c451-rts-loop": {
+      "suite": "vl16c451",
+      "path": "rtl/chips/palim_vl16c451.sv",
+      "old": "assign rts_n=loop || !mcr[1];",
+      "new": "assign rts_n=!mcr[1];",
+      "expected": "loop-back: RTS~ and DTR~ high"
+    },
+    "vl16c451-t31": {
+      "suite": "vl16c451",
+      "path": "rtl/chips/palim_vl16c451.sv",
+      "old": "TX_WAIT: if(tx_count==5'd16)",
+      "new": "TX_WAIT: if(tx_count==5'd15)",
+      "expected": "T31"
+    },
+    "vl16c451-t33": {
+      "suite": "vl16c451",
+      "path": "rtl/chips/palim_vl16c451.sv",
+      "old": "if(tx_load && tx_count==5'd7)",
+      "new": "if(tx_load && tx_count==5'd0)",
+      "expected": "T33"
+    },
+    "vl16c451-break-sout": {
+      "suite": "vl16c451",
+      "path": "rtl/chips/palim_vl16c451.sv",
+      "old": "assign sout=!reset_n || loop || (!brk && tx_line);",
+      "new": "assign sout=!reset_n || loop || tx_line;",
+      "expected": "break: SOUT low"
+    },
+    "vl16c451-thr-full": {
+      "suite": "vl16c451",
+      "path": "rtl/chips/palim_vl16c451.sv",
+      "old": "wire thr_load=wr_thr && (thre || tsr_empty);",
+      "new": "wire thr_load=wr_thr;",
+      "expected": "a write with both registers full is not accepted"
+    },
+    "vl16c451-pd-biden": {
+      "suite": "vl16c451",
+      "path": "rtl/chips/palim_vl16c451.sv",
+      "old": "wire pd_input=!con[5] && (biden || iosel==8'haa);",
+      "new": "wire pd_input=!con[5] && (biden && iosel==8'haa);",
+      "expected": "direction table"
+    },
+    "vl16c451-pd-control-5": {
+      "suite": "vl16c451",
+      "path": "rtl/chips/palim_vl16c451.sv",
+      "old": "wire pd_input=!con[5] && (biden || iosel==8'haa);",
+      "new": "wire pd_input=con[5] && (biden || iosel==8'haa);",
+      "expected": "direction table"
+    },
+    "vl16c451-pd-read": {
+      "suite": "vl16c451",
+      "path": "rtl/chips/palim_vl16c451.sv",
+      "old": "2'd0: rmux=pd_oe ? pdr : pd_in;",
+      "new": "2'd0: rmux=pd_in;",
+      "expected": "output mode reads the latch"
+    },
+    "vl16c451-pd-reset": {
+      "suite": "vl16c451",
+      "path": "rtl/chips/palim_vl16c451.sv",
+      "old": "pdr<=0;con<=0;iosel<=0;irq_latch<=0;",
+      "new": "con<=0;iosel<=0;irq_latch<=0;",
+      "expected": "reset: PD7-PD0 output mode, 0"
+    },
+    "vl16c451-iosel-reset": {
+      "suite": "vl16c451",
+      "path": "rtl/chips/palim_vl16c451.sv",
+      "old": "pdr<=0;con<=0;iosel<=0;irq_latch<=0;",
+      "new": "pdr<=0;con<=0;irq_latch<=0;",
+      "expected": "reset: PD7-PD0 output mode, 0"
+    },
+    "vl16c451-status-busy": {
+      "suite": "vl16c451",
+      "path": "rtl/chips/palim_vl16c451.sv",
+      "old": "wire [7:0] status={!busy,ack_n,",
+      "new": "wire [7:0] status={busy,ack_n,",
+      "expected": "status"
+    },
+    "vl16c451-init-polarity": {
+      "suite": "vl16c451",
+      "path": "rtl/chips/palim_vl16c451.sv",
+      "old": "assign init_n_out=con[2];",
+      "new": "assign init_n_out=!con[2];",
+      "expected": "reset: INIT low"
+    },
+    "vl16c451-command-pins": {
+      "suite": "vl16c451",
+      "path": "rtl/chips/palim_vl16c451.sv",
+      "old": "!autofdxt_n_in,!strobe_n_in};",
+      "new": "!autofdxt_n_in,con[0]};",
+      "expected": "command register reads the pin levels"
+    },
+    "vl16c451-irq-clear": {
+      "suite": "vl16c451",
+      "path": "rtl/chips/palim_vl16c451.sv",
+      "old": "if(rd_status)irq_latch<=0;",
+      "new": "if(rd_pp)irq_latch<=0;",
+      "expected": "only the status register resets the interrupt"
+    },
+    "vl16c451-irq-edge": {
+      "suite": "vl16c451",
+      "path": "rtl/chips/palim_vl16c451.sv",
+      "old": "if(ack_q && !ack_n)irq_latch<=1;",
+      "new": "if(!ack_q && ack_n)irq_latch<=1;",
+      "expected": "INTP~ low at the falling edge of ACK~"
+    },
+    "vl16c451-intp-select": {
+      "suite": "vl16c451",
+      "path": "rtl/chips/palim_vl16c451.sv",
+      "old": "assign intp_n=enirq_n ? !irq_latch : ack_n;",
+      "new": "assign intp_n=enirq_n ? ack_n : !irq_latch;",
+      "expected": "INTP~ latched after ACK~ returns high"
+    },
+    "vl16c451-intp-enable": {
+      "suite": "vl16c451",
+      "path": "rtl/chips/palim_vl16c451.sv",
+      "old": "assign intp_oe=con[4];",
+      "new": "assign intp_oe=1'b1;",
+      "expected": "reset: INTP three state"
+    },
+    "vl16c451-select-both": {
+      "suite": "vl16c451",
+      "path": "rtl/chips/palim_vl16c451.sv",
+      "old": "wire sel_a=!csa_n && csp_n;",
+      "new": "wire sel_a=!csa_n;",
+      "expected": "both chip selects low"
+    },
+    "vl16c451-write-edge": {
+      "suite": "vl16c451",
+      "path": "rtl/chips/palim_vl16c451.sv",
+      "old": "wire wr_end=wr_q && !wr_level;",
+      "new": "wire wr_end=wr_level && !wr_q;",
+      "expected": "reset keeps the divisor latches"
+    },
+    "vl16c451-read-once": {
+      "suite": "vl16c451",
+      "path": "rtl/chips/palim_vl16c451.sv",
+      "old": "wire rd_start=rd_level && !rd_q;",
+      "new": "wire rd_start=rd_level;",
+      "expected": "read"
+    },
+    "wd37c65-reset-one-interrupt": {
+      "suite": "wd37c65-datasheet",
+      "path": "rtl/chips/palim_wd37c65.sv",
+      "old": "((att!=0 || rchg_int) && !(st==S_RESULT",
+      "new": "((att!=0 || rchg!=0) && !(st==S_RESULT",
+      "expected": "reset interrupt cleared by one SENSE INTERRUPT STATUS"
+    },
+    "wd37c65-reset-causes-dropped": {
+      "suite": "wd37c65-datasheet",
+      "path": "rtl/chips/palim_wd37c65.sv",
+      "old": "if(dcls!=C_SIS && !poll_wait && !rchg_int)rchg<=0;",
+      "new": "if(1'b0)rchg<=0;",
+      "expected": "Ready line changes dropped by another command"
+    },
+    "wd37c65-reset-irq-needs-sis": {
+      "suite": "wd37c65-datasheet",
+      "path": "rtl/chips/palim_wd37c65.sv",
+      "old": "if(dcls!=C_SIS && !poll_wait && !rchg_int)rchg<=0;",
+      "new": "if(dcls!=C_SIS && !poll_wait)begin rchg<=0;rchg_int<=0;end",
+      "expected": "only SENSE INTERRUPT STATUS clears the reset interrupt"
+    },
+    "wd37c65-reset-four-causes": {
+      "suite": "wd37c65-datasheet",
+      "path": "rtl/chips/palim_wd37c65.sv",
+      "old": "rchg<=4'b1111;rchg_int<=1;",
+      "new": "rchg<=4'b0001;rchg_int<=1;",
+      "expected": "reset causes C0-C3"
+    },
+    "wd37c65-reset-sis-clears": {
+      "suite": "wd37c65-datasheet",
+      "path": "rtl/chips/palim_wd37c65.sv",
+      "old": "res_i<=0;res_int<=0;rchg_int<=0;st<=S_RESULT;",
+      "new": "res_i<=0;res_int<=0;st<=S_RESULT;",
+      "expected": "no cause left"
+    },
+    "wd37c65-seek-end-first": {
+      "suite": "wd37c65-datasheet",
+      "path": "rtl/chips/palim_wd37c65.sv",
+      "old": "        if(att!=0)begin\n",
+      "new": "        if(att!=0 && rchg==0)begin\n",
+      "expected": "seek end before Ready line changes"
+    },
+    "wd37c65-ready-change-keeps-busy": {
+      "suite": "wd37c65-datasheet",
+      "path": "rtl/chips/palim_wd37c65.sv",
+      "old": "rchg[rchg_unit]<=0;",
+      "new": "rchg[rchg_unit]<=0;busy[rchg_unit]<=0;",
+      "expected": "busy bit kept by a Ready line change"
+    },
+    "wd37c65-disk-change-no-drive": {
+      "suite": "wd37c65-datasheet",
+      "path": "rtl/chips/palim_wd37c65.sv",
+      "old": "wire dchg_low=sel_valid && (sel_index ?",
+      "new": "wire dchg_low=(sel_index ?",
+      "expected": "no drive selected: bit 7 low"
+    },
+    "wd37c65-disk-change-dchgen": {
+      "suite": "wd37c65-datasheet",
+      "path": "rtl/chips/palim_wd37c65.sv",
+      "old": "io_rdata_driven<={dchg_enable,7'b0}",
+      "new": "io_rdata_driven<={1'b1,7'b0}",
+      "expected": "DCHGEN high: bit 7 not driven"
+    },
+    "wd37c65-disk-change-selected-drive": {
+      "suite": "wd37c65-datasheet",
+      "path": "rtl/chips/palim_wd37c65.sv",
+      "old": "sel_valid && (sel_index ? drive_installed[1]",
+      "new": "sel_valid && (1'b0 ? drive_installed[1]",
+      "expected": "unselected drive ignored"
+    },
+    "ds1287-dv-off": {
+      "suite": "ds1287",
+      "path": "rtl/chips/palim_ds1287.sv",
+      "old": "wire run=reg_a[6:4]==3'b010;",
+      "new": "wire run=reg_a[5] && !reg_a[6];",
+      "expected": "DV 3 keeps the oscillator off"
+    },
+    "ds1287-restart": {
+      "suite": "ds1287",
+      "path": "rtl/chips/palim_ds1287.sv",
+      "old": "localparam [14:0] RESTART=15'd16392;",
+      "new": "localparam [14:0] RESTART=15'd16384;",
+      "expected": "UIP rises 244 us before the transfer"
+    },
+    "ds1287-tbuc": {
+      "suite": "ds1287",
+      "path": "rtl/chips/palim_ds1287.sv",
+      "old": "wire transfer=tick32768 && run && !set && phase_next==15'd8;",
+      "new": "wire transfer=tick32768 && run && !set && phase_next==15'd73;",
+      "expected": "transfer 8 ticks"
+    },
+    "ds1287-rewrite-010": {
+      "suite": "ds1287",
+      "path": "rtl/chips/palim_ds1287.sv",
+      "old": "if(ad_in[6:4]==3'b010 && !run)phase<=RESTART;",
+      "new": "if(ad_in[6:4]==3'b010)phase<=RESTART;",
+      "expected": "010 rewritten while running keeps the phase"
+    },
+    "ds1287-seconds-bit7": {
+      "suite": "ds1287",
+      "path": "rtl/chips/palim_ds1287.sv",
+      "old": "6'd0:ram[0]<={1'b0,ad_in[6:0]};",
+      "new": "6'd0:ram[0]<=ad_in;",
+      "expected": "bit 7 of the seconds is read only"
+    },
+    "ds1287-vrt": {
+      "suite": "ds1287",
+      "path": "rtl/chips/palim_ds1287.sv",
+      "old": "index==6'd13 ? 8'h80:ram[index];",
+      "new": "index==6'd13 ? 8'h00:ram[index];",
+      "expected": "VRT reads 1"
+    },
+    "ds1287-leap": {
+      "suite": "ds1287",
+      "path": "rtl/chips/palim_ds1287.sv",
+      "old": "wire leap=binary ? yr[1:0]==2'b00:(!yr[0] && yr[1]==yr[4]);",
+      "new": "wire leap=binary ? yr[1:0]==2'b00:(!yr[0] && !yr[1]);",
+      "expected": "leap year 96"
+    },
+    "ds1287-12h-midnight": {
+      "suite": "ds1287",
+      "path": "rtl/chips/palim_ds1287.sv",
+      "old": "day_carry=hr[7];end",
+      "new": "day_carry=!hr[7];end",
+      "expected": "12h year 99 wraps"
+    },
+    "ds1287-pf-phase": {
+      "suite": "ds1287",
+      "path": "rtl/chips/palim_ds1287.sv",
+      "old": "wire tap_rise=!phase[tap] && phase_next[tap];",
+      "new": "wire tap_rise=phase[tap] && !phase_next[tap];",
+      "expected": "PF tPI/2"
+    },
+    "ds1287-c-latch": {
+      "suite": "ds1287",
+      "path": "rtl/chips/palim_ds1287.sv",
+      "old": "pf<=(read_c ? 1'b0:pf) | periodic_event;",
+      "new": "pf<=read_c ? 1'b0:(pf | periodic_event);",
+      "expected": "a PF set during the read of C is kept"
+    },
+    "ds1287-uie-set-edge": {
+      "suite": "ds1287",
+      "path": "rtl/chips/palim_ds1287.sv",
+      "old": "reg_b<=(ad_in[7] && !set) ? (ad_in & 8'hef):ad_in;",
+      "new": "reg_b<=ad_in[7] ? (ad_in & 8'hef):ad_in;",
+      "expected": "UIE written with SET already high is kept"
+    },
+    "ds1287-reset-set": {
+      "suite": "ds1287",
+      "path": "rtl/chips/palim_ds1287.sv",
+      "old": "if(reset)begin reg_b<=reg_b & 8'h87;",
+      "new": "if(reset)begin reg_b<=reg_b & 8'h07;",
+      "expected": "RESET keeps SET"
+    },
+    "ds1287-dse-april": {
+      "suite": "ds1287",
+      "path": "rtl/chips/palim_ds1287.sv",
+      "old": "dom<=k(7,binary)",
+      "new": "dom>=k(24,binary)",
+      "expected": "first Sunday in April"
+    },
+    "ds1287-autumn-once": {
+      "suite": "ds1287",
+      "path": "rtl/chips/palim_ds1287.sv",
+      "old": "wire autumn=dse && sunday && mon==k(10,binary) && dom>=k(25,binary) && one_am && !autumn_done;",
+      "new": "wire autumn=dse && sunday && mon==k(10,binary) && dom>=k(25,binary) && one_am;",
+      "expected": "the second 1:59:59 goes on to 2:00:00"
+    },
+    "ds1287-alarm-dontcare": {
+      "suite": "ds1287",
+      "path": "rtl/chips/palim_ds1287.sv",
+      "old": "wire alarm=(ram[1][7:6]==2'b11 || ram[1]==sec_next)",
+      "new": "wire alarm=(ram[1]==sec_next)",
+      "expected": "every second with three don't care codes"
+    },
+    "wd37c65-tc-read-rest": {
+      "suite": "wd37c65-datasheet",
+      "path": "rtl/chips/palim_wd37c65.sv",
+      "old": "begin off<=off+9'd1;st<=S_FETCH;end\n      end else st<=S_OFFER;",
+      "new": "off<=off+9'd1;\n      end else st<=S_OFFER;",
+      "expected": "TC mid-sector: the whole sector is read from the medium"
+    },
+    "mpu401-uart-exit-ack": {
+      "suite": "mpu401-uart",
+      "path": "rtl/chips/palim_mpu401_uart.sv",
+      "old": "host_full<=!uart_mode;",
+      "new": "host_full<=1;",
+      "expected": "RESET leaving UART mode: no ACK"
+    },
+    "mpu401-uart-lsb-first": {
+      "suite": "mpu401-uart",
+      "path": "rtl/chips/palim_mpu401_uart.sv",
+      "old": "midi_out<=tx_shift[0];",
+      "new": "midi_out<=tx_shift[7];",
+      "expected": "UART mode: 90h on MIDI OUT"
+    },
+    "mpu401-uart-drr": {
+      "suite": "mpu401-uart",
+      "path": "rtl/chips/palim_mpu401_uart.sv",
+      "old": "{!host_full,tx_full,6'b111111}",
+      "new": "{!host_full,1'b0,6'b111111}",
+      "expected": "DRR* high while the holding byte is full"
+    },
+    "mpu401-uart-rx-stop": {
+      "suite": "mpu401-uart",
+      "path": "rtl/chips/palim_mpu401_uart.sv",
+      "old": "else rx_done<=rx_sync[1];",
+      "new": "else rx_done<=1'b1;",
+      "expected": "a frame with a low stop bit is dropped"
+    },
+    "ds1287-uip-after-set": {
+      "suite": "ds1287",
+      "path": "rtl/chips/palim_ds1287.sv",
+      "old": "else if(set)uip_r<=run && uip_window;",
+      "new": "",
+      "expected": "ticks after the rise of UIP"
+    },
+    "battery-unchecked": {
+      "suite": "battery-file",
+      "path": "rtl/storage/palim_battery_rtc.sv",
+      "old": "state<=&data ? FILE:IDLE;",
+      "new": "state<=FILE;",
+      "expected": "blank file: factory values"
+    },
+    "battery-zero-sum": {
+      "suite": "battery-file",
+      "path": "rtl/storage/palim_battery_rtc.sv",
+      "old": "SUM:begin data<=data-file_rdata-8'd1;",
+      "new": "SUM:begin data<=data-file_rdata;",
+      "expected": "factory values"
+    },
+    "battery-one-place": {
+      "suite": "battery-file",
+      "path": "rtl/storage/palim_battery_rtc.sv",
+      "old": "{pass==TAIL ? 3'd7:PLACE,address}",
+      "new": "{pass==TAIL ? 3'd7:3'd1,address}",
+      "expected": "file of another machine"
+    },
+    "battery-errors-ignored": {
+      "suite": "battery-file",
+      "path": "rtl/storage/palim_battery_rtc.sv",
+      "old": "if(file_error)state<=IDLE;",
+      "new": "",
+      "expected": "read error before the check"
+    },
+    "battery-released-early": {
+      "suite": "battery-file",
+      "path": "rtl/storage/palim_battery_rtc.sv",
+      "old": "assign busy=renew || (state!=IDLE && !saving);",
+      "new": "assign busy=renew || (state!=IDLE && !saving && pass!=RESTORE);",
+      "expected": "restored byte"
+    },
+    "battery-no-quiet-second": {
+      "suite": "battery-file",
+      "path": "rtl/storage/palim_battery_rtc.sv",
+      "old": "changed && quiet && tick",
+      "new": "changed && tick",
+      "expected": "still quiet"
+    },
+    "battery-quiet-not-restarted": {
+      "suite": "battery-file",
+      "path": "rtl/storage/palim_battery_rtc.sv",
+      "old": "changed<=1;quiet<=0;",
+      "new": "changed<=1;",
+      "expected": "another change starts the wait again"
+    },
+    "battery-stamps-saved": {
+      "suite": "battery-file",
+      "path": "rtl/storage/palim_battery_rtc.sv",
+      "old": "(!STAMP[index] || saving)",
+      "new": "1'b1",
+      "expected": "stamps and control registers alone are not saved"
+    },
+    "battery-half-stamp": {
+      "suite": "battery-file",
+      "path": "rtl/storage/palim_battery_rtc.sv",
+      "old": "(!STAMP[index] || saving)",
+      "new": "!STAMP[index]",
+      "expected": "stamp during a save"
+    },
+    "battery-index-lost": {
+      "suite": "battery-file",
+      "path": "rtl/storage/palim_battery_rtc.sv",
+      "old": "state==BACK ? {2'b0,index}",
+      "new": "state==BACK ? {2'b0,address}",
+      "expected": "the machine reads its own index"
+    },
+    "battery-flags-lost": {
+      "suite": "battery-file",
+      "path": "rtl/storage/palim_battery_rtc.sv",
+      "old": "address[0] || address==12",
+      "new": "address[0]",
+      "expected": "the update flag waits for the machine"
+    },
+    "battery-old-session": {
+      "suite": "battery-file",
+      "path": "rtl/storage/palim_battery_rtc.sv",
+      "old": "assign file_valid=state==FILE && !renew;",
+      "new": "assign file_valid=state==FILE;",
+      "expected": "new file"
+    },
+    "battery-load-not-restarted": {
+      "suite": "battery-file",
+      "path": "rtl/storage/palim_battery_rtc.sv",
+      "old": "FILE:if(renew)state<=IDLE;else if(file_ready)",
+      "new": "FILE:if(renew && saving)state<=IDLE;else if(file_ready)",
+      "expected": "a load ends"
+    },
+    "battery-save-without-file": {
+      "suite": "battery-file",
+      "path": "rtl/storage/palim_battery_rtc.sv",
+      "old": "else if(present && changed",
+      "new": "else if(changed",
+      "expected": "the waiting change goes to the new file"
+    },
+    "battery-shared-response": {
+      "suite": "battery-file",
+      "path": "rtl/storage/palim_battery_rtc.sv",
+      "old": "assign guest_rsp_valid=rtc_rsp_valid && !mine;",
+      "new": "assign guest_rsp_valid=rtc_rsp_valid;",
+      "expected": "a response that the machine did not ask for"
+    },
+    "battery-disk-response": {
+      "suite": "battery-file",
+      "path": "rtl/storage/palim_battery_media.sv",
+      "old": "assign disk_rsp_valid=media_rsp_valid && !mine;",
+      "new": "assign disk_rsp_valid=media_rsp_valid;",
+      "expected": "a response that the disks did not ask for"
+    },
+    "battery-file-first": {
+      "suite": "battery-file",
+      "path": "rtl/storage/palim_battery_media.sv",
+      "old": "mine<=!disk_valid;",
+      "new": "mine<=file_valid;",
+      "expected": "the disk gets its response"
+    },
+    "battery-mount-forgotten": {
+      "suite": "battery-file",
+      "path": "rtl/storage/palim_battery_rtc.sv",
+      "old": "if(load)load_pending<=1;",
+      "new": "if(load && state==IDLE)load_pending<=1;",
+      "expected": "the new file is loaded"
+    },
+    "battery-time-every-packet": {
+      "suite": "battery-time",
+      "path": "rtl/storage/palim_battery_rtc.sv",
+      "old": "time_valid && !timed && time_index",
+      "new": "time_valid && time_index",
+      "expected": "the machine sets another time and keeps it"
+    },
+    "battery-time-waits": {
+      "suite": "battery-time",
+      "path": "rtl/storage/palim_battery_rtc.sv",
+      "old": "BACK && answer:!time_start;",
+      "new": "BACK && answer:timed || (!time_start && !busy);",
+      "expected": "a byte of the time waits for the file"
+    },
+    "battery-time-cut": {
+      "suite": "battery-time",
+      "path": "rtl/storage/palim_battery_rtc.sv",
+      "old": "   if(time_byte && !set && !time_start)whole<=0;\n",
+      "new": "",
+      "expected": "a byte lost during a save drops its packet"
+    },
+    "battery-time-cut-load": {
+      "suite": "battery-time",
+      "path": "rtl/storage/palim_battery_rtc.sv",
+      "old": "load_pending<=0;whole<=0;pass<=SUM;",
+      "new": "load_pending<=0;pass<=SUM;",
+      "expected": "a load between two bytes drops their packet"
+    },
+    "battery-time-update": {
+      "suite": "battery-time",
+      "path": "rtl/storage/palim_battery_rtc.sv",
+      "old": "(time_index==0 ? !update:whole)",
+      "new": "(time_index==0 || whole)",
+      "expected": "a packet without its first byte is dropped"
+    },
+    "battery-time-file": {
+      "suite": "battery-time",
+      "path": "rtl/storage/palim_battery_rtc.sv",
+      "old": "wire keep=BOARD_TIME && timed &&",
+      "new": "wire keep=1'b0 &&",
+      "expected": "packet before the file: time"
+    },
+    "battery-time-weekday": {
+      "suite": "battery-time",
+      "path": "rtl/storage/palim_battery_rtc.sv",
+      "old": "time_data[2:0]+3'd1",
+      "new": "time_data[2:0]",
+      "expected": "MiSTer: day of the week"
+    },
+    "battery-time-reset": {
+      "suite": "battery-time",
+      "path": "rtl/storage/palim_time_packet.sv",
+      "old": "initial begin received=0;old=0;index=0;end",
+      "new": "initial begin received=0;old=1;index=0;end",
+      "expected": "busy machine: time"
+    },
+    "battery-century-none": {
+      "suite": "battery-time-century",
+      "path": "rtl/storage/palim_battery_rtc.sv",
+      "old": "if(CENTURY && fix)",
+      "new": "if(1'b0 && fix)",
+      "expected": "MiSTer: century"
+    },
+    "battery-century-sum": {
+      "suite": "battery-time-century",
+      "path": "rtl/storage/palim_battery_rtc.sv",
+      "old": "data+rtc_rdata:data-rtc_rdata",
+      "new": "data+rtc_rdata:data",
+      "expected": "MiSTer: sum with the new century"
+    },
+    "battery-century-file": {
+      "suite": "battery-time-century",
+      "path": "rtl/storage/palim_battery_rtc.sv",
+      "old": "changed<=0;fix<=timed;end",
+      "new": "changed<=0;end",
+      "expected": "cut packet: century"
+    }
+  }
+}

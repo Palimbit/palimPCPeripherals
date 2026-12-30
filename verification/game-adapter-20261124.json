@@ -1,0 +1,219 @@
+{
+  "schema": "palimbit-additive-maintenance-v1",
+  "date": "2026-11-24",
+  "baseline_revision": "840b3fd",
+  "applies_after": "verification/wd37c65-datasheet-20261124.json",
+  "summary": "palim_ne558, the NE558 quad timer, and palim_game_adapter, the PC game control adapter at port 201h built around it as on the IBM Game Control Adapter, are added as new components, first for the M396F 386SX board. They share no logic with any existing module, so every existing consumer is bit-identical. Every existing suite gives the same observation as the baseline run. The timer is tested against the NE558 product specification, the adapter against the IBM adapter documentation. Simulation, plus a component-level fit.",
+  "tracking": "Game control adapter",
+  "sources": {
+    "IBM Personal Computer Hardware Reference Library, Game Control Adapter, 6361493": {
+      "url": "https://www.minuszerodegrees.net/oa/OA%20-%20IBM%20Game%20Control%20Adapter.pdf",
+      "sha256": "5038fe745f6514832cac4611c0d42042ffc3e4b6749b0c7286bc1275f8f82e19"
+    },
+    "IBM Personal Computer Technical Reference, 6025005, August 1981": {
+      "url": "https://www.minuszerodegrees.net/manuals/IBM_5150_Technical_Reference_6025005_AUG81.pdf",
+      "sha256": "09caa5b2d8741959ea35c022ee797ec5b97c386b7bb15fb2c03dc33c7728caed"
+    },
+    "Philips Semiconductors NE558 Quad timer, product specification, 31 August 1994": {
+      "url": "https://farnell.com/datasheets/98161.pdf",
+      "sha256": "a24a795abf439d113f350ca41235538607ae1d8db8fcb21918f28e61c99578ef"
+    },
+    "Fairchild Semiconductor NE558 Quad Timer, Rev. 1.0.1, 2001": {
+      "url": "https://www.next.gr/components-datasheets/NE558N.pdf",
+      "sha256": "a01dcce81498883831d7d8964132bfe067314b44720bd0f2976377ede9a47bd1"
+    },
+    "used": "6361493 (printed pages): description, block diagram, typical frequency 833 Hz (p.1); address decode, bus buffer, trigger buttons, joystick positions (p.3); one-shots fired by Out, read on bits 3-0, I/O channel lines (p.4); interface, 1 kohm pull-ups, Time = 24.2 us + 0.011 (r) us, bit map (p.5); joystick and paddle bit assignment, joystick schematic (p.6); connector (p.7); logic diagram: two 74LS138, 74LS32 FIRE from CS and IOW, 74LS244, NE558 with RST tied to +5 V, C11-C14 0.01 uF, RP2 2.2 kohm, RP1 1 kohm, 51 pF on the switches, card address 201 (p.9). 6025005: Game Control Adapter p.2-117 to 2-122, logic diagram p.D-49 (same circuit and values). NE558 Philips (printed pages): description and features, t = RC, edge-triggered, output independent of trigger conditions (p.378); electrical characteristics, timing accuracy, threshold 0.63 VCC, threshold current, propagation delay, notes 1-3 on trigger, reset and open-collector output (p.379); equivalent circuit (p.380). Fairchild: same notes (p.2). IBM 5170 Technical Reference 6280070: I/O map 200-207 Game I/O (p.1-37), already in the library.",
+    "note": "The documents are not included in the repository; they are kept local-only in the library intake folder. No emulator or other core was consulted for behaviour."
+  },
+  "added": {
+    "rtl/chips/palim_ne558.sv": "a0f4ad55c76422db73bbf2b26a3b8d4488620adef198ba568613f887e067ab25",
+    "rtl/chips/palim_game_adapter.sv": "5c082b31341b60230768dfb7d092c6673561b8fc63d00956ee5847466cf70fff",
+    "sim/ne558_test.cpp": "402b624a74e98f68d6856fa42bcd0beafa03587be6cc270ee90fdf36ac8a1e33",
+    "sim/game_adapter_test.cpp": "39826302d0f8b2336f87e6d598c3557f397dc110458ea98ac324ea2d05f3076e",
+    "docs/game_adapter.md": "32eb1f6e031b7941c25914497d7fb1d4323c78599a3648fd1c7410f0e3b75225"
+  },
+  "changes": {
+    "README.md": {
+      "before_sha256": "e040553b21e17e97d6b2dd6bc0c7bd715363b1d9a953c5d53f41ddac261e194a",
+      "after_sha256": "ceb557fae99bcaf31b1f2da0067732e11d056044d23726ac2fa717a7942aaf32",
+      "reason": "palim_ne558 and palim_game_adapter rows, link to docs/game_adapter.md, one hundred and twenty-six negative controls."
+    },
+    "NOTICE.md": {
+      "before_sha256": "264d9aac105e05b6e8b2d2abb19b20dd410a3c1c2014684a582fa8ed8fca2fe6",
+      "after_sha256": "e5b30db6ac5a21101063112f9e72630fbdf70437513a8e0b6733e7c3d96182bc",
+      "reason": "Sources of palim_ne558 and palim_game_adapter; points to this record."
+    },
+    "component.json": {
+      "before_sha256": "11da5af6c26078ed677902564b4199d615372423e74bfee2ed61760df7619708",
+      "after_sha256": "975c5173d6f1b0e0e35ab0c0270ed0986685d2b3945d3c0d3f3a71a6bdae51c6",
+      "reason": "palim_ne558 and palim_game_adapter in rtl.all, new group optional_game_adapter; suites ne558 and game-adapter; twelve new negative controls."
+    },
+    "docs/interface.md": {
+      "before_sha256": "8303210d6de0fa413537cf7f56549b9b9a23703e9e120972ddd0fcd2e9d7b7e5",
+      "after_sha256": "15d3c64e6b48a3cbdf68fc0ea850ce385c6e174b3d98a4b31a7a685943f1cc7d",
+      "reason": "palim_game_adapter entry."
+    },
+    "rtl/all.f": {
+      "before_sha256": "edd94aca0091f85c18fc21412abbdad0187c583c2a7ae21268865fe704a6e15d",
+      "after_sha256": "d315b17c66db7aae91031e343e75a31de95ff54c29c699a15b324fe7a59f5453",
+      "reason": "palim_ne558 and palim_game_adapter added."
+    },
+    "tools/rename_record.py": {
+      "before_sha256": "fe909a4badf980cf50ac7dfc0f9c2f0e40250275c7a5fa94d2e1af588175be9f",
+      "after_sha256": "d0570cdc4a8481935a7f2ec715d8429188ff8e9618ef588e5be212cc2be05bd1",
+      "reason": "This record added to the list of later records."
+    }
+  },
+  "other_changes": {
+    ".gitattributes": {
+      "before_sha256": "b241e0e39d2c4324e0a9244f2d16ffbe72c502b669bc92a7015279d80c4e856e",
+      "after_sha256": "a4f625636d31aec7888e8f565f539a23ba5dbfdd6e36238a28ccf6ff19b339f1",
+      "reason": "-text for the files hashed here."
+    }
+  },
+  "game_adapter": {
+    "modules": {
+      "palim_ne558": "four NE558 timers: falling-edge trigger armed by a high level, RESET pin, open timing input, period K x R x C counted in ticks of TICK_HZ (20-bit fraction of an ohm)",
+      "palim_game_adapter": "one palim_ne558 with R = potentiometer + 2.2 kohm, C = 0.01 uF; write fires, read returns ~switches and one-shots; port decode by the board"
+    },
+    "timing": "Default TIME_CONSTANT_PERMILLE 1100 in palim_game_adapter (the adapter formula 24.2 us + 0.011 us/ohm = 1.1 x (r + 2200) x 0.01 uF), 1000 in palim_ne558 (t = RC). Default TICK_HZ 1 MHz: r = 0 takes 25 ticks, 100 kohm 1125.",
+    "readings": {
+      "retrigger": "A trigger while timing is ignored; one in the clock the period ends restarts.",
+      "open_input": "No charging: the output stays off indefinitely; elapsed time held while open.",
+      "power_up": "reset gives all timers idle.",
+      "propagation": "The 1 us propagation delay and the discharge time are not modelled.",
+      "timer_order": "Timer n drives bit n; on the IBM card timer A drives D3 (identical timers)."
+    },
+    "documentation_inconsistencies": {
+      "formula": "The adapter formula is 1.1 RC; the 558 data sheet gives t = RC (10 % shorter).",
+      "read_fires": "6361493 p.5 says an In from 201h will force the pulse high; 6025005 p.2-120 says it will show it; the logic diagram fires on IOW only."
+    }
+  },
+  "tests": {
+    "all_suites_passed": true,
+    "suites": 51,
+    "verilator_version": "Verilator 5.050 2026-07-01 rev vUNKNOWN-built20260702",
+    "run": "tools/run_tests.py --all, build gameport-20261124-all1",
+    "baseline_run": "build wd37c65-independent-20261124-merge-all (49 suites, tree identical to 840b3fd)",
+    "existing_suites_same_observation": true,
+    "identical_observation_sha256": {
+      "pic": "71ff4fce0db169a58b763af8b446310d836a87d82ecfcc5743078d46419bef6e",
+      "dma": "e47873c83b561393099df47fc742a3c5214b9f37a4544f278fef9fd49cada275",
+      "uart": "6f19e12ab51b77a1f82ee57ad271cdaac93ef393e2e5307d10fa7bdc90e3e20d",
+      "keyboard": "78d9e2b1bc0c1ce16cec485242ee750462f0b75eb1a172caa9d893e1970dddfe",
+      "mouse": "7fe187950c9dd17c4ebf3de5c028cf0b94a19c6ef16b691d9b16d04c99a3c0cf",
+      "pit": "141ad52f9fe52b71319469fdb476bc77fd84e56db959957252d7a636927a94d1",
+      "uart-clock": "3bdf64f57da903a4eba1edf386b308826edc0596a8d589c09941453e5214b674",
+      "rtc": "9d53c022afc83e6339589b43a21c14ddca5f4f0c5a8ca4fb6df4637ca681e7d4",
+      "rtc-1512-profile": "a305070ac08d2a9ad91f037623d091bec76428e546f6e036851ccec1b9533a46",
+      "rtc-1640-profile": "a305070ac08d2a9ad91f037623d091bec76428e546f6e036851ccec1b9533a46",
+      "fdc-seek-delay": "ab9eec6e498c9a96e96d323ba4e298a31ccf3fc6beee4dd948a1fb8a297132f4",
+      "rtc-bcd-raw": "9c9b2136f0e1c0b7065ecfb538defc6175f08f209e86312d04ced238edabc0cb",
+      "rtc-raw-0": "7db52e6c81be82a452b3a80ad4ae620ebf74f20451e293eca99db1c253dcbf62",
+      "rtc-raw-1": "7db52e6c81be82a452b3a80ad4ae620ebf74f20451e293eca99db1c253dcbf62",
+      "rtc-calendar-cones": "c71c9997380f34b301d21af27fc494892cf5a88b90261823fecf99dbe3ea8925",
+      "uart-equivalence": "9e2d527f107010059376eddf6de4c8806f2b30a89c65818a6f701e878310323a",
+      "fdc": "68d10920de8bbe0e5e55df0fa6f33106efb051bfccd9b749be4b46a24aecf274",
+      "fdc-args": "c4bd55745c2494f1a742b52252205e17990078a120f2322840871ffeeb734243",
+      "fdc-ready": "c042412c0c13d5c30740fc33f333f7048f8370914fba27f50e5b07e5fc39a852",
+      "fdc-ten-sectors": "aafce64e20ccf217a6c8599896389fbc31988a79fff39eaa7da9226c30b1d218",
+      "fdc-80-cylinders": "68323ab5ae8752a118e38fd35c392d48db004ae139937ae5c4790bd978df9090",
+      "fdc-equivalence": "4c33b01081f55ec9e118514e221ed0ac365bbe099873f7104e5f0aee8eef3170",
+      "fdc-equivalence-b": "ae734916a7ed6e56ca278b0bdb12e12b35837d0453017439249a18d6c6c801f7",
+      "fdc-equivalence-80": "accf2ff5f4a4945e65c955145083d2169560b1219e68d3c88463f1e9cdafe820",
+      "fdc-equivalence-b80": "bb49057bea2b1c3450b8fd1ec69ae6933fad396089c901907007affff9884f04",
+      "wd37c65": "ef0aa14001097411d2bec8c31ef3fc13fa5feb7b9e9583f21baddd30e682c7be",
+      "wd37c65-datasheet": "ca198ff893d2f7b2351034714c2b60100b6d0e2d5606be475557d6c61469fd40",
+      "fdc-equivalence-split": "4c33b01081f55ec9e118514e221ed0ac365bbe099873f7104e5f0aee8eef3170",
+      "fdc-equivalence-split-b": "ae734916a7ed6e56ca278b0bdb12e12b35837d0453017439249a18d6c6c801f7",
+      "fdc-equivalence-split-80": "accf2ff5f4a4945e65c955145083d2169560b1219e68d3c88463f1e9cdafe820",
+      "fdc-equivalence-split-b80": "bb49057bea2b1c3450b8fd1ec69ae6933fad396089c901907007affff9884f04",
+      "wd37c65-equivalence": "82f0cbee75efbf7867f9154282ea5aa72e155e424315fd1713491c3c82f7db7c",
+      "wd37c65-equivalence-short": "1f6ce4ebbabee647c674c394f12256276d88c0a9eeb940420e08ec5a6e3d4a90",
+      "wd37c65-clock-48": "d384821212ce42601d3c0891842db18f448745c68c07ddba2ebe5799e235a67f",
+      "wd37c65-clock-28": "dc16bc7774fdd15011d088020e71c75ecd836e71b2b390c3088ad884fd63d5f6",
+      "wd37c65-clock-50": "aa963f2abb3ab21122d5a2a16fa649d03592fc986bb1134745b267ac70d2ef48",
+      "wd37c65-clock-80": "7c911da8030c088c9ec7790cccc78b69ca4050f4edd789b8b12c73145b54071d",
+      "wd37c65-differential": "3854d812394c0da13233b8406b817e73751ddc2dd4024803d3df454b9544d6ff",
+      "pic-at-pair": "f4ce1323b5be592659a40203fcd01ba04c4788c85fd54ac512842149cf598eed",
+      "pic-equivalence": "a7a923d0a3cb5fa490e19d7c716ecb7b95365fd7030f810d6290aac7e64b562f",
+      "pic-equivalence-cascade-single": "f4c7e4cf3e5ef52adcd01bf581c0653dd6e0231022daa349e2239e07bb162299",
+      "dma-equivalence": "39f751ef8314cfd715a638ac6697ebbbdfa41df530660f9225e3db0656bf6143",
+      "dma-equivalence-plain": "090229fff7a84e73ed0ce93677a372147ef833e42e3e650909b2bbfb9365e976",
+      "dma-at-pair": "e7610d9daa42a44ff05d98c261b9fd322bd1d451a554113d5489cb8bbfbc73ad",
+      "dma-plain": "455e8022a8c6a16a42a49c0f3879e859767f45061145c1423c25ed8f4e4230dc",
+      "pit8254": "913552c06f3961c99616d02b3b279d14b224631282238dba590bd4de9f820036",
+      "pit8254-at": "6798cef1addfd3269b0365041971f22c1ff9fc7c8c40146a0b1ca6cf504b061b",
+      "ata-disk": "5a40ae1c78d4de7d4cb405e56c6e621fd8692dfffead74f066815e1ec9e3843c",
+      "ata-disk-timing": "2300c878ebe6db03dcb895838bd92b6cfc62cec1fe614f4b109aa75591352757"
+    },
+    "changed": [],
+    "new_suites": [
+      "ne558",
+      "game-adapter"
+    ],
+    "lint_clean": true,
+    "lint_note": "tools/check_lint.py with palim_ne558 and palim_game_adapter in rtl/all.f: no warning.",
+    "new_suite_observations": {
+      "ne558": {
+        "passed": true,
+        "cases": 20,
+        "cycles": 1196557,
+        "step_q20": 2184533,
+        "ticks_2200": 1057,
+        "ticks_102200": 49057,
+        "checks": 472601
+      },
+      "game-adapter": {
+        "passed": true,
+        "cases": 18,
+        "cycles": 12666012,
+        "ticks": 263875,
+        "step_q20": 95325091,
+        "ticks_r0": 25,
+        "ticks_r100k": 1125,
+        "operations": 149835,
+        "checks": 7660824
+      }
+    },
+    "new_mutations_caught": {
+      "ne558-retrigger": "ne558",
+      "ne558-trigger-edge": "ne558",
+      "ne558-reset-pin": "ne558",
+      "ne558-open": "ne558",
+      "ne558-time-constant": "ne558",
+      "ne558-tick": "ne558",
+      "game-adapter-series": "game-adapter",
+      "game-adapter-formula": "game-adapter",
+      "game-adapter-button-polarity": "game-adapter",
+      "game-adapter-read-fires": "game-adapter",
+      "game-adapter-axis-order": "game-adapter",
+      "game-adapter-button-order": "game-adapter"
+    },
+    "negative_note": "Each new control was run with tools/run_tests.py --negative on the final sources and was caught with its expected message. The other controls target files this change does not touch.",
+    "physical_hardware_validated": false,
+    "firmware_used": false
+  },
+  "fit": {
+    "tool": "Quartus Prime Lite 21.1.0 Build 842",
+    "device": "5CSEBA6U23I7 (Cyclone V)",
+    "top": "palim_game_adapter (defaults)",
+    "clock_mhz": 80,
+    "ports": "all virtual except clk",
+    "seed": 1,
+    "setup_slack_ns_slow_100c": 3.859,
+    "hold_slack_ns_slow_100c": 0.408,
+    "fmax_mhz_slow_100c": 115.73,
+    "alms": 282,
+    "registers": 206,
+    "block_memory_bits": 0,
+    "dsp_blocks": 0,
+    "rtl_sha256": {
+      "rtl/chips/palim_ne558.sv": "a0f4ad55c76422db73bbf2b26a3b8d4488620adef198ba568613f887e067ab25",
+      "rtl/chips/palim_game_adapter.sv": "5c082b31341b60230768dfb7d092c6673561b8fc63d00956ee5847466cf70fff"
+    },
+    "step_check": "Quartus evaluates the 40-bit tick step for TICK_HZ 1 MHz, 10000 pF, 1100 as 95325091, the value the simulation uses.",
+    "note": "Component-level fit only; the core that uses the modules does its own fit and timing."
+  },
+  "physical_hardware_validated": false
+}

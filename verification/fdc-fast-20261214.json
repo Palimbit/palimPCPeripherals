@@ -1,0 +1,146 @@
+{
+ "schema": "palimbit-additive-maintenance-v1",
+ "date": "2026-12-14",
+ "baseline_revision": "dd02e02",
+ "applies_after": "verification/mpu401-uart-20261211.json",
+ "summary": "palim_fdc765 and palim_fdc765_core get a run-time input fast for a core option 'disk timing: original/fast'. 0 is the previous behaviour, proven cycle-equivalent by the existing equivalence suites. 1 removes the step time of SEEK/RECALIBRATE and the byte time between data bytes; commands, results, status, IRQ and DMA order are unchanged. palim_wd37c65 does not use palim_fdc765_core and is unchanged. Simulation and a component-level Quartus fit only.",
+ "changes": {
+  "rtl/chips/palim_fdc765.sv": {
+   "before_sha256": "740f2e0b8424c798cf12e690eae0e00614b8a2e2c8a7906d9dc824ef8a46c6e0",
+   "after_sha256": "0e3620d9209851604776d57b1d6828385c0c7d2f9b4900ab15191e3c7a45aae9",
+   "reason": "palim_fdc765 and palim_fdc765_core: input fast. 1 ends the byte wait at once (byte_due = byte_timer==0 || fast: BYTE/FID slot, FILLREQ request, DRAIN) and ends a SEEK/RECALIBRATE on drive A or B at the next controller microsecond (the step countdown is skipped). Reset delay, READY polling, overrun limit, backend time-out and missing-mark time are unchanged. palim_fdc765 passes fast through."
+  },
+  "sim/fdc_lab.sv": {
+   "before_sha256": "34325e2b7266a29ab345ae4963698a5efdbc5c2253617d525a8a49fe53c33ec9",
+   "after_sha256": "0db5cbbc99b90bf3fa050c907abb20476313fbdf0761b8a0e4598229e1b62bf8",
+   "reason": "Port fast for the .* connection; the existing tests leave it at 0."
+  },
+  "sim/fdc_equivalence_lab.sv": {
+   "before_sha256": "41e6de5f80b0516e83d86011e8c5d3588ce443fd5f69c9d2d9d7a4fa81f0457e",
+   "after_sha256": "971592190c5a523c1f4087400b6709bed60b95727a9bfc570bf04e9d7a80060f",
+   "reason": "Port fast for the .* connection; the equivalence tests leave it at 0, so they prove fast=0 is the previous module cycle for cycle."
+  },
+  "component.json": {
+   "before_sha256": "69ca54ae92306aaa43f0ccee26bd9ec73522e8c02bc59058437e38362b02c1a2",
+   "after_sha256": "b99f3d00365c34dd97c07e8251cbe459434141f54d6ffd2b789e7951c2a3e002",
+   "reason": "Suite fdc-fast; negative controls fdc-fast-byte-time and fdc-fast-step-time."
+  },
+  "docs/fdc.md": {
+   "before_sha256": "1ee8d353156ae8b8477d69109e9cb27f2c154a16b55b72ad75cdd967d8053ddc",
+   "after_sha256": "e9bb93925c68693bc32854ffa8017af43bb153679ab754c6b4d7f24e3e4ed3cb",
+   "reason": "The fast port, its effect on the motion outputs and the fdc-fast suite."
+  },
+  "sim/fdc_fast_test.cpp": {
+   "before_sha256": null,
+   "after_sha256": "ef99de4a2be1ea707ac31b68cfeec0a2456403809271dd8ccd5d71276542f8de",
+   "reason": "New: the same command sequence with fast 0 and 1 (ENABLE_B=1); result bytes, DMA/PIO data and the image must match; seeks and transfers at least 4 times quicker with 1; motion_started once per SEEK/RECALIBRATE in both; motion_active at most 48 clocks with 1."
+  },
+  "tools/rename_record.py": {
+   "before_sha256": "9f9b2abe9d09bbbafb860ee0dfd2d6dcdc855d4cfa2a730ab2e2b443e6fccdcf",
+   "after_sha256": "f7f0baf2f91d1374ec26c0c1843364500fade6a9d58688ef2f2b549413c10b75",
+   "reason": "The hash chain also follows wd37c65-tc-rest-20261203.json (missing before, so tools/check_release.py failed on component.json at dd02e02) and this record."
+  }
+ },
+ "tests": {
+  "suites_passed": [
+   "fdc-fast",
+   "fdc",
+   "fdc-args",
+   "fdc-ready",
+   "fdc-ten-sectors",
+   "fdc-80-cylinders",
+   "fdc-seek-delay",
+   "fdc-equivalence",
+   "fdc-equivalence-b",
+   "fdc-equivalence-80",
+   "fdc-equivalence-b80",
+   "fdc-equivalence-split",
+   "fdc-equivalence-split-b",
+   "fdc-equivalence-split-80",
+   "fdc-equivalence-split-b80"
+  ],
+  "negative_controls_rejected": [
+   "fdc-fast-byte-time",
+   "fdc-fast-step-time",
+   "fdc-equivalence-tie-off",
+   "fdc-ten-sectors"
+  ],
+  "lint": "tools/check_lint.py passed",
+  "verilator_version": "Verilator 5.050 2026-07-01 rev vUNKNOWN-built20260702",
+  "fdc_fast_clocks_48MHz": {
+   "seek A 0->30": {
+    "original": 8640027,
+    "fast": 27
+   },
+   "read 3 sectors": {
+    "original": 2363936,
+    "fast": 12320
+   },
+   "MT read 3 sectors": {
+    "original": 2363936,
+    "fast": 12320
+   },
+   "write 1 sector": {
+    "original": 789024,
+    "fast": 3105
+   },
+   "read back": {
+    "original": 788000,
+    "fast": 4128
+   },
+   "short read": {
+    "original": 786512,
+    "fast": 2640
+   },
+   "format 2 sectors": {
+    "original": 1586739,
+    "fast": 4155
+   },
+   "read id": {
+    "original": 19,
+    "fast": 19
+   },
+   "overrun": {
+    "original": 5033,
+    "fast": 5033
+   },
+   "PIO read": {
+    "original": 786990,
+    "fast": 3118
+   },
+   "seek B 0->79": {
+    "original": 22752012,
+    "fast": 51
+   },
+   "recalibrate B": {
+    "original": 22752041,
+    "fast": 41
+   },
+   "recalibrate A": {
+    "original": 8640041,
+    "fast": 41
+   }
+  },
+  "longest_motion_active_clocks": {
+   "original": 22752037,
+   "fast": 43
+  },
+  "release_check": "tools/check_release.py passed"
+ },
+ "fit": {
+  "tool": "Quartus II 13.1 (64-bit), EP3C40F780C8, palim_fdc765 alone with ENABLE_B=1 A_CYLINDERS=80, all ports as virtual pins",
+  "logic_elements_before": 2073,
+  "logic_elements_after": 2060,
+  "registers_before": 506,
+  "registers_after": 506,
+  "note": "Difference within synthesis noise; no new register."
+ },
+ "not_run": [
+  "the suites of the other modules (untouched)",
+  "timing analysis in a core",
+  "comparison with a physical uPD765A"
+ ],
+ "physical_hardware_validated": false,
+ "merged_onto_revision": "6b67930",
+ "merge_note": "Merged with main 6b67930 (palim_mpu401_uart, palim_isa_mpu401): component.json carries both changes, so its before hash is the one the MPU-401 record leaves and its after hash the merged file. The other files are unchanged by that merge."
+}

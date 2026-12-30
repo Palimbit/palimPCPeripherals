@@ -1,0 +1,24 @@
+{
+  "schema": "palimbit-uart-area-study-v1",
+  "date": "2026-11-12",
+  "base": "962303aa0a59240c056d5ad9794b694bc6bfbc69",
+  "UART_before_sha256": "720dfa71736e3c6f7f858de7b65dd57d1fa2f767a632a2b4d698fd1e15756103",
+  "clock_before_sha256": "785f60b68fbb30089d8ccde5a46aabc97d5cd6d8e0e3b7ea1c2cff8ffd1364a6",
+  "files_sha256": {
+    "rtl/chips/palim_uart8250.sv": "406b165dcb22ad327b7782a3d961395523c59e695c07bd959287a9b842be2a4c",
+    "rtl/chips/palim_uart_clock48.sv": "fd94f63e21a09d508614d4abb1975011aa67ad315665942c7cc8a4fab8b660bf",
+    "component.json": "c802f29c182b9814a22bf806a22e0a934b9ddb8a2fb416443deadd1b90a9e014",
+    "sim/reference/uart_area_previous.sv": "b15a8551ab457e18c815525a917b5ce6c882190fe892e529554776309d980e5b",
+    "sim/reference/uart_clock_area_previous.sv": "9fdc136467d5fb7394809a6835b9b1485b501abdb76d4dc5712bc0efe5dbef17",
+    "sim/reference/pc1512_uart8250.sv": "62c16ec48d80737d5bee82ccac7dfe2442d596f8ec995123b9f3743d4261a4ef",
+    "sim/reference/pc1512_uart_clock.sv": "a63f6160748476f4ea810ace6bc6de03db959feeab2d0f051b82b0d99e6f8ed7",
+    "sim/uart_equivalence_lab.sv": "3b85864cb0b31d4c070d8d443b758027b05654dbb2d1087fbc0181a7c9c02f87",
+    "sim/uart_equivalence_test.cpp": "d32e004e8ece3b09f5ea6ebc81059d75b08064d4fd3f7267bf0d375bdce2df50"
+  },
+  "license": "Original GPL3 and MIT provenance retained",
+  "scope": "Reachable counter widths, captured format length reuse, 5..8-bit parity prefix, saturating break counter and exact 24/625 clock factoring.",
+  "feature_or_cycle_removed": false,
+  "public_interface_changed": false,
+  "working_consumer_changed": false,
+  "validation": "Pending isolated tests and SiDi fit; not published or adopted."
+}
