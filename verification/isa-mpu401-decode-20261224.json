@@ -1,0 +1,47 @@
+{
+  "schema": "palimbit-additive-maintenance-v1",
+  "date": "2026-12-24",
+  "baseline_revision": "9839375",
+  "applies_after": "verification/tools-verilator-20261225.json",
+  "summary": "palim_isa_mpu401: io_selected and probe_hit are plain expressions of the port, the enable and the base. Before, a function read the two registers without naming them as arguments, so an event-driven simulator kept the decode unknown until the port changed. The synthesized logic is meant to be the same; ports, parameters and timing are unchanged.",
+  "tracking": "palimPCPeripherals-dev issue #93",
+  "sources": {
+    "IEEE 1364 continuous assignment": "An assignment is evaluated when an operand of its expression changes; registers read inside a function body are not operands."
+  },
+  "changes": {
+    "docs/mpu401_uart.md": {
+      "before_sha256": "6e662a1bd2030e5ec8c4b326982accf579a1662bdd6b3a84210faac6a2b2659e",
+      "after_sha256": "6e934876da9aabda8a0b6541b35c9218ffa4ef9e8530821b497e0e784ef48f3d",
+      "reason": "Names the bench of the card decode."
+    },
+    "rtl/chips/palim_isa_mpu401.sv": {
+      "before_sha256": "57475e0bdd09b134cfe4766bbb5e6e62af3af8074325990f89a3c5a5c196c8c0",
+      "after_sha256": "194dbd6185ac998d7f0981b4c05c2dace226c22567d74bc50b1a4cf46a1d75d8",
+      "reason": "The function decoded is replaced by the expression at its two uses."
+    },
+    "tools/rename_record.py": {
+      "before_sha256": "b20310ae72cb42aa3302b9005b458186eb3869bda9fcf66d3a1a630a7103fd95",
+      "after_sha256": "873577291c9023fbca252a496a157dec8cdfae656ec3f772deb92fca8f8f3566",
+      "reason": "Follows this manifest."
+    }
+  },
+  "added": {
+    "sim/isa_mpu401_tb.sv": "159de5e0d5c43a74661eda68acaa7ed496a23b397a0a73c5aab491f7515e1aae"
+  },
+  "tests": {
+    "benches_passed": [
+      "sim/isa_mpu401_tb.sv (Icarus Verilog 13.0): fails with the previous source, io_selected x after reset"
+    ],
+    "lint": "tools/check_lint.py passed"
+  },
+  "not_run": [
+    "any FPGA fit or timing analysis",
+    "comparison with physical hardware"
+  ],
+  "physical_hardware_validated": false,
+  "replanted": {
+    "date": "2026-12-26",
+    "from_commit": "3d47b5a",
+    "note": "Same change on a later base, with its hashes. The suites and controls of this record ran again on the last commit of the branch."
+  }
+}

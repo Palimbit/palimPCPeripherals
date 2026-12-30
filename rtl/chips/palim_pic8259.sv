@@ -56,6 +56,9 @@ module palim_pic8259_core #(parameter integer CASCADE=0)(
  // Poll command: the priority resolved at the WR of the OCW3 is frozen until
  // the RD that returns it (data sheet p.16, "frozen from WR to RD").
  reg poll_found;reg [2:0] poll_winner;
+ // The poll read acknowledges: INT falls for a clock before it shows a request
+ // that waits, so an edge triggered master sees it.
+ reg polled;
  reg [2:0] init_state;
  reg cascade_mode,buffered,buffer_master,sfnm;reg [7:0] icw3;
  wire slave=cascade_mode && !(buffered ? buffer_master:sp);
@@ -64,6 +67,8 @@ module palim_pic8259_core #(parameter integer CASCADE=0)(
  wire addressed=cas_in==icw3[2:0];
  wire drive=ack_phase==1 && (slave ? addressed:!cas_drive);
  wire [7:0] requests=level_mode ? irq : ((irr | (irq & ~previous_irq)) & irq);
+ // Special mask mode: the non-specific EOI skips the masked levels (p.15), and
+ // every request that is not masked interrupts, whatever is in service (p.16).
  wire [7:0] service_mask=isr & (special_mask ? ~imr:8'hff);
  reg found,blocked;reg [2:0] winner;integer i;reg [2:0] j;
  always @*begin
@@ -71,7 +76,7 @@ module palim_pic8259_core #(parameter integer CASCADE=0)(
   for(i=0;i<8;i=i+1)begin
    j=lowest+3'd1+3'(i); // three bits: wraps modulo 8
    if(service_mask[j] && !fully_nested[j])blocked=1;
-   if(!found && !blocked && requests[j] && !imr[j])begin winner=j;found=1;end
+   if(!found && (special_mask || !blocked) && requests[j] && !imr[j])begin winner=j;found=1;end
    if(service_mask[j])blocked=1;
   end
  end
@@ -83,11 +88,11 @@ module palim_pic8259_core #(parameter integer CASCADE=0)(
  wire [3:0] eoi_level=highest(service_mask,lowest);
  // ICW4: SFNM only in a cascade master (BUF ? M/S : sp).
  wire sfnm_allowed=cascade_mode && (wdata[3] ? wdata[2]:sp);
- assign interrupt_request=initialized && ack_phase==0 && found && !bus_reset && !system_reset;
+ assign interrupt_request=initialized && ack_phase==0 && found && !polled && !bus_reset && !system_reset;
  assign ready=!rsp_valid && !bus_reset && !system_reset;
  wire accept=valid && ready;
  always @(posedge clk)begin
-  previous_irq<=irq;
+  previous_irq<=irq;polled<=0;
   if(bus_reset || system_reset)begin
    irr<=0;isr<=0;imr<=8'hff;initialized<=0;init_state<=0;ack_phase<=0;
    vector_base<=0;lowest<=7;selected<=7;selected_valid<=0;
@@ -137,7 +142,7 @@ module palim_pic8259_core #(parameter integer CASCADE=0)(
       6:lowest<=wdata[2:0];
      endcase
     end else if(initialized && !address && poll)begin
-     poll<=0;if(poll_found)begin isr[poll_winner]<=1;irr[poll_winner]<=0;end
+     poll<=0;if(poll_found)begin isr[poll_winner]<=1;irr[poll_winner]<=0;polled<=1;end
     end
    end
   end

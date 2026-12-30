@@ -1,0 +1,95 @@
+{
+  "schema": "palimbit-additive-maintenance-v1",
+  "date": "2026-12-25",
+  "baseline_revision": "61368ce",
+  "applies_after": "verification/at-pic-compact-poll-int-20261225.json",
+  "summary": "palim_pic8259 and palim_pic8259_core: in special mask mode the resolver ignores the ISR, and INT falls for a clock when a poll takes its request. Both as in palim_at_pic_compact. Ports are unchanged.",
+  "tracking": "palimPCPeripherals-dev issues #133 and #135",
+  "sources": {
+    "Intel 8259A data sheet, 231468-003, p.15-16": "Special mask mode: interrupts are enabled by the mask register; the case of a level in service that is not masked is a reading. The non-specific EOI skips a masked level (p.15). Poll: the read is treated as an interrupt acknowledge and INT \"functions as it normally does\" (p.16); no timing is given.",
+    "OPTi 82C206 data sheet, 912-3000-026, p.32, OCW3 bits 6-5": "The priority resolver ignores the ISR in special mask mode."
+  },
+  "changes": {
+    "component.json": {
+      "before_sha256": "4967a976c9466d780e23db9c14d30a41ed199b7085a4f8021c6fe4bf9ffc03c8",
+      "after_sha256": "2bff83ea02b0681d84d0c8ed04eb47633f6c4afffe4d902cd19a7f9c0d1a00e3",
+      "reason": "Suite and negative controls."
+    },
+    "docs/pic8259.md": {
+      "before_sha256": "ce113b8d90a0be528fb36c9ca012fb29d0730105f8ce55fd9d6dc0ad46c5a2cf",
+      "after_sha256": "0d11a969f2fe956bc63620e0b5977f1272038007b8a92ca4a05247a5153ba2b2",
+      "reason": "Special mask mode and INT after a poll, now the same in both models, and what the data sheets say."
+    },
+    "rtl/chips/palim_pic8259.sv": {
+      "before_sha256": "38e5d7f2277891d4f665b9292099e9cdf64fc226e6dc77e2346a8f949bb09d5c",
+      "after_sha256": "5919a27d12f7219934a3e9dd2676353b821b3650bef80fe9d3c9b6a8fa04d6df",
+      "reason": "The ISR does not block in special mask mode. INT is low for one clock after a poll read that takes a request."
+    },
+    "sim/pic_equivalence_test.cpp": {
+      "before_sha256": "b90d937ac99b04a0b9c32d46b8ed9f84b3482845b23d94c224d706187393bbde",
+      "after_sha256": "686516f2ca96e80d1c8964f9d5fc006ce5c9eefea0bd7ce92996862ced935d01",
+      "reason": "Special mask mode is left out, as polls were: the frozen copy keeps the previous reading."
+    },
+    "sim/pic_pair_test.cpp": {
+      "before_sha256": "063f9ff63c67a7664fc94bc6f9da2244ecf03d2dfc81bf73d22b914878bc1a38",
+      "after_sha256": "2a5ad5c8b907cba3a2a5bc0bcebcd86703b7378cc5ff6aeb0ef168876491f44f",
+      "reason": "Both chips polled with a second slave request that waits or comes at each clock, in normal and special mask mode."
+    },
+    "tools/rename_record.py": {
+      "before_sha256": "6b90f3f4d11f59c3a7470274cbf3b5dcd3e101c1a517c832187fcfa0f87c9bd0",
+      "after_sha256": "362e97a003f080b263732cc1186579a93f0b5c74fef0fd52a5ad14946618b09c",
+      "reason": "Follows this manifest."
+    }
+  },
+  "added": {
+    "sim/pic_special_mask_test.cpp": "48e001f90cfe4fcd123eca227b18fe3cd046a4f51f76d53d9e68a1f8daf5a41d"
+  },
+  "tests": {
+    "suites_passed": [
+      "pic",
+      "pic-at-pair",
+      "pic-special-mask",
+      "pic-equivalence",
+      "pic-equivalence-cascade-single",
+      "at-pic-compact-poll",
+      "at-pic-compact-special-mask"
+    ],
+    "negative_controls_rejected": [
+      "pic-EOI",
+      "pic-cascade-cas-compare",
+      "pic-cascade-cas-value",
+      "pic-cascade-icw3-step",
+      "pic-cascade-master-silent",
+      "pic-cascade-sfnm",
+      "pic-cascade-slave-isr",
+      "pic-cascade-slave-rotate",
+      "pic-equivalence-drive-phase",
+      "pic-equivalence-sngl",
+      "pic-equivalence-sngl-error",
+      "pic-equivalence-sp-strap",
+      "pic-poll-freeze",
+      "pic-poll-int-stays",
+      "pic-special-mask-eoi",
+      "pic-special-mask-isr"
+    ],
+    "lint": "tools/check_lint.py passed",
+    "verilator_version": "Verilator 5.050 2026-07-01 rev vUNKNOWN-built20260702, with -fno-inline-cfuncs"
+  },
+  "not_run": [
+    "the other suites of this repository",
+    "any FPGA synthesis, fit or timing analysis",
+    "the machines that use the module",
+    "comparison with physical hardware"
+  ],
+  "physical_hardware_validated": false,
+  "comparison_with_palim_at_pic_compact": {
+    "bench": "palimHeadland tests/ht101a_pic_compact_tb.sv at 8487d24, 16000 rounds, Icarus Verilog 13, palim_at_pic_compact at 2619ae0",
+    "previous_core": "Fails with seeds 1 and 900000.",
+    "this_file": "Passes with seeds 1, 77, 424242 and 900000."
+  },
+  "replanted": {
+    "date": "2026-12-26",
+    "from_commit": "ef6ba8a",
+    "note": "Same change on a later base, with its hashes. The suites and controls of this record ran again on the last commit of the branch."
+  }
+}

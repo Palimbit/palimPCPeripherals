@@ -244,6 +244,13 @@
       "cpp": "sim/rtc_calendar_math_test.cpp",
       "parameters": {}
     },
+    "rtc-time-base": {
+      "top": "palim_rtc146818",
+      "cpp": "sim/rtc_time_base_test.cpp",
+      "parameters": {
+        "TIME_BASE_SELECT": 1
+      }
+    },
     "uart-equivalence": {
       "top": "uart_equivalence_lab",
       "cpp": "sim/uart_equivalence_test.cpp",
@@ -379,6 +386,14 @@
         "MISSING_MARK_CLOCKS": 480000
       }
     },
+    "wd37c65-head-load": {
+      "top": "palim_wd37c65",
+      "cpp": "sim/wd37c65_head_load_test.cpp",
+      "parameters": {
+        "CLOCK_HZ": 4000000,
+        "HEAD_LOAD": 1
+      }
+    },
     "fdc-equivalence-split": {
       "top": "fdc_equivalence_lab",
       "cpp": "sim/fdc_equivalence_test.cpp",
@@ -468,6 +483,16 @@
     "at-pic-compact-poll": {
       "top": "palim_at_pic_compact",
       "cpp": "sim/at_pic_compact_poll_test.cpp",
+      "parameters": {}
+    },
+    "at-pic-compact-special-mask": {
+      "top": "palim_at_pic_compact",
+      "cpp": "sim/at_pic_compact_special_mask_test.cpp",
+      "parameters": {}
+    },
+    "pic-special-mask": {
+      "top": "cpu_pic_lab",
+      "cpp": "sim/pic_special_mask_test.cpp",
       "parameters": {}
     },
     "pic-equivalence": {
@@ -1012,6 +1037,27 @@
       "new": "if(service_mask[j])blocked=1;",
       "expected": "SFNM: higher slave level"
     },
+    "pic-poll-int-stays": {
+      "suite": "pic-at-pair",
+      "path": "rtl/chips/palim_pic8259.sv",
+      "old": "irr[poll_winner]<=0;polled<=1;end",
+      "new": "irr[poll_winner]<=0;end",
+      "expected": "request lost during the polls"
+    },
+    "pic-special-mask-isr": {
+      "suite": "pic-special-mask",
+      "path": "rtl/chips/palim_pic8259.sv",
+      "old": "(special_mask || !blocked)",
+      "new": "!blocked",
+      "expected": "unmasked level in service"
+    },
+    "pic-special-mask-eoi": {
+      "suite": "pic-special-mask",
+      "path": "rtl/chips/palim_pic8259.sv",
+      "old": "wire [7:0] service_mask=isr & (special_mask ? ~imr:8'hff);",
+      "new": "wire [7:0] service_mask=isr;",
+      "expected": "non-specific EOI"
+    },
     "pic-equivalence-sngl": {
       "suite": "pic-equivalence",
       "path": "rtl/chips/palim_pic8259.sv",
@@ -1060,6 +1106,20 @@
       "old": "polled && poll_found[u] && level==poll_winner[u];",
       "new": "polled && found[u] && level==winner[u];",
       "expected": "ISR of the frozen level"
+    },
+    "at-pic-compact-poll-int-stays": {
+      "suite": "at-pic-compact-poll",
+      "path": "rtl/chips/palim_at_pic_compact.sv",
+      "old": "if(polled && poll_found[u])found[u]<=0;",
+      "new": "",
+      "expected": "request lost during the polls"
+    },
+    "at-pic-compact-special-mask-isr": {
+      "suite": "at-pic-compact-special-mask",
+      "path": "rtl/chips/palim_at_pic_compact.sv",
+      "old": "(special_mask || (!blocked && !(serving && !(nested && input_slave))))",
+      "new": "!blocked && !(serving && !(nested && input_slave))",
+      "expected": "unmasked level in service does not block a lower one"
     },
     "dma-equivalence-page-bits": {
       "suite": "dma-equivalence",
@@ -2432,6 +2492,55 @@
       "old": "else rx_done<=rx_sync[1];",
       "new": "else rx_done<=1'b1;",
       "expected": "a frame with a low stop bit is dropped"
+    },
+    "wd37c65-head-load-unit": {
+      "suite": "wd37c65-head-load",
+      "path": "rtl/chips/palim_wd37c65.sv",
+      "old": "head_wait<={hlt_nd[7:1],1'b0};",
+      "new": "head_wait<={1'b0,hlt_nd[7:1]};",
+      "expected": "head load of 10 ms"
+    },
+    "wd37c65-head-unload": {
+      "suite": "wd37c65-head-load",
+      "path": "rtl/chips/palim_wd37c65.sv",
+      "old": "else if(head_hold==8'd0)head_on<=0;",
+      "new": "else if(1'b0)head_on<=0;",
+      "expected": "after HUT"
+    },
+    "wd37c65-head-load-default": {
+      "suite": "wd37c65-clock-28",
+      "path": "rtl/chips/palim_wd37c65.sv",
+      "old": "HEAD_LOAD!=0 && !head_on",
+      "new": "!head_on",
+      "expected": "missing address mark time"
+    },
+    "wd37c65-poll-one-sense": {
+      "suite": "wd37c65-differential",
+      "path": "rtl/chips/palim_wd37c65.sv",
+      "old": "if(dcls!=C_SIS && !poll_wait && !rchg_int)rchg<=0;",
+      "new": "",
+      "expected": "one SENSE"
+    },
+    "rtc-time-base-write": {
+      "suite": "rtc-time-base",
+      "path": "rtl/chips/palim_rtc146818.sv",
+      "old": "if(TIME_BASE_SELECT!=0 || wdata[6:4]==2",
+      "new": "if(wdata[6:4]==2",
+      "expected": "register A stores"
+    },
+    "rtc-time-base-stages": {
+      "suite": "rtc-time-base",
+      "path": "rtl/chips/palim_rtc146818.sv",
+      "old": "(reg_a[4] || &stages[6:5])",
+      "new": "(1'b1 || &stages[6:5])",
+      "expected": "DV 0: period"
+    },
+    "rtc-time-base-tap": {
+      "suite": "rtc-time-base",
+      "path": "rtl/chips/palim_rtc146818.sv",
+      "old": "first_stages && rate==2 ? phase[0]:rate!=0 && phase[tap] && !phase_next[tap]",
+      "new": "rate!=0 && phase[tap] && !phase_next[tap]",
+      "expected": "RS 2"
     },
     "ds1287-uip-after-set": {
       "suite": "ds1287",

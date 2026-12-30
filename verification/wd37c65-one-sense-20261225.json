@@ -1,0 +1,48 @@
+{
+  "schema": "palimbit-additive-maintenance-v1",
+  "date": "2026-12-25",
+  "baseline_revision": "1a3bdca",
+  "applies_after": "verification/wd37c65-head-load-20261224.json",
+  "summary": "The differential suite of palim_wd37c65 now also runs drivers that send one SENSE INTERRUPT STATUS after a reset, not four. The pages of the IBM listings in the documentation were checked on the rendered scan. No RTL changes.",
+  "tracking": "palimPCPeripherals-dev issue #69",
+  "sources": {
+    "IBM 6280070 Technical Reference, BIOS listing p.5-100 to 5-114": "Read on the rendered pages; the text layer of the scan is garbled."
+  },
+  "changes": {
+    "docs/wd37c65.md": {
+      "before_sha256": "3808de87dc52fce690b364f55c11a055adbcb09d55510ddc508bdd69eab04911",
+      "after_sha256": "c788d4a0a84527a844c3caa999bf645535802e6cdcd8419256208d768edeb792",
+      "reason": "The suite's row, and the page of each IBM listing as printed."
+    },
+    "sim/wd37c65_differential_test.cpp": {
+      "before_sha256": "5f9a43b54ff366c05b81194e25836666bfaf2cc73b92ead52e49104b837f6e9c",
+      "after_sha256": "bb088201d487a74670b3e0897896fdd4001fe5ac3b4ba3d2ee21b24b0186fba4",
+      "reason": "Bring-ups with a single SENSE INTERRUPT STATUS after the reset, in the fixed flows and in one of three random programs."
+    },
+    "tools/rename_record.py": {
+      "before_sha256": "468af2b9c2f6db8c290544bdc0bd682c1789b1b19657853e40e62e0371b3d265",
+      "after_sha256": "08ec87696a4c2c1dce91e2e09bf5b70c4aec90d8d020b56d0193ed7e2256d4a2",
+      "reason": "Follows this manifest."
+    }
+  },
+  "added": {},
+  "tests": {
+    "suites_passed": [
+      "wd37c65-differential"
+    ],
+    "negative_controls_rejected": [
+      "wd37c65-differential-unexplained"
+    ],
+    "verilator_version": "Verilator 5.050 2026-07-01 rev vUNKNOWN-built20260702"
+  },
+  "not_run": [
+    "any FPGA fit or timing analysis",
+    "comparison with physical hardware"
+  ],
+  "physical_hardware_validated": false,
+  "replanted": {
+    "date": "2026-12-26",
+    "from_commit": "8d6c7fb",
+    "note": "Same change on a later base, with its hashes. The suites and controls of this record ran again on the last commit of the branch."
+  }
+}

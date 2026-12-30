@@ -1,0 +1,72 @@
+{
+  "schema": "palimbit-additive-maintenance-v1",
+  "date": "2026-12-25",
+  "baseline_revision": "2d83dd5",
+  "applies_after": "verification/at-pic-compact-special-mask-20261225.json",
+  "summary": "palim_at_pic_compact: INT of a chip falls when a poll takes its request, before it shows another one that waits. With both chips polled INT of the slave stayed high and the edge triggered master missed that request. Ports are unchanged. palim_pic8259_core is not changed.",
+  "tracking": "palimPCPeripherals-dev issue #135",
+  "sources": {
+    "Intel 8259A data sheet, 231468-003, p.7 and p.16": "INT goes inactive after the second INTA pulse when another request came between the two, and is activated again later (p.7). A poll treats the read as an interrupt acknowledge (p.16). What INT does after a poll is not stated: a reading."
+  },
+  "changes": {
+    "component.json": {
+      "before_sha256": "a20673a2903a2ac9925a0b8506948c851235daea50b1127bbb6d829c4ade5d33",
+      "after_sha256": "4967a976c9466d780e23db9c14d30a41ed199b7085a4f8021c6fe4bf9ffc03c8",
+      "reason": "Negative control."
+    },
+    "docs/pic8259.md": {
+      "before_sha256": "39d6555d95b9b3673b7fccf65e5ef02654864f26537135d131a54b3146b04d53",
+      "after_sha256": "ce113b8d90a0be528fb36c9ca012fb29d0730105f8ce55fd9d6dc0ad46c5a2cf",
+      "reason": "INT after a poll."
+    },
+    "rtl/chips/palim_at_pic_compact.sv": {
+      "before_sha256": "fef5b9a4219d90bb60c4222ac678cc170edf6417dd9ebbf08301c143b7119d05",
+      "after_sha256": "f9407618c3ca2b82887ff226b3912facfd886928e19802bf2c828bfc5f724d80",
+      "reason": "The poll read clears the INT that it took."
+    },
+    "sim/at_pic_compact_poll_test.cpp": {
+      "before_sha256": "a15ec34b9edf8729b75e0619da5f39d318325a4cccfde65652dcf464b85664f8",
+      "after_sha256": "a6ed1d1054fb2875cf5d58b654a649eb0fcf9e38bfbc4fbdb0a1d8f16c5d4d4b",
+      "reason": "Both chips polled with a second slave request that waits or comes at each clock, in normal and special mask mode."
+    },
+    "tools/rename_record.py": {
+      "before_sha256": "b9b7eadc4e1e451c531859b1045e0b4c5274a74fbbf4b22bd845bcdfd620e19b",
+      "after_sha256": "6b90f3f4d11f59c3a7470274cbf3b5dcd3e101c1a517c832187fcfa0f87c9bd0",
+      "reason": "Follows this manifest."
+    }
+  },
+  "tests": {
+    "suites_passed": [
+      "pic",
+      "pic-at-pair",
+      "at-pic-compact-poll",
+      "at-pic-compact-special-mask",
+      "pic-equivalence",
+      "pic-equivalence-cascade-single"
+    ],
+    "negative_controls_rejected": [
+      "at-pic-compact-poll-at-read",
+      "at-pic-compact-poll-int-stays",
+      "at-pic-compact-poll-isr",
+      "at-pic-compact-special-mask-isr"
+    ],
+    "lint": "tools/check_lint.py passed",
+    "verilator_version": "Verilator 5.050 2026-07-01 rev vUNKNOWN-built20260702"
+  },
+  "not_run": [
+    "any FPGA fit or timing analysis",
+    "comparison with physical hardware"
+  ],
+  "physical_hardware_validated": false,
+  "comparison_with_palim_pic8259_core": {
+    "bench": "palimHeadland tests/ht101a_pic_compact_tb.sv, 16000 rounds, Icarus Verilog 13",
+    "this_file": "Fails with seeds 1 and 900000: the first difference is INTR in special mask mode with a level in service that is not masked.",
+    "only_the_poll_change": "Passes with seeds 1 and 900000.",
+    "core_with_the_ISR_ignored_in_special_mask_mode": "A trial copy, not in the repository. The change of issue #133 alone passes with seed 1. This file passes with seed 900000; with seed 1 it differs after a poll of the slave with another request waiting, where the INT of the core stays high."
+  },
+  "replanted": {
+    "date": "2026-12-26",
+    "from_commit": "2619ae0",
+    "note": "Same change on a later base, with its hashes. The suites and controls of this record ran again on the last commit of the branch."
+  }
+}

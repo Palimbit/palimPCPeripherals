@@ -165,10 +165,13 @@ Step ldcr(unsigned v){Step s{LDCR};s.v=v;return s;}
 Step waitirq(unsigned limit=8000000){Step s{WAITIRQ};s.a=limit;return s;}
 Step delay(unsigned n){Step s{DELAY};s.a=n;return s;}
 Step port(unsigned a,bool w,unsigned v=0){Step s{PORT};s.a=a;s.v=(w?256:0)|v;return s;}
-void bring_up(std::vector<Step>&p,unsigned rate,unsigned oper=0x1c){p.push_back(ldor(0x08));p.push_back(delay(10));p.push_back(ldor(oper));p.push_back(ldcr(rate));
- p.push_back(waitirq());for(int i=0;i<4;i++)p.push_back(cmd({8}));p.push_back(cmd({3,0xdf,0x02}));}
+// senses: how many SENSE INTERRUPT STATUS commands follow the reset interrupt.
+// The IBM AT BIOS issues four, the Olivetti and AMI ones a single one.
+void bring_up(std::vector<Step>&p,unsigned rate,unsigned oper=0x1c,unsigned senses=4){p.push_back(ldor(0x08));p.push_back(delay(10));p.push_back(ldor(oper));p.push_back(ldcr(rate));
+ p.push_back(waitirq());for(unsigned i=0;i<senses;i++)p.push_back(cmd({8}));p.push_back(cmd({3,0xdf,0x02}));}
 void sense_after(std::vector<Step>&p){p.push_back(waitirq());p.push_back(cmd({8}));}
 void rw(std::vector<Step>&p,unsigned op,unsigned u,unsigned c,unsigned h,unsigned s,unsigned eot,unsigned plan){p.push_back(cmd({op,u|h<<2,c,h,s,2,eot,0x1b,0xff},plan));}
+const char*const ONE_SENSE="one SENSE after the reset",*const DROPPED="poll causes not read are dropped by another command";
 // The flows of the wd37c65 suite, in order, as one program per phase.
 std::vector<Program> suite_programs(){
  std::vector<Program> v;
@@ -201,12 +204,22 @@ std::vector<Program> suite_programs(){
   p.push_back(media(T144,M144,T12,M360,3,3,0,0,1));p.push_back(ldcr(1));rw(p,0x46,1,10,0,1,9,512);
   p.push_back(media(T144,M144,T360,M180));p.push_back(ldcr(2));p.push_back(cmd({15,1,39}));sense_after(p);rw(p,0x46,1,39,0,9,9,512);rw(p,0x46,1,39,1,1,1,0);
   p.push_back(cmd({15,1,40}));sense_after(p);v.push_back(g);}
+ // One SENSE INTERRUPT STATUS after the reset, as the BIOSes of the PCS286, the PCS86 and the M396F do.
+ {Program g{ONE_SENSE};auto&p=g.steps;p.push_back(media(T144,M144,T360,M360,1,1));bring_up(p,0,0x1c,1);p.push_back(cmd({7,0}));sense_after(p);p.push_back(cmd({8}));
+  p.push_back(cmd({15,0,10}));sense_after(p);rw(p,0x46,0,10,0,1,18,512);v.push_back(g);}
  {Program g{"disk change"};auto&p=g.steps;p.push_back(media(T144,M144,T360,M360));bring_up(p,0);p.push_back(media(T144,M144,T360,M360,3,3,0,1));p.push_back(Step{READ7});
   p.push_back(media(T144,M144,T360,M360,3,3,0,0));p.push_back(Step{READ7});p.push_back(media(T144,M144,T360,M360,3,3,0,3));p.push_back(ldor(0x0c));p.push_back(Step{READ7});
   p.push_back(ldor(0x2d));p.push_back(Step{READ7});p.push_back(media(T144,M144,T360,M360,3,3,0,3,0,0));p.push_back(ldor(0x1c));p.push_back(Step{READ7});v.push_back(g);}
  {Program g{"at pio and special"};auto&p=g.steps;p.push_back(media(T144,M144,T720,M720));bring_up(p,0);p.push_back(cmd({7,0}));sense_after(p);p.push_back(cmd({3,0xdf,0x03}));
   rw(p,0x46,0,0,0,1,1,512);p.push_back(cmd({3,0xdf,0x02}));p.push_back(ldor(0x80));p.push_back(Step{READ7});p.push_back(ldor(0x8c));p.push_back(waitirq());for(int i=0;i<4;i++)p.push_back(cmd({8}));
   p.push_back(ldcr(2));p.push_back(cmd({7,1}));sense_after(p);rw(p,0x46,1,0,1,2,9,512);p.push_back(ldor(0x84));p.push_back(ldor(0x8c));p.push_back(ldor(0x08));p.push_back(Step{READ7});v.push_back(g);}
+ // The bring-up with one SENSE INTERRUPT STATUS, then SPECIFY: each later one
+ // must find the end of the seek and not a reset cause that nobody read.
+ for(unsigned u=0;u<2;u++){Program g{u ? "one sense after the reset, drive B":"one sense after the reset"};auto&p=g.steps;p.push_back(media(T144,M144,T144,M144));
+  bring_up(p,0,u ? 0x2d:0x1c,1);p.push_back(cmd({7,u}));sense_after(p);p.push_back(cmd({4,u}));p.push_back(cmd({15,u,10}));sense_after(p);p.push_back(cmd({8}));
+  rw(p,0x46,u,10,0,1,18,512);p.push_back(cmd({7,u}));sense_after(p);v.push_back(g);}
+ {Program g{"one sense after the reset, 720K, two resets"};auto&p=g.steps;p.push_back(media(T720,M720,T360,M360,1,1));bring_up(p,2,0x1c,1);p.push_back(cmd({15,0,3}));sense_after(p);
+  bring_up(p,2,0x1c,1);p.push_back(cmd({7,0}));sense_after(p);rw(p,0x46,0,0,0,1,9,512);v.push_back(g);}
  return v;
 }
 // Random programs: a bring-up, then commands chosen with weights, any unit,
@@ -220,7 +233,7 @@ Program random_program(Rng&r,unsigned n){
  static const unsigned rates[]={0,1,2,3};unsigned rate=a.second==M144||a.second==M12?0:a.first==T12&&a.second<=M360?1:2;if(r.chance(8))rate=rates[r.below(4)];
  bool base=r.chance(8);unsigned oper=r.chance(6)?(r.chance(2)?0x2d:0x0c):0x1c;
  if(base){p.push_back(Step{READ4});p.push_back(waitirq(400000));for(int i=0;i<4;i++)p.push_back(cmd({8}));p.push_back(cmd({3,0xef,0x02}));p.push_back(ldcr(rate));}
- else bring_up(p,rate,oper);
+ else bring_up(p,rate,oper,r.chance(3)?1:4);
  unsigned count=4+r.below(10);unsigned pcn_hint[2]={0,0};
  static const unsigned rops[]={0x46,0x45,0x4c,0x49,0xc6,0xc5,0x66,0x42,0x51,0x59,0x5d,0x6c,0xe6,0x06};
  for(unsigned i=0;i<count;i++){
@@ -290,7 +303,19 @@ struct Rule{int aspect;const char*name;const char*page;std::function<bool(const 
 bool data_cmd(unsigned op){op&=0x1f;return op==2||op==5||op==6||op==9||op==10||op==12||op==13||op==17||op==25||op==29;}
 
 bool invalid(const Seen&s){return s.res.size()==1&&s.res[0]==0x80;}
+// Since the last reset: the interrupt of the poll, a SENSE INTERRUPT STATUS,
+// then a command other than that one.
+bool causes_dropped(const Ctx&c){
+ int seen=0;
+ for(size_t k=0;k<c.i;k++){const Step&s=c.g.steps[k];
+  if(s.k==RESET||s.k==LDOR)seen=0;
+  else if(seen==0&&s.k==WAITIRQ)seen=1;
+  else if(s.k==CMD&&!s.b.empty()){if(seen==1&&s.b[0]==8)seen=2;else if(seen==2&&s.b[0]!=8)seen=3;}}
+ return seen==3;
+}
 std::vector<Rule> rules(){return {
+ {0,DROPPED,"A/B p.12, p.26: a reset gives one interrupt, which one SENSE INTERRUPT STATUS clears; docs/wd37c65.md, The poll after a reset, point 4 (a reading). The previous kept the causes of the other units",
+  [](const Ctx&c){return c.code()==8&&invalid(c.n)&&c.q.res.size()==2&&(c.q.res[0]&0xc0)==0xc0&&causes_dropped(c);}},
  // ------------------------------------------------------------ function
  {0,"strict command decode","C p.31-26 to 31-32 Tables 15-29 and A/B p.19 Table 24 fix every bit of the command codes but MT, MF, SK; any other code is invalid (A/B p.25). The previous decoded the low five bits",
   [](const Ctx&c){return c.s.k==CMD&&!c.s.b.empty()&&!decode_new(c.s.b[0])&&invalid(c.n);}},
@@ -387,6 +412,9 @@ int main(int argc,char**argv){Verilated::commandArgs(argc,argv);try{
    }
   }
   if(all_same)identical++;
+  // The reference has the behaviour of before issue 58: this flow must tell the two apart.
+  if(g.name==ONE_SENSE&&!raw&&!counts.count(std::string(aspect_names[0])+": "+DROPPED))
+   throw std::runtime_error("one SENSE after a reset: no difference from the reference in the causes left over");
  }
  std::cout<<"{\"passed\":true,\"programs\":"<<programs.size()<<",\"suite_programs\":"<<suite_count<<",\"random_programs\":"<<random_count<<",\"steps\":"<<steps
   <<",\"cycles\":"<<cycles<<",\"identical_programs\":"<<identical<<",\"first_differences\":{";

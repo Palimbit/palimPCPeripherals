@@ -10,8 +10,8 @@
 // disk change bit read through LDCR, the Base, Special and PC AT modes, MCLK
 // generation and four Present Cylinder Registers with parallel seeks. Two
 // physical drives can be attached (DS1 = drive A, DS2 = drive B). No READY
-// input: drives are always ready (A/B p.8, p.26). No flux, data separator,
-// write precompensation or head load timing.
+// input: drives are always ready (A/B p.8, p.26). No flux, data separator or
+// write precompensation; the head load times only with HEAD_LOAD.
 module palim_wd37c65 #(
  // Frequency of clk, 4 MHz or more. Every time of the chip follows it.
  parameter integer CLOCK_HZ=48_000_000,
@@ -20,7 +20,11 @@ module palim_wd37c65 #(
  parameter integer MEDIA_TIMEOUT_CLOCKS=int'((64'd262144*64'(CLOCK_HZ)+64'd24_000_000)/64'd48_000_000),
  // Two index holes at 300 rpm (400 ms): how long a search that finds no
  // address mark or no matching sector lasts (A/B p.9, p.21-22).
- parameter integer MISSING_MARK_CLOCKS=int'((64'(CLOCK_HZ)*64'd2+64'd2)/64'd5))(
+ parameter integer MISSING_MARK_CLOCKS=int'((64'(CLOCK_HZ)*64'd2+64'd2)/64'd5),
+ // 1: a data command waits HLT when the head is unloaded, and the head
+ // unloads HUT after the execution phase (A/B p.20-21, p.25). 0: the head is
+ // always loaded.
+ parameter HEAD_LOAD=0)(
  // cold_reset: power-on. reset: the RST pin.
  input wire clk,cold_reset,reset,
  // io_address is the low three bits of the port: 2 is the operations
@@ -243,7 +247,7 @@ module palim_wd37c65 #(
  endfunction
  // state_probe values; S_RESULT is 7.
  localparam [3:0] S_IDLE=0,S_CMD=1,S_DISP=2,S_FETCH=3,S_MWAIT=4,S_OFFER=5,S_SLOT=6,S_RESULT=7,
-                  S_WREQ=8,S_SEARCH=9,S_LBA=10,S_SECEND=11,S_NOMARK=12,S_FMTCHK=13,S_PREP=14;
+                  S_WREQ=8,S_SEARCH=9,S_LBA=10,S_SECEND=11,S_NOMARK=12,S_FMTCHK=13,S_PREP=14,S_HEAD=15;
  reg [3:0] st,cls,param_count,param_need;reg [7:5] opcode;reg [7:0] p[0:7];
  assign state_probe=st;
  wire mt=opcode[7],mf=opcode[6],sk=opcode[5];
@@ -265,6 +269,9 @@ module palim_wd37c65 #(
  // SPECIFY: SRT and HUT, HLT and ND (A/B p.19 Table 23).
  reg [7:0] srt_hut,hlt_nd;
  wire nd=hlt_nd[0];
+ // HDL and its timers in 1 ms units: HLT x 2 ms, HUT x 16 ms at 500 kbit/s
+ // (A/B p.25). They count on the free-running 1 ms timer, as SRT does.
+ reg head_on;reg [7:0] head_wait,head_hold;
  // One seek engine per unit (A/B p.24): PCN, NCN, the countdown in 1 ms
  // units, the RECALIBRATE step count, the seek end cause (att) and its ST0.
  reg [7:0] pcn[0:3],ncn[0:3],att_st0[0:3];reg [4:0] cdown[0:3];reg [6:0] steps[0:3];
@@ -292,7 +299,7 @@ module palim_wd37c65 #(
  wire sector_on_track=ir!=8'd0 && ir<={3'b0,spt};
  // -------------------------------------------------------------- service
  wire exec=st==S_FETCH || st==S_MWAIT || st==S_OFFER || st==S_SLOT || st==S_WREQ || st==S_SEARCH ||
-           st==S_LBA || st==S_SECEND || st==S_NOMARK || st==S_FMTCHK || st==S_PREP;
+           st==S_LBA || st==S_SECEND || st==S_NOMARK || st==S_FMTCHK || st==S_PREP || st==S_HEAD;
  wire offer=st==S_OFFER;
  assign io_ready=!io_rsp_valid && !host_reset;
  wire accept=io_valid && io_ready;
@@ -405,7 +412,7 @@ module palim_wd37c65 #(
    for(integer k=0;k<4;k=k+1)begin pcn[k]<=0;ncn[k]<=0;att_st0[k]<=0;cdown[k]<=0;steps[k]<=0;end
    busy<=0;stepping<=0;recal<=0;go<=0;check<=0;first<=0;att<=0;e_pdv<=0;e_pdi<=0;e_hs<=0;
    head_pos[0]<=0;head_pos[1]<=0;poll_wait<=1;poll_count<=0;rchg<=0;rchg_int<=0;
-   mpend<=0;mlive<=0;mwait<=0;nm_wait<=0;
+   mpend<=0;mlive<=0;mwait<=0;nm_wait<=0;head_on<=0;head_wait<=0;head_hold<=0;
    dma_rsp_valid<=0;dma_rdata<=0;dma_error<=0;
   end else begin
    // A DMA cycle in the wrong direction is answered with an error and
@@ -419,12 +426,15 @@ module palim_wd37c65 #(
    if(mpend && media_rsp_valid)begin mpend<=0;mlive<=0;end
    if(mclk && bt!=7'd127)bt<=bt+7'd1;
    if(tc_valid)tc_seen<=1;
+   if(exec)head_hold<={srt_hut[3:0],4'b0000};
+   else if(head_hold==8'd0)head_on<=0;
+   else if(ms_tick)head_hold<=head_hold-8'd1;
    if(ctl_reset)begin
     // RST and SRST reset the microsequencer. They keep SRT, HUT and HLT
     // (A/B p.12) and the PCNs, which only RECALIBRATE clears (A/B p.24);
     // the heads stay where they are. Polling restarts after the reset.
     st<=S_IDLE;res_int<=0;res_sis<=0;busy<=0;stepping<=0;go<=0;check<=0;att<=0;rchg<=0;rchg_int<=0;
-    tc_seen<=0;mlive<=0;poll_wait<=1;poll_count<=0;
+    tc_seen<=0;mlive<=0;poll_wait<=1;poll_count<=0;head_on<=0;head_hold<=0;
    end else begin
     // ------------------------------------------------ polling (A/B p.12)
     // A reset forces Not Ready; the first poll finds every drive Ready and
@@ -526,10 +536,15 @@ module palim_wd37c65 #(
         else if(cls==C_RID)begin ic<=pcn[p_unit];ih<={7'b0,p[0][2]};ir<=8'd1;in_<=8'd2;end
         else begin ic<=p[1];ih<=p[2];ir<=p[3];in_<=p[4];eot<=p[5];stp<=p[7];end
         f_st1<=0;f_st2<=0;tc_seen<=0;drain<=0;cm<=0;skip<=0;s_ne<=0;s_gt<=0;s_lt<=0;fill_phase<=0;end_wait<=0;
-        fidx<=0;off<=0;ps<=8'd1;count<=0;bt<=0;lstep<=0;st<=S_PREP;
+        fidx<=0;off<=0;ps<=8'd1;count<=0;bt<=0;lstep<=0;head_wait<={hlt_nd[7:1],1'b0};
+        st<=HEAD_LOAD!=0 && !head_on ? S_HEAD:S_PREP;
        end
       endcase
      end
+     // The head is loaded and settles before the first ID is looked for (A/B
+     // p.20-22).
+     S_HEAD:if(head_wait==8'd0)begin head_on<=1;bt<=0;st<=S_PREP;end
+      else if(ms_tick)head_wait<=head_wait-8'd1;
      S_PREP:if(lstep==2'd0)lstep<=2'd1;else begin
       lstep<=2'd0;
       // Write protect: NW for WRITE DATA, WRITE DELETED DATA and FORMAT
@@ -746,8 +761,7 @@ module palim_wd37c65 #(
   end
  end
  /* verilator lint_off UNUSEDSIGNAL */
- // HUT, HLT (head unload and load, not modelled), GPL and the end of each
- // DMA cycle are not used.
- wire unused=dma_complete || hlt_nd[7:1]!=0 || srt_hut[3:0]!=0 || p[6]!=0;
+ // GPL and the end of each DMA cycle are not used.
+ wire unused=dma_complete || p[6]!=0;
  /* verilator lint_on UNUSEDSIGNAL */
 endmodule

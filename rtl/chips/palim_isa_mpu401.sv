@@ -42,13 +42,10 @@ module palim_isa_mpu401 #(
     always @(posedge clk) if(reset) begin enable_q<=enable; base_300_q<=base_300; end
     // A15-A1 of the base: 330h or 300h.
     wire [15:1] base=base_300_q ? 15'h0180 : 15'h0198;
-    function automatic decoded(input [15:1] port);
-        decoded=enable_q && port==base;
-    endfunction
     // Both bytes of the probed word share A15-A1.
-    wire probe_word=decoded(probe_a[15:1]);
+    wire probe_word=enable_q && probe_a[15:1]==base;
     assign probe_hit=(!probe_mio && probe_a[23:16]==0) ? {2{probe_word}} & probe_be : 2'b00;
-    assign io_selected=decoded(io_port[15:1]);
+    assign io_selected=enable_q && io_port[15:1]==base;
     assign io_ready=1'b1;
     assign io_driven=8'hff;
 

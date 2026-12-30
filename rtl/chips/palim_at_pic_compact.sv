@@ -71,7 +71,8 @@ module palim_at_pic_compact(
     wire request=ready && line[{u,level}] && (level_mode || !taken);
     wire serving=in_service && !(special_mask && masked);
     wire input_slave=has_slave && cascade && !is_slave;
-    wire hit=!seen && !blocked && !(serving && !(nested && input_slave)) && request && !masked;
+    // In special mask mode the resolver ignores the ISR (82C206, p.32).
+    wire hit=!seen && (special_mask || (!blocked && !(serving && !(nested && input_slave)))) && request && !masked;
     // ---- INTA. CAS0-2 are low while the master does not drive them.
     wire addressed=((winner[0] & {3{cas_drive && u}})==id);
     wire valid=found[u] && (inta_phase || request);
@@ -144,6 +145,9 @@ module palim_at_pic_compact(
                 if(op)begin
                     op<=starting && u;settle<=(w || polled) && !starting;done<=!(w || polled);
                     if(!u)starting<=0;
+                    // The poll acknowledges: INT falls before it shows a request
+                    // that still waits, so the master sees its edge.
+                    if(polled && poll_found[u])found[u]<=0;
                 end
                 else if(!acknowledging)begin
                     found[u]<=seen || hit;winner[u]<=hit ? level:best;

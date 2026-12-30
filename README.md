@@ -14,14 +14,28 @@ independent: use only the ones your core needs.
 
 ## Version
 
-0.1.0
+0.1.1
 
-The tag `v0.1.0` of this repository marks the commit of this version. Its RTL is
-the one of commit `396f21c` of `palimPCPeripherals-dev`, the development repository.
+The tag `v0.1.1` of this repository marks the commit of this version. Its RTL is
+the one of commit `be55532` of `palimPCPeripherals-dev`, the development repository.
+
+Changes since 0.1.0:
+
+- New module `palim_f82c206`, the OPTi F82C206 integrated peripheral
+  controller ([docs/f82c206.md](docs/f82c206.md)).
+- `palim_pic8259` and `palim_at_pic_compact`: after a poll read, INT falls
+  before it shows another waiting request; in special mask mode, a level in
+  service no longer blocks the requests that are not masked.
+- `palim_rtc146818`: the parameter `TIME_BASE_SELECT` lets register A select
+  the other time bases of the chip. It is off by default.
+- `palim_wd37c65`: the parameter `HEAD_LOAD` applies the head load and unload
+  times of SPECIFY. It is off by default.
+- `palim_isa_mpu401`: the port decode no longer stays unknown in an event
+  driven simulator until the port changes. The logic is meant to be the same.
 
 ## Status
 
-This is a first, experimental release. Every module passes its own simulation
+This is an experimental release. Every module passes its own simulation
 tests. They model how the chips behave for software, not every pin or every
 mode of the real parts, and none of them has been compared against real
 hardware on a bench. The limits of each one are listed below.
@@ -56,7 +70,7 @@ Standard chips:
 | `palim_pit8254` | 8254 timer | Three counters, modes 0 to 5, binary and BCD, counter latch and read-back commands, CLK as a clock enable. A separate chip from the 8253; uses `palim_pit8254_counter` |
 | `palim_uart8250` | INS8250 serial port | Registers, modem signals and loopback. No FIFO: it is not a 16550 |
 | `palim_ns16450` | NS16450 / INS8250A serial port | Every register, baud generator, 5-8 bit framing with all parity and stop modes, break, line and modem status, prioritized interrupts and loop mode, as on ISA multi-I/O cards. No FIFO. A separate chip from the INS8250; `palim_ns16450_xin` makes its 1.8432 MHz clock from any system clock |
-| `palim_rtc146818` | 146818 real-time clock | Time, calendar with leap years, alarm, periodic interrupt and 50 bytes of CMOS memory. Only the 32.768 kHz time base. The memory is not kept when the FPGA loses power: the core has to save and reload it, for example with `palim_battery_rtc` |
+| `palim_rtc146818` | 146818 real-time clock | Time, calendar with leap years, alarm, periodic interrupt and 50 bytes of CMOS memory. Only a 32.768 kHz crystal; `TIME_BASE_SELECT` lets register A select the other bases. The memory is not kept when the FPGA loses power: the core has to save and reload it, for example with `palim_battery_rtc` |
 | `palim_fdc765` | µPD765A floppy controller | Works on sector images, drives A and B, DMA or not. No flux or data separator model. Uses `palim_fdc765_seek_delay` |
 | `palim_ata_disk` | ATA (IDE) hard disk | The Conner CP30104 (121.7 MB, 1991) as Drive 0 through its task file: PIO commands, translation, read/write multiple, power modes, IDENTIFY. Works on a sector image addressed by LBA. The host adapter decode belongs to the board |
 | `palim_ne558` | NE558 quad timer | Four edge-triggered one-shots, t = RC from a resistance input per timer, the RESET pin and open inputs, timed by a clock enable |

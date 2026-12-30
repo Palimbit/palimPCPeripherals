@@ -44,7 +44,7 @@ def main():
    m=cfg['negative_controls'][a.negative];q=d/'source'/m['path'];s=q.read_text();assert s.count(m['old'])==1;q.write_text(s.replace(m['old'],m['new']),newline='\n')
   r['compiled_source_sha256']={n:sha(d/'source'/n) for n in names}
   top=t['top'];flags='-std=c++20 -DVL_TIME_CONTEXT'+(' -D_GLIBCXX_USE_CXX11_ABI=0' if os.name=='nt' else '')
-  commands=[('verilate',[str(binary),'--cc','--exe','--assert','--timescale','1ns/1ps','-Wall','-Wno-fatal','--top-module',top,*['-G'+k+'='+str(v) for k,v in t['parameters'].items()],
+  commands=[('verilate',[str(binary),'--cc','-fno-inline-cfuncs','--exe','--assert','--timescale','1ns/1ps','-Wall','-Wno-fatal','--top-module',top,*['-G'+k+'='+str(v) for k,v in t['parameters'].items()],
     '--Mdir','obj_dir','-CFLAGS',flags,*[str(d/'source'/n) for n in cfg['rtl']['all']+cfg.get('test_support_rtl',[])],str(d/'source'/t['cpp'])]),
    ('compile',[str(make),'-C','obj_dir','-f','V'+top+'.mk','-j'+str(a.jobs),'OPT_FAST=-O3','VM_PARALLEL_BUILDS=0'])]
   for stage,cmd in commands:

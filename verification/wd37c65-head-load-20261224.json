@@ -1,0 +1,65 @@
+{
+  "schema": "palimbit-additive-maintenance-v1",
+  "date": "2026-12-24",
+  "baseline_revision": "4f99bc9",
+  "applies_after": "verification/rtc146818-time-base-20261224.json",
+  "summary": "palim_wd37c65: parameter HEAD_LOAD. With 1, the head load and unload times of SPECIFY are waited; the default 0 keeps the previous timing. The causes of the poll after a reset that one SENSE INTERRUPT STATUS leaves are now checked against the previous module. Ports are unchanged.",
+  "tracking": "palimPCPeripherals-dev issues #8, #69 and #100",
+  "sources": {
+    "WD37C65/A/B data sheet (A/B p.N, printed pages)": "SPECIFY: HUT and HLT. p.12, p.26: the interrupt after a reset. p.23: SCAN.",
+    "IBM 5170 Technical Reference (6280070), p.5-100": "The BIOS use cited in docs/wd37c65.md."
+  },
+  "changes": {
+    "component.json": {
+      "before_sha256": "73a445e7d7602c40a7868e996e6148c7277785a39f6d76cff6bea332edd7c0a4",
+      "after_sha256": "939820c5f1fa150dda974845577c78b567febce4787f2b532eddb205bae258ca",
+      "reason": "Suite wd37c65-head-load and four negative controls."
+    },
+    "docs/wd37c65.md": {
+      "before_sha256": "294e2ed7e63ee60075f216aee46ff0bc7ec8a4574d498f5b3500ad53f72fe6e5",
+      "after_sha256": "3808de87dc52fce690b364f55c11a055adbcb09d55510ddc508bdd69eab04911",
+      "reason": "Head load, boards with the WD37C65C, readings with their pages."
+    },
+    "rtl/chips/palim_wd37c65.sv": {
+      "before_sha256": "0a18b9cc77e4e1d62924c51becd8dc126be257fab5f2c9671b0d9eb135f6fbab",
+      "after_sha256": "4d845086cfed1fe9a8db367e92545266f5208117651209770156347019968176",
+      "reason": "HEAD_LOAD: the head state and its two times."
+    },
+    "sim/wd37c65_differential_test.cpp": {
+      "before_sha256": "ee84d2ddd428557ec934712cd3b91a0b6d9e1c3303f1a800a5d7c5a7075828e6",
+      "after_sha256": "5f9a43b54ff366c05b81194e25836666bfaf2cc73b92ead52e49104b837f6e9c",
+      "reason": "One SENSE after the reset, and the rule for the causes left over."
+    },
+    "tools/rename_record.py": {
+      "before_sha256": "4d0472eb172992ec6ccf2ac17ea8ddf9661359791df862ad99cf50c26387fbe5",
+      "after_sha256": "468af2b9c2f6db8c290544bdc0bd682c1789b1b19657853e40e62e0371b3d265",
+      "reason": "Follows this manifest."
+    }
+  },
+  "added": {
+    "sim/wd37c65_head_load_test.cpp": "e70d5a327991e2fcb4c69c82d5c0b04a35711e223ebc7837718f31211e2cd6b6"
+  },
+  "tests": {
+    "suites_passed": [
+      "every wd37c65 suite"
+    ],
+    "negative_controls_rejected": [
+      "wd37c65-head-load-unit",
+      "wd37c65-head-unload",
+      "wd37c65-head-load-default",
+      "wd37c65-poll-one-sense"
+    ],
+    "lint": "tools/check_lint.py passed",
+    "verilator_version": "Verilator 5.050 2026-07-01 rev vUNKNOWN-built20260702"
+  },
+  "not_run": [
+    "any FPGA fit or timing analysis",
+    "comparison with physical hardware"
+  ],
+  "physical_hardware_validated": false,
+  "replanted": {
+    "date": "2026-12-26",
+    "from_commit": "1c34fe4",
+    "note": "Same change on a later base, with its hashes. The suites and controls of this record ran again on the last commit of the branch."
+  }
+}

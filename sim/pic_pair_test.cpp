@@ -22,7 +22,8 @@ static const unsigned at_order[15]={0,1,8,9,10,11,12,13,14,15,3,4,5,6,7};
 unsigned at_vector(unsigned n){return n<8?0x08+n:0x70+n-8;}
 struct Pair{
  VerilatedContext c;Vpic_pair_lab d{&c};uint64_t cycles=0;unsigned pins_now=0;
- void cycle(){d.clk=0;d.eval();c.timeInc(1);d.clk=1;d.eval();c.timeInc(1);d.clk=0;d.eval();cycles++;}
+ long at=-1;unsigned pins_then=0; // the lines change `at` clocks from now, in the middle of an access
+ void cycle(){if(at>=0&&at--==0)d.irq=pins_then;d.clk=0;d.eval();c.timeInc(1);d.clk=1;d.eval();c.timeInc(1);d.clk=0;d.eval();cycles++;}
  Pair(){d.bus_reset=1;cycle();d.bus_reset=0;cycle();}
  void request(bool chip,bool wr,unsigned a,unsigned v,bool ack){
   if(chip==M){d.m_valid=1;d.m_write=wr;d.m_address=a;d.m_wdata=v;d.m_inta=ack;}
@@ -73,6 +74,21 @@ struct Pair{
   wr(M,0,0x11,w);wr(M,1,0x08,w);wr(M,1,m3,w);wr(M,1,m4,w);
   wr(S,0,0x11,w);wr(S,1,0x70,w);wr(S,1,s3,w);wr(S,1,s4,w);
   need(d.m_initialized&&d.s_initialized&&d.m_imr==0&&d.s_imr==0&&d.m_isr==0&&d.s_isr==0&&!d.cpu_int,w);
+ }
+ unsigned poll(bool chip){wr(chip,0,0x0c);return rd(chip,0);}
+ // Slave request `first` waits; `second` rises k clocks from the first OCW3,
+ // or with it when k<0. Both chips are polled, then INT is served while it is
+ // high. True if each request was reported once.
+ bool served(bool special_mask,bool slave_eoi,unsigned first,unsigned second,long k){
+  unsigned got[8]={};const unsigned both=1U<<first|1U<<second;
+  init_at();if(special_mask)wr(S,0,0x68);
+  pins((k<0?both:1U<<first)<<8);if(k>=0){at=k;pins_then=both<<8;}
+  need(poll(M)==0x82,"master poll reports IR2");unsigned v=poll(S);need((v&0xf8)==0x80,"slave poll reports a request");got[v&7]++;
+  if(slave_eoi)wr(S,0,0x20);wr(M,0,0x20);for(unsigned n=0;n<40;n++)cycle();
+  for(unsigned n=0;n<4&&d.cpu_int;n++){Ack a=ack();need(a.drivers==1&&(a.vector&0xf8)==0x70,"slave vector after the polls");got[a.vector&7]++;
+   if(slave_eoi)wr(S,0,0x20);wr(M,0,0x20);cycle();cycle();}
+  for(unsigned n=0;n<8;n++)if(got[n]!=(both>>n&1))return false;
+  return true;
  }
 };
 int main(){try{
@@ -142,6 +158,17 @@ int main(){try{
  p.init_at();p.pins(0x0800);p.wr(M,0,0x0c);need(p.rd(M,0)==0x82&&p.d.m_isr==4,"master poll reports IR2");
  p.wr(S,0,0x0c);need(p.rd(S,0)==0x83&&p.d.s_isr==8,"slave poll reports level 3");p.wr(S,0,0x0c);need(p.rd(S,0)==0,"slave poll with nothing pending");
  p.eoi(11);need(!p.d.cpu_int,"polled request consumed");cases++;
+ // Both chips polled while another slave request waits or comes: INT of the slave
+ // falls after the poll read, so the edge triggered master sees that request.
+ {unsigned lost[3]={};const long clocks=25;
+  for(long k=0;k<clocks;k++,cases+=3){lost[0]+=!p.served(false,true,2,1,k);lost[1]+=!p.served(true,true,2,3,k);lost[2]+=!p.served(true,false,2,3,k);}
+  need(!lost[0]&&!lost[1]&&!lost[2],"request lost during the polls, of "+std::to_string(clocks)+": higher level "+std::to_string(lost[0])+
+   ", special mask mode "+std::to_string(lost[1])+", there without EOI of the slave "+std::to_string(lost[2]));
+  need(p.served(false,true,1,2,-1),"polls: lower request that waited");
+  need(p.served(true,true,2,3,-1),"polls: special mask mode, request that waited");
+  need(p.served(true,false,2,3,-1),"polls: special mask mode without EOI of the slave, request that waited");
+  p.init_at();p.pins(0x0400);need(p.poll(M)==0x82&&p.poll(S)==0x82,"polls: one request");
+  need(!p.d.cpu_int&&!p.d.s_int,"INT low after the polls");p.eoi(10);p.cycle();need(!p.d.cpu_int,"nothing left after the EOI");cases+=4;}
  // AEOI on master and slave (ICW4 03h; 1985 and later parts, p.15).
  p.init_at(0x04,0x02,0x03,0x03);p.pins(0x0400);{Ack a=p.ack();need(a.drivers==1&&a.s_vector==0x72&&p.d.m_isr==0&&p.d.s_isr==0,"AEOI on both chips at the second pulse release");}
  // Rotation in AEOI (OCW2 80h) on the slave: a sequence it did not answer does not rotate it.

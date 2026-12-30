@@ -10,7 +10,9 @@
 // output is compared before and after each clock edge.
 // The winner of a poll is now frozen at its OCW3 write; the frozen copy takes it
 // at the read. Bit 2 of an OCW3 is therefore cleared, so no poll is sent;
-// pic_test.cpp covers the poll.
+// pic_test.cpp covers the poll. In special mask mode a level in service that is
+// not masked no longer blocks, as it does in the frozen copy, so bit 6 (ESMM)
+// is cleared too; pic_special_mask_test.cpp covers the mode.
 #include "Vpic_equivalence_lab.h"
 #include "verilated.h"
 #include <cstdint>
@@ -64,7 +66,7 @@ int main(){try{
    d.rsp_ready=!r.chance(4);if(!d.rsp_ready)stalls++;
    if(!d.valid&&queue.empty()&&r.chance(3))program();
    if(!d.valid&&!queue.empty()&&!r.chance(4)){Op o=queue.front();queue.pop_front();d.valid=1;d.write=o.write;d.address=o.address;d.inta=o.inta;d.wdata=o.value;valid_hold=r.chance(8)?r.below(6):0;}
-   if(d.valid&&d.write&&!d.inta&&!d.address&&(d.wdata&0x18)==8)d.wdata&=~4u;
+   if(d.valid&&d.write&&!d.inta&&!d.address&&(d.wdata&0x18)==8)d.wdata&=~0x44u;
    d.clk=0;d.eval();check();
    bool accept=d.valid&&d.ready;
    if(accept){accepted++;if(d.write&&!d.inta){writes++;if(!d.address&&(d.wdata&0x10))icw1++;else if(!d.address&&!(d.wdata&0x18)&&(d.wdata&0x20))eois++;}if(!d.write&&!d.inta&&!d.address)polls++;}

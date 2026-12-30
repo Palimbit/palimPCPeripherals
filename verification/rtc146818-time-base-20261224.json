@@ -1,0 +1,64 @@
+{
+  "schema": "palimbit-additive-maintenance-v1",
+  "date": "2026-12-24",
+  "baseline_revision": "f8dcac5",
+  "applies_after": "verification/isa-mpu401-decode-20261224.json",
+  "summary": "palim_rtc146818: parameter TIME_BASE_SELECT. With 1, register A stores every DV2-0 value and the 32.768 kHz crystal goes through the divider stages it selects. The default 0 keeps the previous behaviour: such a write is refused with error. Ports are unchanged.",
+  "tracking": "palimPCPeripherals-dev issues #72 and #75",
+  "sources": {
+    "Motorola MC146818A data sheet (ADI1026R3), p.13": "Table 4, divider configurations; table 5, periodic interrupt rate and square wave frequency."
+  },
+  "changes": {
+    "README.md": {
+      "before_sha256": "3ef4e3b0bd2c6b7ec388261f69e11bb9d3d74bc42dcb9274041ef80a07188fa6",
+      "after_sha256": "ec72c43c71af2b57513e3b3349fe7f222ea05bbacb42606bdccb2774a8e338af",
+      "reason": "The parameter."
+    },
+    "component.json": {
+      "before_sha256": "625a2898273716c7e0d742d9e3cfd53337ee3300ff5fc309b50d220d64056858",
+      "after_sha256": "73a445e7d7602c40a7868e996e6148c7277785a39f6d76cff6bea332edd7c0a4",
+      "reason": "Suite rtc-time-base and three negative controls."
+    },
+    "docs/rtc-fdc.md": {
+      "before_sha256": "3d58d317637df541c5f56aff007da87b75d6fe5fc072639d1d51f1670f7f21e9",
+      "after_sha256": "99b2401dfc42866ac2809e9dd4ff1b47b4b1e6d569b39e7e18964fb4a6757b8a",
+      "reason": "The parameter, the readings and what a bus reset clears."
+    },
+    "rtl/chips/palim_rtc146818.sv": {
+      "before_sha256": "d8a8ddf6555cebca9bb6ccd92a4c7360525fe27cb58a1ea99f2dc88ee21c049e",
+      "after_sha256": "ca8d869b99c67b9c46472f8c49962a75f3a32dbec24f6a728569139c1fdf85d5",
+      "reason": "TIME_BASE_SELECT, the first seven divider stages and the taps of rates 1 and 2."
+    },
+    "tools/rename_record.py": {
+      "before_sha256": "873577291c9023fbca252a496a157dec8cdfae656ec3f772deb92fca8f8f3566",
+      "after_sha256": "4d0472eb172992ec6ccf2ac17ea8ddf9661359791df862ad99cf50c26387fbe5",
+      "reason": "Follows this manifest."
+    }
+  },
+  "added": {
+    "sim/rtc_time_base_test.cpp": "984cc472163a98ebeb13c8f3c3d6ef8ff4addabb56f24ff9e1d5aebf4e66e700"
+  },
+  "tests": {
+    "suites_passed": [
+      "rtc-time-base",
+      "rtc"
+    ],
+    "negative_controls_rejected": [
+      "rtc-time-base-write",
+      "rtc-time-base-stages",
+      "rtc-time-base-tap"
+    ],
+    "lint": "tools/check_lint.py passed",
+    "verilator_version": "Verilator 5.050 2026-07-01 rev vUNKNOWN-built20260702"
+  },
+  "not_run": [
+    "any FPGA fit or timing analysis",
+    "comparison with physical hardware"
+  ],
+  "physical_hardware_validated": false,
+  "replanted": {
+    "date": "2026-12-26",
+    "from_commit": "19f5077",
+    "note": "Same change on a later base, with its hashes. The suites and controls of this record ran again on the last commit of the branch."
+  }
+}

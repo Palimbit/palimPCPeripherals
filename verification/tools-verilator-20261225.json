@@ -1,0 +1,25 @@
+{
+  "schema": "palimbit-additive-maintenance-v1",
+  "date": "2026-12-25",
+  "baseline_revision": "c926925",
+  "applies_after": "verification/battery-time-20261225.json",
+  "original_intake_records_unchanged": true,
+  "summary": "Test tools: Verilator without its inlined C++ functions, which release 5.050 can compile with a wrong sign (Verilator issue 8815). No change of RTL, test benches or parameters.",
+  "changes": {
+    "tools/rename_record.py": {
+      "before_sha256": "185de5ae93f4188d6e3916afbda9c0f1196fbcbf97edbdcfed483e1d23c9644b",
+      "after_sha256": "b20310ae72cb42aa3302b9005b458186eb3869bda9fcf66d3a1a630a7103fd95",
+      "reason": "Follows this manifest."
+    },
+    "tools/run_tests.py": {
+      "before_sha256": "c5a6aef1cae53ab804d0d7624b4a69667e0bb462818e51b5acdee382e50e3e41",
+      "after_sha256": "0ca65be8a3c9f8271e90fd171ba7e60242551f002e6f39ec2df8585ec403c396",
+      "reason": "Passes -fno-inline-cfuncs to Verilator: with the default, release 5.050 can take the sign of a zero-extended local variable from the wrong bit (Verilator issue 8815, fixed in 5.054)."
+    }
+  },
+  "replanted": {
+    "date": "2026-12-26",
+    "from_commit": "ff7a830",
+    "note": "Same change on a later base, with its hashes. The suites and controls of this record ran again on the last commit of the branch."
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "schema": "palimbit-additive-maintenance-v1",
+  "date": "2026-12-25",
+  "baseline_revision": "f6b3a2a",
+  "applies_after": "verification/wd37c65-one-sense-20261225.json",
+  "summary": "palim_at_pic_compact: in special mask mode the resolver ignores the ISR. A level in service that is not masked no longer blocks the lower ones. Ports are unchanged. palim_pic8259_core, where it still does, is not changed.",
+  "tracking": "palimPCPeripherals-dev issue #133",
+  "sources": {
+    "OPTi 82C206 data sheet, 912-3000-026, p.32, OCW3 bits 6-5": "In special mask mode a 0 in OCW1 enables interrupts on the channel \"by causing the Priority Resolver to ignore the condition of the ISR\"."
+  },
+  "changes": {
+    "component.json": {
+      "before_sha256": "939820c5f1fa150dda974845577c78b567febce4787f2b532eddb205bae258ca",
+      "after_sha256": "a20673a2903a2ac9925a0b8506948c851235daea50b1127bbb6d829c4ade5d33",
+      "reason": "Suite and negative control."
+    },
+    "docs/pic8259.md": {
+      "before_sha256": "71ab3201a2410ee0ab416707ecf3d5405bc2cd198f35e0ce72c4539a8d8c65fe",
+      "after_sha256": "39d6555d95b9b3673b7fccf65e5ef02654864f26537135d131a54b3146b04d53",
+      "reason": "The reading of special mask mode in each model."
+    },
+    "rtl/chips/palim_at_pic_compact.sv": {
+      "before_sha256": "99e01992a3ce8f3eb2e7c586d2a61e64931c85bafee4b8ee7f9d8ddd4e5a93a8",
+      "after_sha256": "fef5b9a4219d90bb60c4222ac678cc170edf6417dd9ebbf08301c143b7119d05",
+      "reason": "The ISR does not block in special mask mode."
+    },
+    "tools/rename_record.py": {
+      "before_sha256": "08ec87696a4c2c1dce91e2e09bf5b70c4aec90d8d020b56d0193ed7e2256d4a2",
+      "after_sha256": "b9b7eadc4e1e451c531859b1045e0b4c5274a74fbbf4b22bd845bcdfd620e19b",
+      "reason": "Follows this manifest."
+    }
+  },
+  "added": {
+    "sim/at_pic_compact_special_mask_test.cpp": "62edfb2de614175fff0a1c41a47fe2fcd8a9908ae58eded4d83be0c906409e50"
+  },
+  "tests": {
+    "suites_passed": [
+      "pic",
+      "pic-at-pair",
+      "at-pic-compact-poll",
+      "at-pic-compact-special-mask",
+      "pic-equivalence",
+      "pic-equivalence-cascade-single"
+    ],
+    "negative_controls_rejected": [
+      "at-pic-compact-poll-at-read",
+      "at-pic-compact-poll-isr",
+      "at-pic-compact-special-mask-isr"
+    ],
+    "lint": "tools/check_lint.py passed",
+    "verilator_version": "Verilator 5.050 2026-07-01 rev vUNKNOWN-built20260702"
+  },
+  "not_run": [
+    "any FPGA fit or timing analysis",
+    "comparison with physical hardware",
+    "the comparison with a pair of palim_pic8259_core in palimHeadland"
+  ],
+  "physical_hardware_validated": false,
+  "replanted": {
+    "date": "2026-12-26",
+    "from_commit": "a7575ec",
+    "note": "Same change on a later base, with its hashes. The suites and controls of this record ran again on the last commit of the branch."
+  }
+}

@@ -67,3 +67,7 @@ RESET, MIDI IN byte with DSR* and interrupt, low stop bit dropped, byte lost
 while DATAPORT is full, MIDI IN ignored outside UART mode. Negative controls
 `mpu401-uart-exit-ack`, `-lsb-first`, `-drr` and `-rx-stop`. Simulation
 only.
+
+`sim/isa_mpu401_tb.sv` (Icarus Verilog) checks the decode of the card,
+`palim_isa_mpu401`: every port with each setting, and that it follows the
+settings taken during reset while the port does not change.

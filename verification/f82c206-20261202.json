@@ -1,0 +1,117 @@
+{
+ "schema": "palimbit-additive-maintenance-v1",
+ "date": "2026-12-02",
+ "baseline_revision": "264f9a5",
+ "summary": "palim_f82c206, the OPTi F82C206 integrated peripheral controller (two cascaded 8237-compatible DMA controllers with page registers, two cascaded 8259A-compatible interrupt controllers, an 8254-compatible counter/timer, a 146818A-compatible clock with 114 bytes of CMOS RAM and the 022h/023h configuration register), is added as a new component. It instantiates no existing module and no existing file is changed, so every current consumer is bit-identical. Simulation only: no synthesis, fit or timing run and no chip was measured.",
+ "part": "OPTi F82C206 C1, date code 9404, 100-pin PQFP, U29 of the A-Trend OPTI495XLC VL-BUS 3/486 Rev.C (board photograph in the machine library record)",
+ "sources": {
+  "OPTi 82C206 Integrated Peripheral Controller, data sheet 912-3000-026, revision 0.1 (second draft), 1996": {
+   "sha256": "64cffed68cc9262748623c442dab14b7c4bdfa3e154e6e3a4a737d51fe668324"
+  },
+  "OPTi product alert 912-5000-001, F82C206Q E RTC data corruption, 1996-05-15": {
+   "sha256": "6fcdd6cc5a81e4d3875bd1a9339ea3a4f66e3893d9cf2ddab81f7b2ca9d7291a"
+  },
+  "Intel 8237A data sheet 231466-005": {
+   "sha256": "2a1ac5bbf5b4be75ba9272647effb389bcc5e76cbfe293d5c56e75217e2bc8a8"
+  },
+  "Intel 8259A data sheet 231468-003": {
+   "sha256": "c15120c15ca70152d6432b8b0adaedc184973cc970129a6f499e4953f5594674"
+  },
+  "Intel 8254 data sheet 231164-005": {
+   "sha256": "e5397a387d24fff21c8b531a320251f89b103274bbce0c057a654873e494d726"
+  },
+  "Motorola MC146818A data sheet ADI1026R3": {
+   "sha256": "2bc7ae3d16d6a2d234481eff4fafb04955bdf88075bc626887121293400d1f1d"
+  },
+  "note": "None of the documents is included; they stay local in the machine library record. The UMC UM82C206 sheet was only checked for two points (DM/SQWE fixed, ports 22h/23h) and not used for behaviour. No emulator or other core was consulted."
+ },
+ "added": {
+  "rtl/f82c206.f": "32651003a526a4bded19940c6b83172fdcbd5502bb9b8e36889ae70151761a9f",
+  "rtl/chips/palim_f82c206.sv": "5d7d44f77f66eb20112dc61c37cc6dd8b5e5dc0ee9cb008dab5227a58eece26e",
+  "rtl/chips/palim_f82c206_dmac.sv": "c3dcc5b177469b1aa6f130ec339ff0b54e04115240f2e74ca06446121d91c3de",
+  "rtl/chips/palim_f82c206_intc.sv": "738dd32be564d4bd94ec009bcccbd11086f439d123fe294db7dda5290ecff518",
+  "rtl/chips/palim_f82c206_ctc.sv": "c4cafd54a2f252938fbce105aadf3640f2fd052d324d3190aafc87c699e835f9",
+  "rtl/chips/palim_f82c206_counter.sv": "f547c482e8f97351facefa0b1a58082b9a0e8e559211eb1385e1668950359740",
+  "rtl/chips/palim_f82c206_rtc.sv": "e4ea4980ef374cc5162cd844c80395cc63aece8bf83f12118e7dbb634d4c688b",
+  "sim/f82c206_tb.sv": "f0fe4ac2619645bb8c52aba3a0f7a3a05c97baae17cfa4fa14f105560845e448",
+  "sim/f82c206_controls.json": "cc28bbb113c66ec8ecf7bfac8c09912442bf8d49b7d5d43ca5fd672cf87f6143",
+  "tools/run_f82c206_tests.py": "bfba6b8c0eeed4c883cc442a700fad25d1f09bb3222cc163c8915a404b2f09eb",
+  "docs/f82c206.md": "b6c67c8ef422fa2c8262f59e7654535983ed194d524d0da20fac749e1790f0c0"
+ },
+ "changes": {},
+ "not_changed_note": "component.json, rtl/all.f, README.md, NOTICE.md, docs/interface.md, .gitattributes and tools/rename_record.py are left untouched on purpose (other cores pin this repository); the entries for palim_f82c206 can be added there later in a separate change.",
+ "tests": {
+  "simulator": "Icarus Verilog version 13.0 (stable) (v13_0)",
+  "runner": "tools/run_f82c206_tests.py --all",
+  "passed": true,
+  "runs": [
+   {
+    "run": "bench",
+    "negative": false,
+    "passed": true,
+    "summary": "SUMMARY: 183 checks, 0 failures"
+   },
+   {
+    "run": "f82c206-dma-count",
+    "negative": true,
+    "passed": true,
+    "summary": null
+   },
+   {
+    "run": "f82c206-dma-autoinit",
+    "negative": true,
+    "passed": true,
+    "summary": "SUMMARY: 183 checks, 3 failures"
+   },
+   {
+    "run": "f82c206-dma-waits",
+    "negative": true,
+    "passed": true,
+    "summary": "SUMMARY: 183 checks, 3 failures"
+   },
+   {
+    "run": "f82c206-dma-page",
+    "negative": true,
+    "passed": true,
+    "summary": "SUMMARY: 183 checks, 1 failures"
+   },
+   {
+    "run": "f82c206-decode-70",
+    "negative": true,
+    "passed": true,
+    "summary": null
+   },
+   {
+    "run": "f82c206-pic-eoi",
+    "negative": true,
+    "passed": true,
+    "summary": "SUMMARY: 183 checks, 17 failures"
+   },
+   {
+    "run": "f82c206-pic-cascade-id",
+    "negative": true,
+    "passed": true,
+    "summary": "SUMMARY: 183 checks, 1 failures"
+   },
+   {
+    "run": "f82c206-pit-mode3-odd",
+    "negative": true,
+    "passed": true,
+    "summary": "SUMMARY: 183 checks, 1 failures"
+   },
+   {
+    "run": "f82c206-rtc-leap",
+    "negative": true,
+    "passed": true,
+    "summary": "SUMMARY: 183 checks, 1 failures"
+   },
+   {
+    "run": "f82c206-rtc-c-clear",
+    "negative": true,
+    "passed": true,
+    "summary": "SUMMARY: 183 checks, 1 failures"
+   }
+  ],
+  "second_simulator": "ModelSim-Altera 10.1d (vlog -sv, vsim -c): bench 183 checks, 0 failures"
+ }
+}

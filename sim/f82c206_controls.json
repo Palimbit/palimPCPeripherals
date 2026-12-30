@@ -1,0 +1,73 @@
+{
+ "schema": "palimbit-negative-controls-v1",
+ "component": "palim_f82c206",
+ "note": "Each control breaks one rule in a copy of the sources; the bench must fail and print the expected line.",
+ "controls": {
+  "f82c206-dma-count": {
+   "path": "rtl/chips/palim_f82c206_dmac.sv",
+   "old": "cur_c[ch]<=cc-16'd1;",
+   "new": "cur_c[ch]<=cc-16'd2;",
+   "expected": "FAIL: DMA single transfer count"
+  },
+  "f82c206-dma-autoinit": {
+   "path": "rtl/chips/palim_f82c206_dmac.sv",
+   "old": "if(cm[2]) begin cur_a[ch]<=base_a[ch];",
+   "new": "if(1'b0) begin cur_a[ch]<=base_a[ch];",
+   "expected": "FAIL: auto-init reloads the address"
+  },
+  "f82c206-dma-waits": {
+   "path": "rtl/chips/palim_f82c206_dmac.sv",
+   "old": "compressed ? 3'd1:3'd2",
+   "new": "compressed ? 3'd1:3'd1",
+   "expected": "FAIL: 16-bit DMA, 1 wait"
+  },
+  "f82c206-dma-page": {
+   "path": "rtl/chips/palim_f82c206.sv",
+   "old": "2'd1:page8=4'h3;",
+   "new": "2'd1:page8=4'h7;",
+   "expected": "FAIL: DMA8 page and address wrap"
+  },
+  "f82c206-decode-70": {
+   "path": "rtl/chips/palim_f82c206.sv",
+   "old": "else if(x[7:0]==8'h71)decode=4'd5;",
+   "new": "else if(x[7:1]==7'h38)decode=4'd5;",
+   "expected": "FAIL: port 70h not decoded"
+  },
+  "f82c206-pic-eoi": {
+   "path": "rtl/chips/palim_f82c206_intc.sv",
+   "old": "3'b001: if(eoi_any)isr[eoi_lvl]<=1'b0;",
+   "new": "3'b001: if(eoi_any)isr[eoi_lvl]<=1'b1;",
+   "expected": "FAIL: PIC EOI clears service"
+  },
+  "f82c206-pic-icw1-in-service": {
+   "path": "rtl/chips/palim_f82c206_intc.sv",
+   "old": "clear_state;isr<=8'h00;ltim<=wdata[3];",
+   "new": "clear_state;ltim<=wdata[3];",
+   "expected": "FAIL: ICW1 clears the in-service register"
+  },
+  "f82c206-pic-cascade-id": {
+   "path": "rtl/chips/palim_f82c206_intc.sv",
+   "old": "wire addressed=!MASTER && cas_valid && cas==icw3[2:0];",
+   "new": "wire addressed=!MASTER && cas_valid;",
+   "expected": "FAIL: slave with another ID does not answer"
+  },
+  "f82c206-pit-mode3-odd": {
+   "path": "rtl/chips/palim_f82c206_counter.sv",
+   "old": "if(out && cr[0])",
+   "new": "if(1'b0)",
+   "expected": "FAIL: PIT mode 3 odd count"
+  },
+  "f82c206-rtc-leap": {
+   "path": "rtl/chips/palim_f82c206_rtc.sv",
+   "old": "wire leap=bin(yr)%8'd4==8'd0;",
+   "new": "wire leap=1'b0;",
+   "expected": "FAIL: RTC leap year 96"
+  },
+  "f82c206-rtc-c-clear": {
+   "path": "rtl/chips/palim_f82c206_rtc.sv",
+   "old": "if(shown_c[4] && !up_end)uf<=1'b0;",
+   "new": "if(1'b0)uf<=1'b0;",
+   "expected": "FAIL: RTC C clear on read"
+  }
+ }
+}

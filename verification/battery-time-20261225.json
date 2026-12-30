@@ -12,7 +12,7 @@
   "changes": {
     "README.md": {
       "before_sha256": "6a0501acf2c510c3fb24ed7479dc139539513ad0e5b68c055a4ad1de639638f9",
-      "after_sha256": "e00b70a9b4982cf7517046afaefe6b7aa80006c40af787646fbbcb3fe9b1273c",
+      "after_sha256": "3ef4e3b0bd2c6b7ec388261f69e11bb9d3d74bc42dcb9274041ef80a07188fa6",
       "reason": "Row of the new module."
     },
     "component.json": {

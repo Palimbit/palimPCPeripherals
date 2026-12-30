@@ -1,9 +1,14 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (c) 2026 rtzor (Palimbit). See LICENSE.
 // Hitachi HD146818 real-time clock, modelled by function, for the fixed
-// 32.768 kHz time base of the Amstrad PC1512.
+// 32.768 kHz time base of the Amstrad PC1512. TIME_BASE_SELECT=1 gives
+// register A the time-base bits of the MC146818A data sheet (ADI1026R3, p.13
+// tables 4 and 5), with the same crystal.
 // Battery state is initialized at FPGA configuration, not by system reset.
-module palim_rtc146818(
+module palim_rtc146818 #(
+ // 0: a write of register A that selects another time base is refused with
+ // error and leaves the register alone. 1: it is stored, as in the chip.
+ parameter TIME_BASE_SELECT=0)(
  input wire clk,bus_reset,system_reset,tick32768,power_good,
  // Host loader policy, not a guest RTC register or historical jumper.
  input wire seed_preserve_calendar,
@@ -29,7 +34,16 @@ module palim_rtc146818(
   for(i=0;i<64;i=i+1)begin ram[i]=0;nvram[i]=0;end
   ram[6]=1;ram[7]=1;ram[8]=1;
  end
- wire divider_run=reg_a[6:4]==2;
+ // The divider has 22 stages; DV2-0 = 000, for 4.194304 MHz, uses them all,
+ // 001, for 1.048576 MHz, bypasses the first two and 010 the first seven
+ // (table 4). On a 32.768 kHz crystal the first two choices therefore run the
+ // clock 128 and 32 times slow. 011, 100 and 101 are test patterns whose
+ // effect the sheet does not give: the divider stops.
+ wire first_stages=TIME_BASE_SELECT!=0 && reg_a[6:5]==0;
+ wire divider_run=reg_a[6:4]==2 || first_stages;
+ reg [6:0] stages;initial stages=0;
+ wire stages_full=&stages[4:0] && (reg_a[4] || &stages[6:5]);
+ wire chain_tick=tick32768 && divider_run && (!first_stages || stages_full);
  wire divider_reset=reg_a[6:5]==3;
  assign uip=divider_run && !reg_b[7] && phase>=15'd32695;
  assign irq=|(flags & reg_b[6:4]);
@@ -63,11 +77,14 @@ module palim_rtc146818(
  wire [3:0] tap=rate==1 ? 4'd6:rate==2 ? 4'd7:rate-4'd2;
  // Select the next counter bit directly; avoid a variable mask/reduction.
  wire [14:0] phase_next=phase+15'd1;
- wire periodic=rate!=0 && phase[tap] && !phase_next[tap];
- assign sqw=divider_run && reg_b[3] && rate!=0 && phase[tap];
+ // Table 5: with the first stages in use, rates 1 and 2 are the next two taps
+ // up, 32.768 and 16.384 kHz of a 4.194304 MHz crystal.
+ wire periodic=first_stages && rate==1 ? 1'b1:first_stages && rate==2 ? phase[0]:rate!=0 && phase[tap] && !phase_next[tap];
+ wire level=first_stages && rate==1 ? (reg_a[4] ? stages[4]:stages[6]):first_stages && rate==2 ? phase[0]:rate!=0 && phase[tap];
+ assign sqw=divider_run && reg_b[3] && level;
  wire cancel_update=accept && write && address && index==11 && wdata[7];
- wire update_event=tick32768 && divider_run && phase==15'h7fff && !reg_b[7] && !cancel_update;
- wire periodic_event=tick32768 && divider_run && periodic;
+ wire update_event=chain_tick && phase==15'h7fff && !reg_b[7] && !cancel_update;
+ wire periodic_event=chain_tick && periodic;
  function automatic [7:0] number(input [7:0] v,input binary_mode);
   number=binary_mode ? v:8'(v[7:4]*8'd10+{4'b0,v[3:0]});
  endfunction
@@ -170,8 +187,9 @@ module palim_rtc146818(
  wire [2:0] events={periodic_event,(update_event && alarm_match),update_event};
  always @(posedge clk)begin
   if(tick32768)begin
-   if(divider_run)phase<=phase_next;
+   if(chain_tick)phase<=phase_next;
    else if(divider_reset)phase<=15'h4000;
+   stages<=first_stages && !stages_full ? stages+7'd1:7'd0;
   end
   flags<=(clear_flags ? 3'b0:flags)|events;
   if(!power_good)vrt<=0;
@@ -190,7 +208,7 @@ module palim_rtc146818(
     if(!address)begin if(write)index<=wdata[5:0];else begin control_rdata<=8'hff;error<=1;end end
     else if(write)case(index)
      10:begin
-      if(wdata[6:4]==2 || wdata[6:5]==3)begin reg_a<=wdata[6:0];if(wdata[6:5]==3)phase<=15'h4000;end
+      if(TIME_BASE_SELECT!=0 || wdata[6:4]==2 || wdata[6:5]==3)begin reg_a<=wdata[6:0];if(wdata[6:5]==3)phase<=15'h4000;end
       else error<=1; // Other time bases and test selectors do not match the 32.768 kHz crystal.
      end
      11:reg_b<=wdata[7] ? (wdata & 8'hef):wdata;
